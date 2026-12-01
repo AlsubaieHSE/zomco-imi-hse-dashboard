@@ -1,0 +1,51 @@
+table DimSubmissionStatus
+	lineageTag: f7a8b9c0-d1e2-4345-a678-b9c0d1e2f3a7
+
+	column Submission_Status_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: a8b9c0d1-e2f3-4456-b789-c0d1e2f3a4b8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Submission_Status_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Status_Name
+		dataType: string
+		lineageTag: b9c0d1e2-f3a4-4567-c890-d1e2f3a4b5c9
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Submission_Status_Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Status_Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: c0d1e2f3-a4b5-4678-d901-e2f3a4b5c6d0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Submission_Status_Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimSubmissionStatus = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				"Submission_Status_Key", INTEGER,
+				"Submission_Status_Name", STRING,
+				"Submission_Status_Sort", INTEGER,
+				{
+				{1, "Not Due", 1},
+				{2, "Pending", 2},
+				{3, "Submitted", 3},
+				{4, "Returned", 4},
+				{5, "Approved", 5}
+				}
+				)
+
+	annotation PBI_Id = b2c3d4e5f6a758901234567890bcdef1
+

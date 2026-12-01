@@ -1,0 +1,183 @@
+table DimWeek
+	lineageTag: c49a1bb2-c272-4b25-9fae-988a2cc58fe5
+
+	column Week_No
+		dataType: int64
+		formatString: 0
+		lineageTag: 017fbf9e-5b77-4a0a-852b-b7f00c1456f5
+		summarizeBy: none
+		sourceColumn: Week_No
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Label
+		dataType: string
+		lineageTag: de529617-42b5-4308-b2a7-f588c872afc3
+		summarizeBy: none
+		sourceColumn: Week_Label
+		sortByColumn: Week_No
+
+		changedProperty = SortByColumn
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_Column
+		dataType: string
+		lineageTag: 9e11c71c-d022-4dd4-b2a3-7f80cd5928c2
+		summarizeBy: none
+		sourceColumn: Source_Column
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: cf87fb5d-0b20-4cac-9b8d-4547a454c385
+		summarizeBy: none
+		sourceColumn: Reporting_Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 64f8aa2d-5134-4be5-a7ba-93daca08f203
+		summarizeBy: none
+		sourceColumn: Week_Start
+
+		variation Variation
+			isDefault
+			relationship: 1b05c2e4-3cfe-4f77-a657-15818122439d
+			defaultHierarchy: LocalDateTable_4dc074b0-e345-4f27-b56e-de438450a645.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Week_End
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 14f06afd-9fa5-4ffa-a69e-3a603494f309
+		summarizeBy: none
+		sourceColumn: Week_End
+
+		variation Variation
+			isDefault
+			relationship: 371c768f-64a8-400a-88cb-4a75f02e48b2
+			defaultHierarchy: LocalDateTable_1b43e0ad-dd72-4c5b-8506-54ee3db9df25.'Date Hierarchy'
+
+		changedProperty = DataType
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Input_Open_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 8b0a55a3-f04a-4abb-be22-d081f21a7401
+		summarizeBy: none
+		sourceColumn: Input_Open_DateTime
+
+		variation Variation
+			isDefault
+			relationship: 9960dddb-327b-4c9c-b276-d227ebda9b2b
+			defaultHierarchy: LocalDateTable_338f2e76-bc9a-4642-9a1b-5e3a0be93696.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Deadline
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 72e4a986-c9b2-4487-9176-5ce1654d0e2f
+		summarizeBy: none
+		sourceColumn: Submission_Deadline
+
+		variation Variation
+			isDefault
+			relationship: 1c317aed-53e3-4a88-a42d-753f251d323b
+			defaultHierarchy: LocalDateTable_5fd29b4f-5a93-4454-b373-6efa56a400af.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calculated_Status
+		dataType: string
+		lineageTag: b19ebbd4-8bbd-44ed-9ce8-7d5d11226aa4
+		summarizeBy: none
+		sourceColumn: Calculated_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Original_Protection_State
+		dataType: string
+		lineageTag: 8d550347-44f2-4ae4-88e8-ecb6d77b620a
+		summarizeBy: none
+		sourceColumn: Original_Protection_State
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Automation_Action
+		dataType: string
+		lineageTag: 0eadadd4-0ec5-46d4-abe6-7bc5632bc472
+		summarizeBy: none
+		sourceColumn: Automation_Action
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Notes
+		dataType: string
+		lineageTag: bbfc301b-ad33-47c7-b14a-abb52ea20f43
+		summarizeBy: none
+		sourceColumn: Notes
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Key =
+			
+			DimWeek[Reporting_Year] * 100 + DimWeek[Week_No]
+		formatString: 0
+		lineageTag: 4c8fa419-7c2a-480d-8439-f104be757438
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimWeek = m
+		mode: import
+		source =
+				let
+				    Source = Calendar_Raw
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

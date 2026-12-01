@@ -1,0 +1,675 @@
+table FactKPI
+	lineageTag: df9af955-4b1b-4ad3-b55c-9935db04386e
+
+	column Record_Key
+		dataType: string
+		lineageTag: dacbd53f-9384-40b2-9919-d13a7bc651e1
+		summarizeBy: none
+		sourceColumn: Record_Key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI_Code
+		dataType: string
+		lineageTag: 5b931591-d090-4c6f-95ca-5dd746545553
+		summarizeBy: none
+		sourceColumn: KPI_Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 4539be39-3d17-4714-a3d8-06aff60f0488
+		summarizeBy: none
+		sourceColumn: Source_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI_Name
+		dataType: string
+		lineageTag: ac36c629-3bc0-4e7c-9057-df42c47b8ccd
+		summarizeBy: none
+		sourceColumn: KPI_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 905a6056-70b0-4e8d-863e-b0136b1b24ee
+		summarizeBy: none
+		sourceColumn: Reporting_Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_No
+		dataType: int64
+		formatString: 0
+		lineageTag: af937f42-962b-4344-af81-fff96eb0fd1c
+		summarizeBy: none
+		sourceColumn: Week_No
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Label
+		dataType: string
+		lineageTag: 9e3d1fdc-3f1b-4d8e-ab6f-fdd3edbb6025
+		summarizeBy: none
+		sourceColumn: Week_Label
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_Area
+		dataType: string
+		lineageTag: 1ab2f16f-6a06-4172-b483-31341cd9b323
+		summarizeBy: none
+		sourceColumn: Operating_Area
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: ff5a9032-469b-476a-aee8-995975d09ca7
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI_Value
+		dataType: double
+		formatString: 0.00
+		lineageTag: a91ed7b3-4f11-4911-9f90-e8c86f5a463b
+		summarizeBy: sum
+		sourceColumn: KPI_Value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Status
+		dataType: string
+		lineageTag: 3cfa65a2-8dad-4b90-8215-844b25637b97
+		summarizeBy: none
+		sourceColumn: Submission_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_File
+		dataType: string
+		lineageTag: b54ce665-417c-4359-a5d1-838a300441f2
+		summarizeBy: none
+		sourceColumn: Source_File
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target
+		dataType: double
+		formatString: 0.00
+		lineageTag: 84cb0933-75bb-49c4-9f2e-5b1682e4fd83
+		summarizeBy: none
+		sourceColumn: Target
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Achievement_Pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: 15b13c33-33a4-48c4-b8ee-c9240af7ee9b
+		summarizeBy: none
+		sourceColumn: Achievement_Pct
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAG_Status
+		dataType: string
+		lineageTag: a1b2c3d4-5e6f-4708-8192-a3b4c5d6e7f0
+		summarizeBy: none
+		sourceColumn: RAG_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAG_Status_Src
+		dataType: string
+		lineageTag: 355d1328-6a29-45ff-af05-fc34e3e59338
+		summarizeBy: none
+		sourceColumn: RAG_Status_Src
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Deficiency
+		dataType: string
+		lineageTag: 076cc629-fc5b-4039-b5a5-7d3ea9f01bdf
+		summarizeBy: none
+		sourceColumn: Deficiency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Corrective_Action
+		dataType: string
+		lineageTag: 1cfe2bb2-26d5-47cb-8509-504badc1ed09
+		summarizeBy: none
+		sourceColumn: Corrective_Action
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action_Owner
+		dataType: string
+		lineageTag: 505f922e-6fc1-4ed9-8de2-aa5e0bb482ea
+		summarizeBy: none
+		sourceColumn: Action_Owner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Due_Date
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: 118ba786-51c1-4096-a80b-e28ec81f9a02
+		summarizeBy: none
+		sourceColumn: Due_Date
+
+		variation Variation
+			isDefault
+			relationship: 98b60919-74c5-4df6-8026-9659376ee6e0
+			defaultHierarchy: LocalDateTable_64065e87-b111-446f-9782-fd29ef67ce6b.'Date Hierarchy'
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Closure_Status
+		dataType: string
+		lineageTag: b2c3d4e5-6f7a-4819-9203-b4c5d6e7f8a1
+		summarizeBy: none
+		sourceColumn: Closure_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Closure_Status_Src
+		dataType: string
+		lineageTag: a0165813-2330-45d4-9cdd-e242af50b708
+		summarizeBy: none
+		sourceColumn: Closure_Status_Src
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Achievement_Pct_Baseline
+		dataType: double
+		formatString: 0.00
+		lineageTag: f6a7b8c9-d0e1-4d3f-9203-b4c5d6e7f8a0
+		summarizeBy: none
+		sourceColumn: Achievement_Pct_Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Key_Baseline
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b8c9d0-e1f2-4e40-a314-c5d6e7f8a9b1
+		summarizeBy: none
+		sourceColumn: Status_Key_Baseline
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: b8c9d0e1-f2a3-4e51-b425-d6e7f8a9b0c2
+		summarizeBy: none
+		sourceColumn: Status_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI_Target_Default
+		dataType: string
+		lineageTag: c9d0e1f2-a3b4-4e62-c536-e7f8a9b0c1d3
+		summarizeBy: none
+		sourceColumn: KPI_Target_Default
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_Consistency_QC
+		dataType: string
+		lineageTag: d0e1f2a3-b4c5-4e73-d647-f8a9b0c1d2e4
+		summarizeBy: none
+		sourceColumn: Target_Consistency_QC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Status_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: e1f2a3b4-c5d6-4e84-e758-a9b0c1d2e3f5
+		summarizeBy: none
+		sourceColumn: Submission_Status_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submission_Status_QC
+		dataType: string
+		lineageTag: f2a3b4c5-d6e7-4e95-f869-b0c1d2e3f4a6
+		summarizeBy: none
+		sourceColumn: Submission_Status_QC
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submitted_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: a3b4c5d6-e7f8-4ea6-a970-c1d2e3f4a5b7
+		summarizeBy: none
+		sourceColumn: Submitted_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Returned_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b4c5d6e7-f8a9-4eb7-ba81-d2e3f4a5b6c8
+		summarizeBy: none
+		sourceColumn: Returned_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Approved_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: c5d6e7f8-a9b0-4ec8-cb92-e3f4a5b6c7d9
+		summarizeBy: none
+		sourceColumn: Approved_Date
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action_Status_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: d6e7f8a9-b0c1-4ed9-dca3-f4a5b6c7d8e0
+		summarizeBy: none
+		sourceColumn: Action_Status_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Key =
+			
+			FactKPI[Reporting_Year] * 100 + FactKPI[Week_No]
+		formatString: 0
+		lineageTag: 2b0ef10f-c339-46d0-a350-c497fe22969a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Due Date Display' =
+			
+			// Display-only Gregorian text for Due_Date (en-GB), independent of the
+			// viewer's Hijri/Saudi locale. Due_Date remains the real date field.
+			FORMAT(FactKPI[Due_Date], "dd/MM/yyyy", "en-GB")
+		dataType: string
+		lineageTag: 7d3e9a41-2c6b-4f8e-9a15-e0b4c8d27f63
+		summarizeBy: none
+		sortByColumn: Due_Date
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract_No
+		dataType: string
+		lineageTag: 46efe2be-5b39-4a37-982e-3d1eb4fed333
+		summarizeBy: none
+		sourceColumn: Contract_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Name
+		dataType: string
+		lineageTag: 570b61d7-b572-4045-a8b5-86dc36b9af54
+		summarizeBy: none
+		sourceColumn: Project_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_ID
+		dataType: string
+		lineageTag: e5c7514a-ce41-4ea9-bd81-9e9c90cb8d6c
+		summarizeBy: none
+		sourceColumn: Consultant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Name
+		dataType: string
+		lineageTag: efca5484-ed90-430f-8930-302cb62faae7
+		summarizeBy: none
+		sourceColumn: Consultant_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Name
+		dataType: string
+		lineageTag: 239ced1c-3c46-442b-a1a5-3db792180f39
+		summarizeBy: none
+		sourceColumn: Contractor_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Performance_Profile
+		dataType: string
+		lineageTag: 29c9517a-cf00-4339-bff0-65681292a94a
+		summarizeBy: none
+		sourceColumn: Performance_Profile
+
+		annotation SummarizationSetBy = Automatic
+
+	column Achievement_Pct_Src
+		dataType: double
+		lineageTag: e30d8ff4-ad89-4077-ba12-5dab571e5ee9
+		summarizeBy: sum
+		sourceColumn: Achievement_Pct_Src
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Demo_Flag
+		dataType: string
+		lineageTag: a51861ac-e9c9-4a61-8424-fcb05c728d81
+		summarizeBy: none
+		sourceColumn: Demo_Flag
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FactKPI = m
+		mode: import
+		source =
+				let
+				   Source = FactData_Raw,
+				   // Remove source-calculated Status_Key because FactKPI recalculates
+				   // the governed status centrally
+				   RemovedSourceStatusKey =
+				       Table.RemoveColumns(
+				           Source,
+				           {"Status_Key"},
+				           MissingField.Ignore
+				       ),
+				   // v1 consultant demo files currently have no real submission workflow.
+				   // Add a null compatibility field only when it does not already exist.
+				   AddedSubmissionStatusCompat =
+				       if Table.HasColumns(RemovedSourceStatusKey, "Submission_Status") then
+				           RemovedSourceStatusKey
+				       else
+				           Table.AddColumn(
+				               RemovedSourceStatusKey,
+				               "Submission_Status",
+				               each null,
+				               type nullable text
+				           ),
+				   // Preserve original source achievement for audit
+				   RenamedAchievement =
+				       Table.RenameColumns(
+				           AddedSubmissionStatusCompat,
+				           {{"Achievement_Pct", "Achievement_Pct_Src"}}
+				       ),
+				   // Preserve source RAG and Closure Status for audit / compatibility
+				   DuplicatedRAG =
+				       Table.DuplicateColumn(
+				           RenamedAchievement,
+				           "RAG_Status",
+				           "RAG_Status_Src"
+				       ),
+				   DuplicatedClosure =
+				       Table.DuplicateColumn(
+				           DuplicatedRAG,
+				           "Closure_Status",
+				           "Closure_Status_Src"
+				       ),
+				   // Bring in KPI attributes required for baseline + governed scoring
+				   MergedKPI =
+				       Table.NestedJoin(
+				           DuplicatedClosure,
+				           {"KPI_Code"},
+				           DimKPI,
+				           {"KPI_Code"},
+				           "KPIAttrs",
+				           JoinKind.LeftOuter
+				       ),
+				   ExpandedKPI =
+				       Table.ExpandTableColumn(
+				           MergedKPI,
+				           "KPIAttrs",
+				           {
+				               "Performance_Direction",
+				               "Target_Default",
+				               "Performance_Direction_Approved",
+				               "Is_Rated"
+				           },
+				           {
+				               "KPI_Performance_Direction",
+				               "KPI_Target_Default",
+				               "KPI_Performance_Direction_Approved",
+				               "KPI_Is_Rated"
+				           }
+				       ),
+				   // Baseline calculation:
+				   // Original KPI Master Performance_Direction, no Is_Rated exclusion
+				   AddedAchievementBaseline =
+				       Table.AddColumn(
+				           ExpandedKPI,
+				           "Achievement_Pct_Baseline",
+				           each
+				               if [Target] = null or [KPI_Value] = null then
+				                   null
+				               else if [Target] = 0 then
+				                   if [KPI_Value] = 0 then 1 else 0
+				               else if
+				                   Text.Contains(
+				                       Text.Lower([KPI_Performance_Direction] ?? ""),
+				                       "lower is better"
+				                   )
+				               then
+				                   if [KPI_Value] <= [Target] then
+				                       1
+				                   else
+				                       [Target] / [KPI_Value]
+				               else
+				                   [KPI_Value] / [Target],
+				           type nullable number
+				       ),
+				   AddedStatusBaseline =
+				       Table.AddColumn(
+				           AddedAchievementBaseline,
+				           "Status_Key_Baseline",
+				           each
+				               if [Achievement_Pct_Baseline] = null then
+				                   null
+				               else if [Achievement_Pct_Baseline] >= 1 then
+				                   1
+				               else if [Achievement_Pct_Baseline] >= 0.9 then
+				                   2
+				               else
+				                   3,
+				           Int64.Type
+				       ),
+				   // Governed calculation:
+				   // Performance_Direction_Approved + Is_Rated exclusion
+				   AddedAchievementGov =
+				       Table.AddColumn(
+				           AddedStatusBaseline,
+				           "Achievement_Pct",
+				           each
+				               if [KPI_Is_Rated] = "N" then
+				                   null
+				               else if [Target] = null or [KPI_Value] = null then
+				                   null
+				               else if [Target] = 0 then
+				                   if [KPI_Value] = 0 then 1 else 0
+				               else if
+				                   Text.Contains(
+				                       Text.Lower([KPI_Performance_Direction_Approved] ?? ""),
+				                       "lower is better"
+				                   )
+				               then
+				                   if [KPI_Value] <= [Target] then
+				                       1
+				                   else
+				                       [Target] / [KPI_Value]
+				               else
+				                   [KPI_Value] / [Target],
+				           type nullable number
+				       ),
+				   AddedStatusGov =
+				       Table.AddColumn(
+				           AddedAchievementGov,
+				           "Status_Key",
+				           each
+				               if [KPI_Is_Rated] = "N" then
+				                   0
+				               else if [Achievement_Pct] = null then
+				                   null
+				               else if [Achievement_Pct] >= 1 then
+				                   1
+				               else if [Achievement_Pct] >= 0.9 then
+				                   2
+				               else
+				                   3,
+				           Int64.Type
+				       ),
+				   // Target reconciliation:
+				   // Row-level Target vs DimKPI Target_Default
+				   AddedTargetQC =
+				       Table.AddColumn(
+				           AddedStatusGov,
+				           "Target_Consistency_QC",
+				           each
+				               if [Target] = null or [KPI_Target_Default] = null then
+				                   "UNKNOWN"
+				               else if [Target] = [KPI_Target_Default] then
+				                   "MATCH"
+				               else
+				                   "MISMATCH",
+				           type text
+				       ),
+				   // Submission workflow v1:
+				   // explicit known values only; unknown/null remains null
+				   AddedSubmissionKey =
+				       Table.AddColumn(
+				           AddedTargetQC,
+				           "Submission_Status_Key",
+				           each
+				               if [Submission_Status] = "Not Due" then
+				                   1
+				               else if [Submission_Status] = "Pending" then
+				                   2
+				               else if [Submission_Status] = "Submitted" then
+				                   3
+				               else if [Submission_Status] = "Returned" then
+				                   4
+				               else if [Submission_Status] = "Approved" then
+				                   5
+				               else
+				                   null,
+				           Int64.Type
+				       ),
+				   AddedSubmissionQC =
+				       Table.AddColumn(
+				           AddedSubmissionKey,
+				           "Submission_Status_QC",
+				           each
+				               if [Submission_Status] = null then
+				                   "NO_VALUE"
+				               else if [Submission_Status_Key] <> null then
+				                   "OK"
+				               else
+				                   "UNKNOWN_VALUE",
+				           type text
+				       ),
+				   // No genuine per-status dates exist in v1 source
+				   AddedSubmittedDate =
+				       Table.AddColumn(
+				           AddedSubmissionQC,
+				           "Submitted_Date",
+				           each null,
+				           type nullable datetime
+				       ),
+				   AddedReturnedDate =
+				       Table.AddColumn(
+				           AddedSubmittedDate,
+				           "Returned_Date",
+				           each null,
+				           type nullable datetime
+				       ),
+				   AddedApprovedDate =
+				       Table.AddColumn(
+				           AddedReturnedDate,
+				           "Approved_Date",
+				           each null,
+				           type nullable datetime
+				       ),
+				   // Corrective-action lifecycle v1:
+				   // preserve Closure_Status_Src, no new lifecycle mapping yet
+				   AddedActionStatusKey =
+				       Table.AddColumn(
+				           AddedApprovedDate,
+				           "Action_Status_Key",
+				           each null,
+				           Int64.Type
+				       ),
+				   RemovedHelperColumns =
+				       Table.RemoveColumns(
+				           AddedActionStatusKey,
+				           {
+				               "KPI_Performance_Direction",
+				               "KPI_Performance_Direction_Approved",
+				               "KPI_Is_Rated"
+				           }
+				       )
+				in
+				   RemovedHelperColumns
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

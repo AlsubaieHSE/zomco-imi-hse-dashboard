@@ -1,0 +1,187 @@
+expression FilePath_KPI_Master = "C:\Users\af240\Downloads\PDC_KPI_Project_Step1\source\PDC_KPI_Dashboard_DEMO.xlsx"
+	lineageTag: a3f7e2d1-b4c8-4e9a-9f1b-2c5d6e7f8a01
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Fact_Data = "C:\Users\af240\Downloads\PDC_KPI_Project_Step1\source\PDC_Procedure_16_PowerBI_Project_Source_DEMO.xlsx"
+	lineageTag: b5e8f3a2-c6d9-4f0b-a0c2-3d6e7f8a9b02
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_KPI_Governance = "C:\Users\af240\Downloads\PDC_KPI_Project_Step1\documentation\KPI_Direction_Change_Log.xlsx"
+	lineageTag: c7f9a4b3-d0e1-4a2c-b1d3-4e7f8a9b0c03
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Default_Reporting_Week_Key = 202636
+	lineageTag: d8a0b5c4-e1f2-4b3d-c2e4-5f8a9b0c1d04
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Number
+
+expression Calendar_Raw =
+		let
+		    Source = Excel.Workbook(File.Contents(FilePath_KPI_Master), null, true),
+		    Sheet = Source{[Item="03 Submission Calendar",Kind="Sheet"]}[Data],
+		    SkipRows = Table.Skip(Sheet, 4),
+		    Headers = Table.PromoteHeaders(SkipRows, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(Headers,{{"Week_No", Int64.Type}, {"Week_Label", type text}, {"Source_Column", type text}, {"Reporting_Year", Int64.Type}, {"Week_Start", type number}, {"Week_End", type number}, {"Input_Open_DateTime", type number}, {"Submission_Deadline", type number}, {"Calculated_Status", type text}, {"Original_Protection_State", type text}, {"Automation_Action", type text}, {"Notes", type text}, {"Column13", type any}, {"Dashboard_Week_List", type text}, {"Control_Note", type text}, {"Selected_Week_No", Int64.Type}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column13", "Dashboard_Week_List", "Control_Note", "Selected_Week_No"}),
+		    #"Removed Blank Rows" = Table.SelectRows(#"Removed Columns", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Converted Week_Start" = Table.TransformColumns(#"Removed Blank Rows", {{"Week_Start", each let IntPart = Number.RoundDown(_), FracPart = _ - IntPart in DateTime.From(Date.AddDays(#date(1899,12,30), IntPart)) + Duration.From(FracPart), type datetime}}),
+		    #"Converted Week_End" = Table.TransformColumns(#"Converted Week_Start", {{"Week_End", each let IntPart = Number.RoundDown(_), FracPart = _ - IntPart in DateTime.From(Date.AddDays(#date(1899,12,30), IntPart)) + Duration.From(FracPart), type datetime}}),
+		    #"Converted Input_Open_DateTime" = Table.TransformColumns(#"Converted Week_End", {{"Input_Open_DateTime", each let IntPart = Number.RoundDown(_), FracPart = _ - IntPart in DateTime.From(Date.AddDays(#date(1899,12,30), IntPart)) + Duration.From(FracPart), type datetime}}),
+		    #"Converted Submission_Deadline" = Table.TransformColumns(#"Converted Input_Open_DateTime", {{"Submission_Deadline", each let IntPart = Number.RoundDown(_), FracPart = _ - IntPart in DateTime.From(Date.AddDays(#date(1899,12,30), IntPart)) + Duration.From(FracPart), type datetime}})
+		in
+		    #"Converted Submission_Deadline"
+	lineageTag: f2b3c4d5-e6f7-4081-9203-b4c5d6e7f8a2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression FactData_Raw = ```
+		let
+		// Derive the source folder from the existing portable Fact file parameter
+		// (FilePath_Fact_Data is used only as the anchor for the source folder;
+		// the DEMO fact workbook itself is NOT read)
+		SourceRoot =
+		Text.BeforeDelimiter(
+		FilePath_Fact_Data,
+		"\",
+		{0, RelativePosition.FromEnd}
+		),
+		ConsultantsFolder = SourceRoot & "\Consultants",
+		
+		// Read all files recursively under Consultants
+		Source = Folder.Files(ConsultantsFolder),
+		
+		// Power BI must ingest ONLY the normalized export of each consultant
+		FilterDataExports =
+		    Table.SelectRows(
+		        Source,
+		        each
+		            [Name] = "Data_Export.csv"
+		            and [Attributes]?[Hidden]? <> true
+		    ),
+		
+		// Parse each consultant export
+		ParseCSV =
+		    Table.AddColumn(
+		        FilterDataExports,
+		        "ConsultantData",
+		        each
+		            Csv.Document(
+		                [Content],
+		                [
+		                    Delimiter = ",",
+		                    Encoding = 65001,
+		                    QuoteStyle = QuoteStyle.Csv
+		                ]
+		            )
+		    ),
+		
+		// Promote headers inside every individual consultant file
+		PromoteHeaders =
+		    Table.TransformColumns(
+		        ParseCSV,
+		        {
+		            "ConsultantData",
+		            each Table.PromoteHeaders(
+		                _,
+		                [PromoteAllScalars = true]
+		            )
+		        }
+		    ),
+		
+		// Combine the 20 consultant exports into one normalized Fact source
+		CombineConsultants =
+		    Table.Combine(
+		        PromoteHeaders[ConsultantData]
+		    ),
+		
+		// Core field typing
+		ChangeTypes =
+		    Table.TransformColumnTypes(
+		        CombineConsultants,
+		        {
+		            {"Record_Key", type text},
+		            {"Consultant_ID", type text},
+		            {"Consultant_Name", type text},
+		            {"Contract_No", type text},
+		            {"Project_Name", type text},
+		            {"Contractor_Name", type text},
+		            {"Operating_Area", type text},
+		            {"Department", type text},
+		            {"Performance_Profile", type text},
+		            {"KPI_Code", type text},
+		            {"Source_ID", Int64.Type},
+		            {"KPI_Name", type text},
+		            {"Reporting_Year", Int64.Type},
+		            {"Week_No", Int64.Type},
+		            {"Week_Label", type text},
+		            {"KPI_Value", type number},
+		            {"Target", type number},
+		            {"Achievement_Pct", type number},
+		            {"Status_Key", Int64.Type},
+		            {"RAG_Status", type text},
+		            {"Deficiency", type text},
+		            {"Corrective_Action", type text},
+		            {"Action_Owner", type text},
+		            {"Due_Date", type date},
+		            {"Closure_Status", type text},
+		            {"Source_File", type text},
+		            {"Demo_Flag", type text}
+		        }
+		    ) 
+		in
+		ChangeTypes
+		```
+	lineageTag: a3c4d5e6-f7a8-4192-a304-c5d6e7f8a9b3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression KPI_Governance_Raw =
+		let
+		    Source = Excel.Workbook(File.Contents(FilePath_KPI_Governance), null, true),
+		    Sheet = Source{[Item="Change Log",Kind="Sheet"]}[Data],
+		    SkipRows = Table.Skip(Sheet, 3),
+		    Headers = Table.PromoteHeaders(SkipRows, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(Headers,{{"KPI_Code", type text}, {"KPI_Name", type text}, {"KPI_Domain", type text}, {"Old_Direction", type text}, {"New_Direction", type text}, {"Rated_in_RAG", type text}, {"Action", type text}, {"Reason", type text}, {"Current_Target", type number}}),
+		    #"Removed Blank Rows" = Table.SelectRows(#"Changed Type", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null}))),
+		    #"Added Is_Rated" = Table.AddColumn(#"Removed Blank Rows", "Is_Rated", each if [Rated_in_RAG] = "Yes" then "Y" else "N", type text),
+		    #"Renamed Performance_Direction_Approved" = Table.RenameColumns(#"Added Is_Rated", {{"New_Direction", "Performance_Direction_Approved"}})
+		in
+		    #"Renamed Performance_Direction_Approved"
+	lineageTag: b4d5e6f7-a8b9-4203-b415-d6e7f8a9b0c4
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression KPI_Master_Raw =
+		let
+		    Source = Excel.Workbook(File.Contents(FilePath_KPI_Master), null, true),
+		    Sheet = Source{[Item="01 KPI Master",Kind="Sheet"]}[Data],
+		    SkipRows = Table.Skip(Sheet, 4),
+		    Headers = Table.PromoteHeaders(SkipRows, [PromoteAllScalars=true]),
+		    #"Changed Type" = Table.TransformColumnTypes(Headers,{{"KPI_Code", type text}, {"Source_ID", Int64.Type}, {"Data_Sheet_KPI_Name", type text}, {"Definition_Sheet_KPI_Name", type text}, {"Description", type text}, {"KPI_Domain", type text}, {"Indicator_Nature", type text}, {"Business_Line", type text}, {"Operating_Area", type text}, {"Department", type text}, {"Mapping_Status", type text}, {"Frequency", type text}, {"Calculation_Method", type text}, {"Proposed_Unit_Review", type text}, {"Performance_Direction", type text}, {"Target", type number}, {"RAG_Thresholds", type text}, {"Data_Owner", type text}, {"Source_System", type text}, {"Evidence_Requirement", type text}, {"Data_Readiness_Score", Int64.Type}, {"Readiness_Status", type text}, {"Issue_Note", type text}, {"Source_File", type text}, {"Dashboard_KPI_List", type text}}),
+		    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Dashboard_KPI_List"}),
+		    #"Removed Blank Rows" = Table.SelectRows(#"Removed Columns", each not List.IsEmpty(List.RemoveMatchingItems(Record.FieldValues(_), {"", null})))
+		in
+		    #"Removed Blank Rows"
+	lineageTag: e1a2b3c4-d5e6-4f70-8192-a3b4c5d6e7f1
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

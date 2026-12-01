@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "b3e7f1a2000000000t0a",
+  "position": {
+    "x": 10,
+    "y": 66,
+    "z": 1200,
+    "height": 26,
+    "width": 1000,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "A · Core Assurance Gates",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0b3a5b",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "    0 = PASS (green)  ·  > 0 = REVIEW (red)  ·  -- = NOT APPLICABLE (gray)",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#667085"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

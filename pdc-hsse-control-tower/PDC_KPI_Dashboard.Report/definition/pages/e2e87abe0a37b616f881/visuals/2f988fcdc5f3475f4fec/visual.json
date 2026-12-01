@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "name": "2f988fcdc5f3475f4fec",
+  "position": {
+    "x": 601.23609394313962,
+    "y": 180.37082818294189,
+    "z": 6000,
+    "height": 303.7824474660074,
+    "width": 636.044499381953,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "scatterChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimKPI"
+                    }
+                  },
+                  "Property": "KPI_Code"
+                }
+              },
+              "queryRef": "DimKPI.KPI_Code",
+              "nativeQueryRef": "KPI_Code",
+              "active": true
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Risk Bubble Size"
+                }
+              },
+              "queryRef": "Measure.Risk Bubble Size",
+              "nativeQueryRef": "Risk Bubble Size"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Average Achievement"
+                }
+              },
+              "queryRef": "Measure.Average Achievement",
+              "nativeQueryRef": "Average Achievement",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Achievement Change"
+                }
+              },
+              "queryRef": "Measure.Achievement Change",
+              "nativeQueryRef": "Achievement Change"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

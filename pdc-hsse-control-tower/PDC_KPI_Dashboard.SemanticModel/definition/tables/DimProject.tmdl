@@ -1,0 +1,44 @@
+table DimProject
+	lineageTag: eac389fe-b83a-4a16-bf5f-7fc5b40b498a
+
+	column Contract_No
+		dataType: string
+		lineageTag: 4eaef8e5-42ec-4e1e-bcf2-5f72c85422cc
+		summarizeBy: none
+		sourceColumn: Contract_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Name
+		dataType: string
+		lineageTag: 95d76a51-8300-4733-a6b2-8870714c0550
+		summarizeBy: none
+		sourceColumn: Project_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_Area
+		dataType: string
+		lineageTag: eaaff267-afc6-43b8-b989-92659d67b2f4
+		summarizeBy: none
+		sourceColumn: Operating_Area
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimProject = m
+		mode: import
+		source =
+				let
+				Source = FactData_Raw,
+				ProjectColumns = Table.SelectColumns(
+				Source,
+				{"Contract_No", "Project_Name", "Operating_Area"}
+				),
+				UniqueProjects = Table.Distinct(ProjectColumns)
+				in
+				UniqueProjects
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

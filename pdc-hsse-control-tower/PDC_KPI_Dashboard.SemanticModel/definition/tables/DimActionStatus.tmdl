@@ -1,0 +1,50 @@
+table DimActionStatus
+	lineageTag: d1e2f3a4-b5c6-4789-e012-f3a4b5c6d7e1
+
+	column Action_Status_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: e2f3a4b5-c6d7-4890-f123-a4b5c6d7e8f2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Action_Status_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action_Status_Name
+		dataType: string
+		lineageTag: f3a4b5c6-d7e8-4901-a234-b5c6d7e8f9a3
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Action_Status_Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Action_Status_Sort
+		dataType: int64
+		formatString: 0
+		lineageTag: a4b5c6d7-e8f9-4012-b345-c6d7e8f9a0b4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Action_Status_Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimActionStatus = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				"Action_Status_Key", INTEGER,
+				"Action_Status_Name", STRING,
+				"Action_Status_Sort", INTEGER,
+				{
+				{1, "Open", 1},
+				{2, "In Progress", 2},
+				{3, "Pending Verification", 3},
+				{4, "Closed", 4}
+				}
+				)
+
+	annotation PBI_Id = c3d4e5f6a7b869012345678901cdef2
+

@@ -1,0 +1,819 @@
+table Measure
+	lineageTag: baa7dd75-d772-4f16-b240-0be50cec47bc
+
+	measure 'KPI Assessments' =
+			
+			COUNTROWS(FactKPI)
+		formatString: 0
+		lineageTag: 949f4a82-7378-4ffd-8790-91a6b66a53cc
+
+	measure 'Distinct KPIs' =
+			
+			DISTINCTCOUNT(FactKPI[KPI_Code])
+		formatString: 0
+		lineageTag: b67ff8ee-0397-42ef-a84c-45f6ccadd1f5
+
+	measure 'Green Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[RAG_Status] = "Green"
+			)
+		formatString: 0
+		lineageTag: c325c75f-6f39-42b8-80e8-46a8ab346d0a
+
+	measure 'Amber Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[RAG_Status] = "Amber"
+			)
+		formatString: 0
+		lineageTag: 9a18d6a1-a81b-4570-9b59-857545d59fd4
+
+	measure 'Red Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[RAG_Status] = "Red"
+			)
+		formatString: 0
+		lineageTag: c17d5bfc-fec8-495d-92f6-c53b7099866d
+
+	measure 'Green Rate' =
+			
+			DIVIDE(
+			[Green Assessments],
+			[KPI Assessments],
+			0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a40e354e-b3ae-44fb-956d-25e02f461433
+
+	measure 'Average Achievement' =
+			
+			AVERAGE(FactKPI[Achievement_Pct])
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: edee6e29-7e2f-4352-a165-77220e812386
+
+	measure 'Current Week Achievement' =
+			
+			CALCULATE(
+			[Average Achievement],
+			ALL(DimWeek),
+			TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: e8f9a0b1-c2d3-4345-6789-f0a1b2c3d4e8
+
+	measure 'Previous Week Achievement' =
+			
+			VAR PriorKey = [Prior Week Key]
+			RETURN
+			CALCULATE(
+			[Average Achievement],
+			ALL(DimWeek),
+			TREATAS({PriorKey}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 38a4bc0b-f0c6-425c-9cac-a0e9214cdc81
+
+	measure 'Achievement Change' =
+			
+			VAR CurrentAch = [Current Week Achievement]
+			VAR PreviousAch = [Previous Week Achievement]
+			RETURN
+			IF(
+			    NOT ISBLANK(CurrentAch)
+			        && NOT ISBLANK(PreviousAch),
+			    CurrentAch - PreviousAch,
+			    BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 47189a68-7c5c-46c3-a25b-b044cc07b0eb
+
+	measure 'YTD Average Achievement' =
+			
+			VAR SelectedYear = [Selected Reporting Year]
+			VAR SelectedWeekNo = [Selected Week No]
+			RETURN
+			CALCULATE(
+			[Average Achievement],
+			ALL(DimWeek),
+			DimWeek[Reporting_Year] = SelectedYear,
+			DimWeek[Week_No] <= SelectedWeekNo
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f9a0b1c2-d3e4-4456-789a-01b2c3d4e5f9
+
+	measure 'Risk Bubble Size' =
+			
+			1 +
+			CALCULATE(
+			DISTINCTCOUNT(FactKPI[Operating_Area]),
+			FactKPI[Status_Key] IN {2, 3}
+			)
+		formatString: 0
+		lineageTag: 27ffe13f-27ea-49f7-8020-0ad7e544c01b
+
+	measure 'Baseline Achievement Recon' =
+			
+			// QA only: Achievement_Pct_Src is on a 0-100 scale (rounded to 2 dp);
+			// Achievement_Pct_Baseline is a 0-1 ratio. Compare on the same scale.
+			VAR Tolerance = 0.01
+			RETURN
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(
+			            FILTER(
+			                FactKPI,
+			                NOT ISBLANK(FactKPI[Achievement_Pct_Baseline]) &&
+			                NOT ISBLANK(FactKPI[Achievement_Pct_Src]) &&
+			                ABS(FactKPI[Achievement_Pct_Baseline] * 100 - FactKPI[Achievement_Pct_Src]) > Tolerance
+			            )
+			        ),
+			        REMOVEFILTERS()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: f7a8b9c0-d1e2-4234-e567-f8a9b0c1d2e3
+
+	measure 'Baseline RAG Recon' =
+			
+			// QA only: map the source RAG labels to the baseline status keys.
+			// A non-blank source label that cannot be mapped is counted as a mismatch.
+			COALESCE(
+			    CALCULATE(
+			        COUNTROWS(
+			            FILTER(
+			                FactKPI,
+			                VAR SrcLabel = FactKPI[RAG_Status_Src]
+			                VAR ExpectedStatus =
+			                    SWITCH(
+			                        SrcLabel,
+			                        "On Target", 1,
+			                        "At Risk", 2,
+			                        "Critical", 3,
+			                        BLANK()
+			                    )
+			                RETURN
+			                    NOT ISBLANK(SrcLabel) &&
+			                    (
+			                        ISBLANK(ExpectedStatus) ||
+			                        (
+			                            NOT ISBLANK(FactKPI[Status_Key_Baseline]) &&
+			                            FactKPI[Status_Key_Baseline] <> ExpectedStatus
+			                        )
+			                    )
+			            )
+			        ),
+			        REMOVEFILTERS()
+			    ),
+			    0
+			)
+		formatString: 0
+		lineageTag: a8b9c0d1-e2f3-4345-f678-a9b0c1d2e3f4
+
+	measure 'Governance-Driven Achievement Changes' =
+			
+			VAR Tolerance = 0.0001
+			RETURN
+			CALCULATE(
+			COUNTROWS(
+			FILTER(
+			FactKPI,
+			NOT ISBLANK(FactKPI[Achievement_Pct]) &&
+			NOT ISBLANK(FactKPI[Achievement_Pct_Baseline]) &&
+			ABS(FactKPI[Achievement_Pct] - FactKPI[Achievement_Pct_Baseline]) > Tolerance
+			)
+			)
+			)
+		formatString: 0
+		lineageTag: a1b2c3d4-e5f6-4708-9abc-d2e3f4a5b6c1
+
+	measure 'Governance-Driven Status Changes' =
+			
+			CALCULATE(
+			COUNTROWS(
+			FILTER(
+			FactKPI,
+			NOT ISBLANK(FactKPI[Status_Key]) &&
+			NOT ISBLANK(FactKPI[Status_Key_Baseline]) &&
+			FactKPI[Status_Key] <> FactKPI[Status_Key_Baseline]
+			)
+			)
+			)
+		formatString: 0
+		lineageTag: b2c3d4e5-f6a7-4819-abcd-e3f4a5b6c7d2
+
+	measure 'Orphan Status_Key' =
+			
+			COALESCE(
+			CALCULATE(
+			COUNTROWS(
+			FILTER(
+			FactKPI,
+			NOT ISBLANK(FactKPI[Status_Key]) &&
+			NOT CONTAINS(DimStatus, DimStatus[Status_Key], FactKPI[Status_Key])
+			)
+			),
+			REMOVEFILTERS()
+			),
+			0
+			)
+		formatString: 0
+		lineageTag: b9c0d1e2-f3a4-4456-a789-b0c1d2e3f4a5
+
+	measure 'Orphan Submission_Status_Key' =
+			
+			COALESCE(
+			CALCULATE(
+			COUNTROWS(
+			FILTER(
+			FactKPI,
+			NOT ISBLANK(FactKPI[Submission_Status_Key]) &&
+			NOT CONTAINS(DimSubmissionStatus, DimSubmissionStatus[Submission_Status_Key], FactKPI[Submission_Status_Key])
+			)
+			),
+			REMOVEFILTERS()
+			),
+			0
+			)
+		formatString: 0
+		lineageTag: c0d1e2f3-a4b5-4567-b890-c1d2e3f4a5b6
+
+	measure 'DimKPI Duplicate Keys' =
+			
+			COUNTROWS(DimKPI) - DISTINCTCOUNT(DimKPI[KPI_Code])
+		formatString: 0
+		lineageTag: d1e2f3a4-b5c6-4678-c901-d2e3f4a5b6c7
+
+	measure 'DimWeek Duplicate Keys' =
+			
+			COUNTROWS(DimWeek) - DISTINCTCOUNT(DimWeek[Week_Key])
+		formatString: 0
+		lineageTag: e2f3a4b5-c6d7-4789-d012-e3f4a5b6c7d8
+
+	measure 'DQ Governance Gap' =
+			
+			// 0 = every DimKPI row has an Is_Rated governance decision; BLANK only if DimKPI is empty.
+			VAR KPIRows = COUNTROWS(DimKPI)
+			VAR Gaps =
+			    COUNTROWS(
+			        FILTER(
+			            DimKPI,
+			            ISBLANK(DimKPI[Is_Rated])
+			        )
+			    )
+			RETURN
+			IF(
+			    KPIRows > 0,
+			    COALESCE(Gaps, 0),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: f3a4b5c6-d7e8-4890-e123-f4a5b6c7d8e9
+
+	measure 'DQ Unknown Submission' =
+			
+			// BLANK = not applicable: the source carries no Submission_Status values.
+			VAR HasSubmissionData =
+			    CALCULATE(
+			        COUNTROWS(FactKPI),
+			        NOT ISBLANK(FactKPI[Submission_Status])
+			    ) > 0
+			VAR UnknownRows =
+			    COUNTROWS(
+			        FILTER(
+			            FactKPI,
+			            FactKPI[Submission_Status_QC] = "UNKNOWN_VALUE"
+			        )
+			    )
+			RETURN
+			IF(
+			    HasSubmissionData,
+			    COALESCE(UnknownRows, 0),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: a4b5c6d7-e8f9-4901-f234-a5b6c7d8e9f0
+
+	measure 'Target mismatch count' =
+			
+			// QA only: fact-row Target vs governed DimKPI[Target_Default] (KPI Master Target).
+			// FactKPI[KPI_Target_Default] is not used because it is not populated upstream.
+			// BLANK = no comparable rows (gate not applicable).
+			VAR Tolerance = 0.0001
+			VAR Comparable =
+			    FILTER(
+			        FactKPI,
+			        NOT ISBLANK(FactKPI[Target]) &&
+			        NOT ISBLANK(RELATED(DimKPI[Target_Default]))
+			    )
+			VAR ComparedRows = COUNTROWS(Comparable)
+			VAR MismatchRows =
+			    COUNTROWS(
+			        FILTER(
+			            Comparable,
+			            ABS(FactKPI[Target] - RELATED(DimKPI[Target_Default])) > Tolerance
+			        )
+			    )
+			RETURN
+			IF(
+			    ComparedRows > 0,
+			    COALESCE(MismatchRows, 0),
+			    BLANK()
+			)
+		formatString: 0
+		lineageTag: b5c6d7e8-f9a0-4012-a345-b6c7d8e9f0a1
+
+	measure 'Default Reporting Week Key' =
+			
+			MAX(ReportConfig[Default_Reporting_Week_Key])
+		formatString: 0
+		lineageTag: c6d7e8f9-a0b1-4123-b456-c7d8e9f0a1b2
+
+	measure 'Selected Week Key' =
+			
+			IF(
+			HASONEVALUE(DimWeek[Week_Key]),
+			SELECTEDVALUE(DimWeek[Week_Key]),
+			[Default Reporting Week Key]
+			)
+		formatString: 0
+		lineageTag: d7e8f9a0-b1c2-4234-c567-d8e9f0a1b2c3
+
+	measure 'Selected Week End' =
+			
+			CALCULATE(
+			MAX(DimWeek[Week_End]),
+			ALL(DimWeek),
+			TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		lineageTag: e8f9a0b1-c2d3-4345-d678-e9f0a1b2c3d4
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	measure 'Prior Week Key' =
+			
+			VAR SelectedKey = [Selected Week Key]
+			RETURN
+			MAXX(
+			FILTER(
+			ALL(DimWeek[Week_Key]),
+			DimWeek[Week_Key] < SelectedKey
+			),
+			DimWeek[Week_Key]
+			)
+		formatString: 0
+		lineageTag: f9a0b1c2-d3e4-4456-e789-f0a1b2c3d4e5
+
+	measure 'Selected Week No' =
+			
+			CALCULATE(
+			MAX(DimWeek[Week_No]),
+			ALL(DimWeek),
+			TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0
+		lineageTag: d1e2f3a4-b5c6-4678-9012-e3f4a5b6c7d1
+
+	measure 'Selected Reporting Year' =
+			
+			CALCULATE(
+			MAX(DimWeek[Reporting_Year]),
+			ALL(DimWeek),
+			TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0
+		lineageTag: e2f3a4b5-c6d7-4789-0123-f4a5b6c7d8e2
+
+	measure 'Selected Week Label' =
+			
+			CALCULATE(
+			MAX(DimWeek[Week_Label]),
+			ALL(DimWeek),
+			TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		lineageTag: f3a4b5c6-d7e8-4890-1234-a5b6c7d8e9f3
+
+	measure 'On Target Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] = 1
+			)
+		formatString: 0
+		lineageTag: a0b1c2d3-e4f5-4567-f890-a1b2c3d4e5f6
+
+	measure 'At Risk Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] = 2
+			)
+		formatString: 0
+		lineageTag: b1c2d3e4-f5a6-4678-a901-b2c3d4e5f6a7
+
+	measure 'Critical Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] = 3
+			)
+		formatString: 0
+		lineageTag: c2d3e4f5-a6b7-4789-b012-c3d4e5f6a7b8
+
+	measure 'Not Rated Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] = 0
+			)
+		formatString: 0
+		lineageTag: d3e4f5a6-b7c8-4890-c123-d4e5f6a7b8c9
+
+	measure 'Rated Assessments' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] <> 0,
+			NOT ISBLANK(FactKPI[Status_Key])
+			)
+		formatString: 0
+		lineageTag: e4f5a6b7-c8d9-4901-d234-e5f6a7b8c9d0
+
+	measure 'On Target Rate' =
+			
+			DIVIDE(
+			[On Target Assessments],
+			[Rated Assessments],
+			0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f5a6b7c8-d9e0-4012-e345-f6a7b8c9d0e1
+
+	measure 'At Risk Rate' =
+			
+			DIVIDE(
+			[At Risk Assessments],
+			[Rated Assessments],
+			0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a4b5c6d7-e8f9-4901-2345-b6c7d8e9f0a4
+
+	measure 'Critical Rate' =
+			
+			VAR Rated =
+			    [Rated Assessments]
+			VAR Critical =
+			    COALESCE(
+			        [Critical Assessments],
+			        0
+			    )
+			RETURN
+			IF(
+			    NOT ISBLANK(Rated)
+			        && Rated > 0,
+			    DIVIDE(
+			        Critical,
+			        Rated
+			    ),
+			    BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b5c6d7e8-f9a0-4012-3456-c7d8e9f0a1b5
+
+	measure 'KPI Exception Count' =
+			
+			CALCULATE(
+			[KPI Assessments],
+			FactKPI[Status_Key] IN {2, 3}
+			)
+		formatString: 0
+		lineageTag: c6d7e8f9-a0b1-4123-4567-d8e9f0a1b2c6
+
+	measure 'KPI Exception Rate' =
+			
+			DIVIDE(
+			[KPI Exception Count],
+			[Rated Assessments],
+			0
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: d7e8f9a0-b1c2-4234-5678-e9f0a1b2c3d7
+
+	measure 'Due Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] IN {2, 3, 4, 5}),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: a6b7c8d9-e0f1-4123-f456-a7b8c9d0e1f2
+
+	measure 'Submitted Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] = 3),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: b7c8d9e0-f1a2-4234-a567-b8c9d0e1f2a3
+
+	measure 'Returned Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] = 4),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: c8d9e0f1-a2b3-4345-b678-c9d0e1f2a3b4
+
+	measure 'Approved Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] = 5),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: d9e0f1a2-b3c4-4456-c789-d0e1f2a3b4c5
+
+	measure 'Pending Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] = 2),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: e0f1a2b3-c4d5-4567-d890-e1f2a3b4c5d6
+
+	measure 'Assessment Completion %' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			DIVIDE(
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] IN {3, 4, 5}),
+			[Due Assessments]
+			),
+			BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: f1a2b3c4-d5e6-4678-e901-f2a3b4c5d6e7
+
+	measure 'Assessment Approval %' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			DIVIDE(
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Submission_Status_Key] = 5),
+			[Due Assessments]
+			),
+			BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a2b3c4d5-e6f7-4789-f012-a3b4c5d6e7f8
+
+	measure 'Approval Backlog' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(
+			COUNTROWS(FactKPI),
+			ALL(DimWeek),
+			FactKPI[Submission_Status_Key] IN {3, 4},
+			FactKPI[Week_Key] <= [Selected Week Key]
+			),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: b3c4d5e6-f7a8-4890-a123-b4c5d6e7f8a9
+
+	measure 'Missing Assessments' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Submission_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(
+			COUNTROWS(FactKPI),
+			ALL(DimWeek),
+			FactKPI[Submission_Status_Key] = 2,
+			FactKPI[Week_Key] <= [Selected Week Key]
+			),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: c4d5e6f7-a8b9-4901-b234-c5d6e7f8a9b0
+
+	measure 'Open Actions' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Action_Status_Key] = 1),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: d5e6f7a8-b9c0-4012-c345-d6e7f8a9b0c1
+
+	measure 'In Progress Actions' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Action_Status_Key] = 2),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: e6f7a8b9-c0d1-4123-d456-e7f8a9b0c1d2
+
+	measure 'Pending Verification' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Action_Status_Key] = 3),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: f7a8b9c0-d1e2-4234-e567-f8a9b0c1d2e4
+
+	measure 'Closed Actions' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Action_Status_Key] = 4),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: a8b9c0d1-e2f3-4345-f678-a9b0c1d2e3f5
+
+	measure 'Action Closure Rate' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			RETURN
+			IF(
+			HasData,
+			DIVIDE(
+			CALCULATE(COUNTROWS(FactKPI), FactKPI[Action_Status_Key] = 4),
+			CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key]))
+			),
+			BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: b9c0d1e2-f3a4-4456-a789-b0c1d2e3f4a6
+
+	measure 'Overdue Actions' =
+			
+			VAR HasData = CALCULATE(COUNTROWS(FactKPI), NOT ISBLANK(FactKPI[Action_Status_Key])) > 0
+			VAR WeekEnd = [Selected Week End]
+			RETURN
+			IF(
+			HasData,
+			CALCULATE(
+			COUNTROWS(FactKPI),
+			FactKPI[Due_Date] < WeekEnd,
+			FactKPI[Action_Status_Key] <> 4
+			),
+			BLANK()
+			)
+		formatString: 0
+		lineageTag: c0d1e2f3-a4b5-4567-b890-c1d2e3f4a5b7
+
+	measure 'Critical KPIs' =
+			
+			CALCULATE(
+			DISTINCTCOUNT(FactKPI[KPI_Code]),
+			FactKPI[Status_Key] = 3
+			)
+		formatString: 0
+		lineageTag: eca37643-364b-42ec-9725-dec1a79e6c1c
+
+	measure 'Projects Requiring Attention' =
+			
+			VAR SelectedWeekKey =
+			   [Selected Week Key]
+			RETURN
+			COUNTROWS(
+			   FILTER(
+			       VALUES(DimProject[Contract_No]),
+			       VAR RatedCount =
+			           CALCULATE(
+			               COUNTROWS(FactKPI),
+			               REMOVEFILTERS(DimWeek),
+			               TREATAS(
+			                   {SelectedWeekKey},
+			                   DimWeek[Week_Key]
+			               ),
+			               FactKPI[Status_Key] IN {1, 2, 3}
+			           )
+			       VAR CriticalCount =
+			           CALCULATE(
+			               COUNTROWS(FactKPI),
+			               REMOVEFILTERS(DimWeek),
+			               TREATAS(
+			                   {SelectedWeekKey},
+			                   DimWeek[Week_Key]
+			               ),
+			               FactKPI[Status_Key] = 3
+			           )
+			       VAR CriticalRate =
+			           DIVIDE(
+			               CriticalCount,
+			               RatedCount
+			           )
+			       VAR CurrentAchievement =
+			           CALCULATE(
+			               AVERAGE(FactKPI[Achievement_Pct]),
+			               REMOVEFILTERS(DimWeek),
+			               TREATAS(
+			                   {SelectedWeekKey},
+			                   DimWeek[Week_Key]
+			               )
+			           )
+			       // DEMO management-attention thresholds (Scenario E) - NOT an approved
+			       // operational policy; to be reviewed against real consultant data.
+			       // Rule: Critical Rate >= 60% AND Current Week Achievement < 85%.
+			       // Exception Rate is intentionally excluded (non-discriminating in DEMO data).
+			       RETURN
+			           RatedCount > 0
+			               && CriticalRate >= 0.60
+			               && NOT ISBLANK(CurrentAchievement)
+			               && CurrentAchievement < 0.85
+			   )
+			)
+		formatString: 0
+		lineageTag: 50c6e415-54a6-4649-a765-b95793e80400
+
+	measure 'Weekly Achievement Trend' =
+			
+			VAR SelKey =
+			    [Selected Week Key]
+			VAR AxisKey =
+			    SELECTEDVALUE(ReportingWeek[Week_Key])
+			RETURN
+			IF(
+			    NOT ISBLANK(AxisKey)
+			        && AxisKey <= SelKey,
+			    CALCULATE(
+			        [Average Achievement],
+			        REMOVEFILTERS(DimWeek),
+			        TREATAS(
+			            {AxisKey},
+			            DimWeek[Week_Key]
+			        )
+			    ),
+			    BLANK()
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 18a307fd-6a20-4eee-a7fe-8f75ea23ef41
+
+	column Placeholder
+		isHidden
+		lineageTag: f63544c6-f027-4679-8097-6325fea52321
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Measure = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				"Placeholder", STRING,
+				{{"Measures"}}
+				)
+
+	annotation PBI_Id = e4c239b20e7049ee95091bda4c81e1a3
+

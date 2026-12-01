@@ -1,0 +1,59 @@
+table ReportingWeek
+	lineageTag: d4e5f6a7-b8c9-4123-c456-d7e8f9a0b1c4
+
+	column Week_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: e5f6a7b8-c9d0-4234-d567-e8f9a0b1c2d5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week_Key]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Label
+		dataType: string
+		lineageTag: f6a7b8c9-d0e1-4345-e678-f9a0b1c2d3e6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week_Label]
+		sortByColumn: Week_No
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a7b8c9d0-e1f2-4456-f789-a0b1c2d3e4f7
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Reporting_Year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_No
+		dataType: int64
+		formatString: 0
+		lineageTag: b8c9d0e1-f2a3-4567-a890-b1c2d3e4f5a8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Week_No]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReportingWeek = calculated
+		mode: import
+		source =
+				
+				SELECTCOLUMNS(
+				DimWeek,
+				"Week_Key", DimWeek[Week_Key],
+				"Week_Label", DimWeek[Week_Label],
+				"Reporting_Year", DimWeek[Reporting_Year],
+				"Week_No", DimWeek[Week_No]
+				)
+
+	annotation PBI_Id = d4e5f6a7b8c970123456789012def3
+

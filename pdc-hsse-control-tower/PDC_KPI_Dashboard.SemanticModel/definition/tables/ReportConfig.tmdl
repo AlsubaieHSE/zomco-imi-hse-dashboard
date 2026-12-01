@@ -1,0 +1,27 @@
+table ReportConfig
+	lineageTag: c9d0e1f2-a3b4-4678-b901-c2d3e4f5a6b9
+
+	column Default_Reporting_Week_Key
+		dataType: int64
+		formatString: 0
+		lineageTag: d0e1f2a3-b4c5-4789-c012-d3e4f5a6b7c0
+		summarizeBy: none
+		sourceColumn: Default_Reporting_Week_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ReportConfig = m
+		mode: import
+		source =
+				let
+				    Source = #table(
+				        type table [Default_Reporting_Week_Key = Int64.Type],
+				        {{Default_Reporting_Week_Key}}
+				    )
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

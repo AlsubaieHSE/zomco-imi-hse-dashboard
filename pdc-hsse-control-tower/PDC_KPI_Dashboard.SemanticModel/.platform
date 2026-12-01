@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "PDC_KPI_Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "e4110452-9501-45b3-b90d-39058f03a04a"
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "c162e60030ed50058770",
+  "displayName": "Project & Contractor Performance",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 2,
+                    "Percent": 0.6
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "82D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80023",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80024",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80025",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80030",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80010",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80040",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80031",
+      "target": "f1b2c3d4e5f6a7b80050",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80023",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80024",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80025",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80030",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80010",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80031",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80040",
+      "target": "f1b2c3d4e5f6a7b80050",
+      "type": "DataFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80021",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80022",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80023",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80024",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80025",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80030",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80010",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80031",
+      "type": "NoFilter"
+    },
+    {
+      "source": "f1b2c3d4e5f6a7b80050",
+      "target": "f1b2c3d4e5f6a7b80040",
+      "type": "NoFilter"
+    }
+  ]
+}

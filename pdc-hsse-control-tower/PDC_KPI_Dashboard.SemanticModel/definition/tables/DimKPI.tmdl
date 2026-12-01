@@ -1,0 +1,276 @@
+table DimKPI
+	lineageTag: 36cfe890-a40a-4744-a627-5c0a546b28f5
+
+	column KPI_Code
+		dataType: string
+		lineageTag: 9c154e85-acba-4d28-9503-b3b71561abf2
+		summarizeBy: none
+		sourceColumn: KPI_Code
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_ID
+		dataType: int64
+		formatString: 0
+		lineageTag: 22c6765a-e597-4473-bd4e-22de746a383a
+		summarizeBy: none
+		sourceColumn: Source_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Sheet_KPI_Name
+		dataType: string
+		lineageTag: 3a3fe976-e58b-40b0-b4bc-511172d3d6c1
+		summarizeBy: none
+		sourceColumn: Data_Sheet_KPI_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Definition_Sheet_KPI_Name
+		dataType: string
+		lineageTag: 2c9afbb5-214b-4bc1-bce7-05e9bdf5b1ec
+		summarizeBy: none
+		sourceColumn: Definition_Sheet_KPI_Name
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		dataType: string
+		lineageTag: 2077f077-633a-4aeb-aab2-134ed98309cd
+		summarizeBy: none
+		sourceColumn: Description
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column KPI_Domain
+		dataType: string
+		lineageTag: 29ccbcb5-73a6-4165-b9e1-fc37c48dce6c
+		summarizeBy: none
+		sourceColumn: KPI_Domain
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Indicator_Nature
+		dataType: string
+		lineageTag: c1ca3e18-38c7-4ddd-8ff9-0c2c9f1d564b
+		summarizeBy: none
+		sourceColumn: Indicator_Nature
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Business_Line
+		dataType: string
+		lineageTag: 254397f9-930e-4250-b857-87bf8cdc4aae
+		summarizeBy: none
+		sourceColumn: Business_Line
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operating_Area
+		dataType: string
+		lineageTag: 2c8499d9-8fee-40da-a1c1-aed098f2c36f
+		summarizeBy: none
+		sourceColumn: Operating_Area
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department
+		dataType: string
+		lineageTag: 4c1a1a45-64ac-4dcb-b2ad-4585ead2757f
+		summarizeBy: none
+		sourceColumn: Department
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mapping_Status
+		dataType: string
+		lineageTag: 9d3e1d5a-f65f-4801-bf00-1d97d16e0ba3
+		summarizeBy: none
+		sourceColumn: Mapping_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Frequency
+		dataType: string
+		lineageTag: b9ac2724-bfe7-4b9d-9586-c79e6b15c3ee
+		summarizeBy: none
+		sourceColumn: Frequency
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calculation_Method
+		dataType: string
+		lineageTag: e7814f12-609f-48df-bb88-0ddf1de3765e
+		summarizeBy: none
+		sourceColumn: Calculation_Method
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proposed_Unit_Review
+		dataType: string
+		lineageTag: 3ec12c69-7063-4b38-a514-0a70e454485e
+		summarizeBy: none
+		sourceColumn: Proposed_Unit_Review
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Performance_Direction
+		dataType: string
+		lineageTag: e7930460-7d3c-4081-a157-a5b3c076a616
+		summarizeBy: none
+		sourceColumn: Performance_Direction
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_Default
+		dataType: double
+		formatString: 0.0
+		lineageTag: da6ddf91-09b2-4832-b566-654ea9e49a02
+		summarizeBy: none
+		sourceColumn: Target
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column RAG_Thresholds
+		dataType: string
+		lineageTag: 57fec0f4-99c1-43ef-8ed0-b6bfc24432bf
+		summarizeBy: none
+		sourceColumn: RAG_Thresholds
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Owner
+		dataType: string
+		lineageTag: b7a91474-4023-4d51-b999-377cc2b96adc
+		summarizeBy: none
+		sourceColumn: Data_Owner
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_System
+		dataType: string
+		lineageTag: 9aa43f70-60e7-43b1-a710-e06d7b56d05c
+		summarizeBy: none
+		sourceColumn: Source_System
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evidence_Requirement
+		dataType: string
+		lineageTag: fd06ec8d-068e-4919-ae52-c1b0c5012151
+		summarizeBy: none
+		sourceColumn: Evidence_Requirement
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Readiness_Score
+		dataType: int64
+		formatString: 0
+		lineageTag: 6cca315b-6105-4447-8372-8601ff0d3834
+		summarizeBy: none
+		sourceColumn: Data_Readiness_Score
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Readiness_Status
+		dataType: string
+		lineageTag: 356b91ad-8277-486e-b630-0f7ad34cae9b
+		summarizeBy: none
+		sourceColumn: Readiness_Status
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Issue_Note
+		dataType: string
+		lineageTag: c9f1c5ad-32ba-4d84-952e-85d2cc490afc
+		summarizeBy: none
+		sourceColumn: Issue_Note
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_File
+		dataType: string
+		lineageTag: 1c30a0b9-24b1-45dc-87de-719e20061d41
+		summarizeBy: none
+		sourceColumn: Source_File
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Rated
+		dataType: string
+		lineageTag: c2d3e4f5-a6b7-4890-9012-d3e4f5a6b7c8
+		summarizeBy: none
+		sourceColumn: Is_Rated
+
+		annotation SummarizationSetBy = Automatic
+
+	column Performance_Direction_Approved
+		dataType: string
+		lineageTag: d3e4f5a6-b7c8-4901-a013-e4f5a6b7c8d9
+		summarizeBy: none
+		sourceColumn: Performance_Direction_Approved
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimKPI = m
+		mode: import
+		source =
+				let
+				    Source = KPI_Master_Raw,
+				    MergedGovernance = Table.NestedJoin(Source, {"KPI_Code"}, KPI_Governance_Raw, {"KPI_Code"}, "GovernanceData", JoinKind.LeftOuter),
+				    ExpandedGovernance = Table.ExpandTableColumn(MergedGovernance, "GovernanceData", {"Is_Rated", "Performance_Direction_Approved"}, {"Is_Rated", "Performance_Direction_Approved"})
+				in
+				    ExpandedGovernance
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

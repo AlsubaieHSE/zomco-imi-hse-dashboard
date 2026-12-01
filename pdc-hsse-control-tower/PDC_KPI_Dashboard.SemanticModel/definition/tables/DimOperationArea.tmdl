@@ -1,0 +1,38 @@
+table DimOperationArea
+	lineageTag: 009f18b0-679e-43a2-a4bd-ada07ee5c36b
+
+	column Operating_Area
+		lineageTag: d9929ab7-f2fc-4fb7-9f16-ae7b4d466dda
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Operating_Area]
+		sortByColumn: Area_Sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area_Sort
+		formatString: 0
+		lineageTag: 704458a5-df2d-4cbe-955d-4025e3699c6c
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Area_Sort]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimOperationArea = calculated
+		mode: import
+		source =
+				
+				DATATABLE(
+				"Operating_Area", STRING,
+				"Area_Sort", INTEGER,
+				{
+				{"COA", 1},
+				{"SOA", 2},
+				{"EOA", 3},
+				{"WOA", 4}
+				}
+				)
+
+	annotation PBI_Id = 9ef4aa7a196a4ca599f1950531eed764
+

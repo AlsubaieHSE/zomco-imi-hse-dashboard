@@ -1,0 +1,242 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "b3e7f1a2000000000t0c",
+  "position": {
+    "x": 10,
+    "y": 414,
+    "z": 3000,
+    "height": 298,
+    "width": 1260,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "C · Assurance & Governance Notes",
+                    "textStyle": {
+                      "fontSize": "12pt",
+                      "color": "#0b3a5b",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  DEMO dataset: consultant, project, contractor and KPI values are synthetic and provided for presentation only. Not approved for operational decisions.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  REVIEW KPIs (22 of 123) remain Not Rated (Status 0) pending governance approval and are excluded from rated rates.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Action_Status_Key is not populated in the current model (null for all rows). Governed action lifecycle measures (Open / In Progress / Pending Verification / Closed / Closure Rate) are therefore not presented.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Closure_Status is carried from the consultant source for reference only. It is a single snapshot value without closure dates and does not represent a fully governed action lifecycle.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  A historical Overdue Actions KPI is intentionally not presented: due dates fall after each reporting week and actions are re-issued weekly, so the current source does not support a defensible as-of-week calculation.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  QA gates repaired (G.1): Baseline Achievement Recon compares baseline and source on a common 0-100 scale (tolerance 0.01); Baseline RAG Recon maps On Target / At Risk / Critical to baseline status keys 1 / 2 / 3 and counts unmapped labels as mismatches; Target Mismatch compares the fact-row Target with the governed DimKPI target.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "•  Unknown Submission shows -- (not applicable): the consultant source does not carry a Submission_Status field.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Status: DEMO - pending Power BI validation and governance sign-off. Not production-approved.",
+                    "textStyle": {
+                      "fontSize": "9pt",
+                      "color": "#B42318",
+                      "fontWeight": "bold"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "width": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0.6
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

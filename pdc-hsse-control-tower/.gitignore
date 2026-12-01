@@ -1,0 +1,4 @@
+# Microsoft-recommended PBIP exclusions (user-specific / binary cache).
+# The full release zip under releases/ carries cache.abf for convenience.
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
