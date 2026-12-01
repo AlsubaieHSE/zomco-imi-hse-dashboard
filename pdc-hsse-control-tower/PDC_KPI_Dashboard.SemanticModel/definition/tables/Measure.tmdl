@@ -797,6 +797,883 @@ table Measure
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 18a307fd-6a20-4eee-a7fe-8f75ea23ef41
 
+	/// Individual consultant (person) in scope. Display label only; DimConsultant[Consultant_ID] is the key.
+	measure 'Consultant Display Name' =
+			
+			VAR _name = SELECTEDVALUE(DimConsultant[Consultant_Name])
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    NOT ISBLANK(_name), _name,
+			    ISFILTERED(DimConsultant[Consultant_Name]) || ISFILTERED(DimConsultant[Consultant_ID]), "Multiple consultants selected",
+			    "All consultants - select one"
+			)
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 53ec392d-e1f5-4fd8-942d-b07bd4076460
+
+	/// Employer of the selected consultant. Supplementary only; sourced from the optional Consultant_Master (never inferred).
+	measure 'Consultant Company Display' =
+			
+			IF(
+			    HASONEVALUE(DimConsultant[Consultant_ID]),
+			    COALESCE(SELECTEDVALUE(DimConsultant[Consultant_Company]), "Not provided in source"),
+			    "-"
+			)
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 7c2ebc05-8c92-47a2-9eb9-8e341b25e5bf
+
+	/// Stable technical key of the selected consultant.
+	measure 'Consultant ID Display' =
+			
+			IF(HASONEVALUE(DimConsultant[Consultant_ID]), SELECTEDVALUE(DimConsultant[Consultant_ID]), "-")
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 479ca97b-5d0c-42ad-a9b8-9e5876780f2c
+
+	/// Where the identity comes from (Entity Master vs unverified Data_Export) and its verification state.
+	measure 'Consultant Identity Provenance' =
+			
+			IF(
+			    HASONEVALUE(DimConsultant[Consultant_ID]),
+			    SELECTEDVALUE(DimConsultant[Identity_Provenance]) & " | " & SELECTEDVALUE(DimConsultant[Identity_Verification_Status]),
+			    "-"
+			)
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: fb969b74-231c-4a42-864c-7d962d20a2f3
+
+	/// Exported KPI assessment rows (FactKPI) in the selected reporting week for the current filter context.
+	measure 'Week KPI Rows' =
+			
+			CALCULATE(
+			    COUNTROWS(FactKPI),
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: f9112bdd-aa39-4107-a037-feefad23d3de
+
+	/// Distinct Contract_No with at least one exported KPI row in the selected week (assignment as recorded in Data_Export; not contract-verified).
+	measure 'Assigned Projects' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactKPI[Contract_No]),
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 7f61c2e6-8008-46f3-a665-00309a5bf8f5
+
+	/// Distinct Contract_No with at least one KPI_Value entered in the selected week. Project contract status (active/closed) is not in source.
+	measure 'Projects Reporting' =
+			
+			VAR _n =
+			    CALCULATE(
+			        DISTINCTCOUNT(FactKPI[Contract_No]),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[KPI_Value])
+			    )
+			RETURN
+			IF([Week KPI Rows] > 0, COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 25702c6b-fc82-4903-a817-cdfe49c7a5b9
+
+	/// Operation Areas of the projects exported for the selected week.
+	measure 'Operation Areas Covered' =
+			
+			CALCULATE(
+			    CONCATENATEX(VALUES(FactKPI[Operating_Area]), FactKPI[Operating_Area], ", ", FactKPI[Operating_Area], ASC),
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 141e8b57-b09b-4b7b-a469-62edb1ed53c5
+
+	/// Distinct departments of the projects exported for the selected week.
+	measure 'Departments Covered' =
+			
+			CALCULATE(
+			    DISTINCTCOUNT(FactKPI[Department]),
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 4b7dc0af-2d3b-4a0e-b9c2-77735e4aeccf
+
+	/// Reporting week driving every week-pinned measure on the page.
+	measure 'Reporting Week Display' =
+			
+			COALESCE([Selected Week Label], "Week key " & [Selected Week Key])
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: 78d93024-0dcc-4073-ad8a-86617f3a4399
+
+	/// Export-based reporting state for the selected week: projects reporting vs assigned, and missing KPI values.
+	measure 'Portfolio Reporting Status' =
+			
+			VAR _rows = [Week KPI Rows]
+			VAR _assigned = [Assigned Projects]
+			VAR _reporting = [Projects Reporting]
+			VAR _missing = [Missing KPI Values]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    COALESCE(_rows, 0) = 0, "No export rows for week",
+			    _reporting = 0, "No KPI values entered",
+			    _reporting = _assigned && _missing = 0, "All projects reporting, complete",
+			    _reporting = _assigned, "All reporting; " & FORMAT(_missing, "#,0") & " values missing",
+			    FORMAT(_reporting, "0") & " of " & FORMAT(_assigned, "0") & " projects reporting"
+			)
+		displayFolder: Consultant Intelligence\A Profile
+		lineageTag: f2b8a38b-da86-43d4-9cf1-b44ad15e817e
+
+	/// PROVISIONAL aggregation. Mean of project-level average Achievement_Pct, selected week: each project counts once regardless of how many KPIs it rates. Not-rated KPIs (blank Achievement_Pct) excluded. Compare with KPI-weighted [Current Week Achievement].
+	measure 'Portfolio Achievement (Project-Weighted)' =
+			
+			CALCULATE(
+			    AVERAGEX(
+			        VALUES(FactKPI[Contract_No]),
+			        CALCULATE(AVERAGE(FactKPI[Achievement_Pct]))
+			    ),
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: b52831eb-51ce-4f70-b003-12c0da2c55cf
+
+	/// Rated assessments (Status 1-3) in the selected week. Denominator of every rate below.
+	measure 'Week Rated Assessments' =
+			
+			CALCULATE(
+			    [Rated Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: ecb895b1-4073-48b3-bf0c-1f15031f6091
+
+	/// Status 1 (On Target) assessments, selected week.
+	measure 'Week On Target Assessments' =
+			
+			CALCULATE(
+			    [On Target Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 97e1629c-7153-487c-a279-56e80673a304
+
+	/// Status 2 (At Risk) assessments, selected week.
+	measure 'Week At Risk Assessments' =
+			
+			CALCULATE(
+			    [At Risk Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: e7609c23-7d4f-47d9-901e-615093841aea
+
+	/// Status 3 (Critical) assessments, selected week.
+	measure 'Week Critical Assessments' =
+			
+			CALCULATE(
+			    [Critical Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: e6407f88-470d-4895-94ab-6b672ba4fa39
+
+	/// At Risk + Critical assessments, selected week.
+	measure 'Week KPI Exception Count' =
+			
+			CALCULATE(
+			    [KPI Exception Count],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 1ae97a8b-b9d7-4d61-8ce7-4e128503dbe2
+
+	/// Status 0 (governance Not Rated) assessments, selected week - excluded from rates.
+	measure 'Week Not Rated Assessments' =
+			
+			CALCULATE(
+			    [Not Rated Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 105632f7-d273-48bf-b4c2-3090f55683f5
+
+	/// On Target assessments / Rated assessments, pinned to the selected week (reuses [On Target Rate]).
+	measure 'Week On Target Rate' =
+			
+			CALCULATE(
+			    [On Target Rate],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: dc79c67d-5645-4265-9cf8-d595c17ddda2
+
+	/// At Risk assessments / Rated assessments, pinned to the selected week (reuses [At Risk Rate]).
+	measure 'Week At Risk Rate' =
+			
+			CALCULATE(
+			    [At Risk Rate],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: a8e552a5-a309-453e-bc48-80821bef5051
+
+	/// Critical assessments / Rated assessments, pinned to the selected week (reuses [Critical Rate]).
+	measure 'Week Critical Rate' =
+			
+			CALCULATE(
+			    [Critical Rate],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 4aef3fcb-2faa-4f05-bc45-01cf7a21520a
+
+	/// (At Risk + Critical) / Rated assessments, pinned to the selected week (reuses [KPI Exception Rate]).
+	measure 'Week KPI Exception Rate' =
+			
+			CALCULATE(
+			    [KPI Exception Rate],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 4940fd69-7644-41ea-8c3e-5e293544034f
+
+	/// Week Rated Assessments / Week KPI Rows. Shows how much of the exported portfolio could be rated at all (missing values and Not Rated KPIs reduce it).
+	measure 'Rated Coverage %' =
+			
+			DIVIDE([Week Rated Assessments], [Week KPI Rows])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 5afd35d7-7353-4039-af43-b6bb6eef2b5b
+
+	/// Existing [Achievement Change] (KPI-weighted, raw) expressed in percentage points. Includes composition effects from KPIs entering/leaving the rated set.
+	measure 'Achievement Change (pp)' =
+			
+			[Achievement Change] * 100
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: 344fcc1c-6aa8-4eee-b180-68c563038a41
+
+	/// Per project: applies the EXISTING [Projects Requiring Attention] rule (DEMO thresholds: Critical Rate >= 60% AND achievement < 85%; not approved policy).
+	measure 'Attention Status' =
+			
+			VAR _rows = [Week KPI Rows]
+			VAR _rated = [Week Rated Assessments]
+			VAR _flag = [Projects Requiring Attention]
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    COALESCE(_rows, 0) = 0, BLANK(),
+			    COALESCE(_rated, 0) = 0, "Not assessable",
+			    HASONEVALUE(DimProject[Contract_No]), IF(_flag > 0, "Requires attention", "Within thresholds"),
+			    FORMAT(COALESCE(_flag, 0), "0") & " require attention"
+			)
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: b69bd5d0-b500-493f-a93a-87f1549df224
+
+	/// Formatting helper for [Attention Status]. Red only for the governed attention flag; grey for not assessable.
+	measure 'Attention Status Color' =
+			
+			VAR _s = [Attention Status]
+			RETURN
+			SWITCH(TRUE(), ISBLANK(_s), BLANK(), _s = "Requires attention", "#D92D20", _s = "Not assessable", "#98A2B3", "#344054")
+		displayFolder: Consultant Intelligence\B Portfolio Performance
+		lineageTag: c70e6e4e-dfcf-4dca-84f4-18315d914c86
+
+	/// Selected-week minus prior-week average Achievement_Pct, computed ONLY on project x KPI pairs rated in BOTH weeks, in percentage points. Removes changes caused purely by newly available or missing data.
+	measure 'Like-for-Like Achievement Change (pp)' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _curPairs =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			        TREATAS({_cur}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[Achievement_Pct])
+			    )
+			VAR _priPairs =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			        TREATAS({_pri}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[Achievement_Pct])
+			    )
+			VAR _common = INTERSECT(_curPairs, _priPairs)
+			VAR _curAvg =
+			    CALCULATE(AVERAGE(FactKPI[Achievement_Pct]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), _common)
+			VAR _priAvg =
+			    CALCULATE(AVERAGE(FactKPI[Achievement_Pct]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), _common)
+			RETURN
+			IF(
+			    NOT ISBLANK(_pri) && COUNTROWS(_common) > 0,
+			    (_curAvg - _priAvg) * 100
+			)
+		formatString: +0.0;-0.0;0.0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: c63f0bca-d9b9-4973-bd74-b42e50afc0b5
+
+	/// Comparable project x KPI pairs (rated in both weeks) / pairs rated in the selected week. Low coverage = weekly change is not representative.
+	measure 'Like-for-Like Coverage %' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _curPairs =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			        TREATAS({_cur}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[Achievement_Pct])
+			    )
+			VAR _priPairs =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			        TREATAS({_pri}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[Achievement_Pct])
+			    )
+			VAR _common = INTERSECT(_curPairs, _priPairs)
+			RETURN
+			IF(NOT ISBLANK(_pri) && COUNTROWS(_curPairs) > 0, DIVIDE(COUNTROWS(_common), COUNTROWS(_curPairs)))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: c55299b8-d299-4790-bbcc-48270ee425db
+
+	/// Direction of [Like-for-Like Achievement Change (pp)] rounded to the displayed 0.1 pp precision. No threshold policy is implied.
+	measure 'Performance Trend' =
+			
+			VAR _d = [Like-for-Like Achievement Change (pp)]
+			VAR _r = ROUND(_d, 1)
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0, BLANK(),
+			    ISBLANK(_d), "No comparable prior week",
+			    _r > 0, "Improving",
+			    _r < 0, "Deteriorating",
+			    "Stable"
+			)
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: efc65591-436b-4a4c-8db0-bcdde031d2ae
+
+	/// Formatting helper for trend labels (semantic colours).
+	measure 'Performance Trend Color' =
+			
+			SWITCH([Performance Trend], "Improving", "#12B76A", "Deteriorating", "#D92D20", "Stable", "#344054", "#98A2B3")
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 0a4f86b3-0f6d-4a8d-9d04-f4aac31b3a03
+
+	/// Projects whose like-for-like change is > 0.0 pp (rounded), selected vs prior week.
+	measure 'Projects Improving' =
+			
+			VAR _projects =
+			    CALCULATETABLE(
+			        VALUES(FactKPI[Contract_No]),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			    )
+			VAR _n =
+			    COUNTROWS(
+			        FILTER(_projects, ROUND([Like-for-Like Achievement Change (pp)], 1) > 0)
+			    )
+			RETURN
+			IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK([Prior Week Key]), COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 1f21d980-0d87-456a-81b6-24e36d4cc435
+
+	/// Projects whose like-for-like change is < 0.0 pp (rounded), selected vs prior week.
+	measure 'Projects Deteriorating' =
+			
+			VAR _projects =
+			    CALCULATETABLE(
+			        VALUES(FactKPI[Contract_No]),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])
+			    )
+			VAR _n =
+			    COUNTROWS(
+			        FILTER(_projects, ROUND([Like-for-Like Achievement Change (pp)], 1) < 0)
+			    )
+			RETURN
+			IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK([Prior Week Key]), COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 88345aa0-3265-4d02-9d9a-c136aecc3d94
+
+	/// Status 3 assessments in the week before the selected week.
+	measure 'Critical Assessments (Prior Week)' =
+			
+			CALCULATE(
+			    [Critical Assessments],
+			    REMOVEFILTERS(DimWeek),
+			    TREATAS({[Prior Week Key]}, DimWeek[Week_Key])
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 1ecddeca-2734-4513-8f6f-7868859713da
+
+	/// Week Critical Assessments minus prior-week Critical Assessments (raw counts; read with [Like-for-Like Coverage %]). Blank when either week has no rows.
+	measure 'Critical Movement' =
+			
+			VAR _priRows =
+			    CALCULATE(
+			        COUNTROWS(FactKPI),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Prior Week Key]}, DimWeek[Week_Key])
+			    )
+			RETURN
+			IF(
+			    COALESCE([Week KPI Rows], 0) > 0 && COALESCE(_priRows, 0) > 0,
+			    COALESCE([Week Critical Assessments], 0) - COALESCE([Critical Assessments (Prior Week)], 0)
+			)
+		formatString: +#,0;-#,0;0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 38443db9-7765-4e77-82f9-9a1bad2b27ff
+
+	/// Project x KPI pairs rated Critical in BOTH the selected and the prior week (recurring exceptions).
+	measure 'Recurring Critical KPIs' =
+			
+			VAR _cur =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]),
+			        FactKPI[Status_Key] = 3
+			    )
+			VAR _pri =
+			    CALCULATETABLE(
+			        SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Prior Week Key]}, DimWeek[Week_Key]),
+			        FactKPI[Status_Key] = 3
+			    )
+			RETURN
+			IF(
+			    COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK([Prior Week Key]),
+			    COALESCE(COUNTROWS(INTERSECT(_cur, _pri)), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: 0ce4baf5-fe6e-4947-a559-c6bd9f3ef4ec
+
+	/// Critical Rate per week for the ReportingWeek axis (same axis pattern as [Weekly Achievement Trend]); weeks after the selected week are blank.
+	measure 'Weekly Critical Rate Trend' =
+			
+			VAR SelKey = [Selected Week Key]
+			VAR AxisKey = SELECTEDVALUE(ReportingWeek[Week_Key])
+			RETURN
+			IF(
+			    NOT ISBLANK(AxisKey) && AxisKey <= SelKey,
+			    CALCULATE([Critical Rate], REMOVEFILTERS(DimWeek), TREATAS({AxisKey}, DimWeek[Week_Key]))
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\E Weekly Intelligence
+		lineageTag: bb8f2a50-1439-4793-b153-72a5197199c0
+
+	/// Exported KPI rows with a KPI_Value, selected week.
+	measure 'KPI Values Entered' =
+			
+			VAR _n =
+			    CALCULATE(
+			        COUNTROWS(FactKPI),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]),
+			        NOT ISBLANK(FactKPI[KPI_Value])
+			    )
+			RETURN
+			IF(COALESCE([Week KPI Rows], 0) > 0, COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: d6edf0e2-fb9d-4d98-8271-cac11be61bad
+
+	/// Exported KPI rows WITHOUT a KPI_Value, selected week. Missing = unreported, NOT poor performance; never scored as zero.
+	measure 'Missing KPI Values' =
+			
+			VAR _n =
+			    CALCULATE(
+			        COUNTROWS(FactKPI),
+			        REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]),
+			        ISBLANK(FactKPI[KPI_Value])
+			    )
+			RETURN
+			IF(COALESCE([Week KPI Rows], 0) > 0, COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 31426c5b-8e4c-4880-a622-4f893991da8e
+
+	/// KPI Values Entered / Week KPI Rows (all exported rows). Denominator is EXPORTED rows, not the governed set of required consultant-route inputs - see [Input Completion %] for that.
+	measure 'KPI Value Completion %' =
+			
+			DIVIDE([KPI Values Entered], [Week KPI Rows])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 9bbea9e2-544e-4ec1-80fd-4ab2697536a1
+
+	/// TRUE when the governed Submission_Register source has at least one row (any week).
+	measure 'Submission Register Connected' =
+			
+			COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 0f0e31d2-26e0-499a-a579-69c93cebd0c6
+
+	/// Register rows (Consultant x Project) expected for the selected week.
+	measure 'Expected Submissions' =
+			
+			IF(
+			    COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0,
+			    COALESCE(CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: ce08bae0-fe70-4ef2-b91e-1ec0533b19b7
+
+	/// Expected submissions flagged Workbook_Received = Y, selected week.
+	measure 'Received Submissions' =
+			
+			IF(
+			    COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0,
+			    COALESCE(CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), Fact_ConsultantSubmission[Is_Received] = 1), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 4d284564-c703-4700-bf0c-84fa3ba94d56
+
+	/// Expected submissions explicitly flagged as not received (Is_Received = 0). Unknown flags are not counted as missing.
+	measure 'Missing Submissions' =
+			
+			IF(
+			    COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0,
+			    COALESCE(CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), Fact_ConsultantSubmission[Is_Received] = 0), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 457fbb9c-223b-4bbd-95fe-84a090475fd7
+
+	/// Received Submissions / Expected Submissions (register).
+	measure 'Submission Coverage %' =
+			
+			DIVIDE([Received Submissions], [Expected Submissions])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 6ffdda65-9b21-41d2-b12b-a525ca5ff8b5
+
+	/// Sum of Required_Inputs (governed consultant-route inputs) in the register, selected week.
+	measure 'Required Inputs' =
+			
+			IF(COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0, CALCULATE(SUM(Fact_ConsultantSubmission[Required_Inputs]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: f5b27f5a-96e3-44d1-901c-bf2e2a2efcc6
+
+	/// Sum of Completed_Inputs in the register, selected week.
+	measure 'Completed Inputs' =
+			
+			IF(COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0, CALCULATE(SUM(Fact_ConsultantSubmission[Completed_Inputs]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 07bdcf44-09a0-4f46-901f-b5c7394af929
+
+	/// Completed Inputs / Required Inputs (register). Distinct denominator from Submission Coverage and Evidence Completeness.
+	measure 'Input Completion %' =
+			
+			DIVIDE([Completed Inputs], [Required Inputs])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 3977152e-8738-492c-abac-9d2572e83fd4
+
+	/// Sum of Evidence_Required in the register, selected week.
+	measure 'Evidence Required' =
+			
+			IF(COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0, CALCULATE(SUM(Fact_ConsultantSubmission[Evidence_Required]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 529b2120-b1da-4d95-9627-14e6e15ecf5e
+
+	/// Sum of Evidence_Referenced in the register, selected week. A filled KPI cell is NOT evidence.
+	measure 'Evidence Referenced' =
+			
+			IF(COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0, CALCULATE(SUM(Fact_ConsultantSubmission[Evidence_Referenced]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key])))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 4d8c7219-12f3-4b97-8a09-df4de756bbb6
+
+	/// Evidence Referenced / Evidence Required (register).
+	measure 'Evidence Completeness %' =
+			
+			DIVIDE([Evidence Referenced], [Evidence Required])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 6b14e08a-70f5-4892-8d86-eccf2cde57be
+
+	/// Distinct projects whose register Local_Validation_Status = Ready, selected week.
+	measure 'Locally Ready Projects' =
+			
+			IF(
+			    COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0,
+			    COALESCE(CALCULATE(DISTINCTCOUNT(Fact_ConsultantSubmission[Contract_No]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), Fact_ConsultantSubmission[Local_Validation_Status] = "Ready"), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 7e06c891-5ba4-4b81-addf-89a938506bfd
+
+	/// Register submissions with Submitted_DateTime after DimWeek[Submission_Deadline]. Blank unless a deadline exists AND timestamps are captured.
+	measure 'Late Submissions' =
+			
+			VAR _deadline =
+			    CALCULATE(MAX(DimWeek[Submission_Deadline]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+			VAR _stamped =
+			    CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), NOT ISBLANK(Fact_ConsultantSubmission[Submitted_DateTime]))
+			RETURN
+			IF(
+			    COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0 && NOT ISBLANK(_deadline) && COALESCE(_stamped, 0) > 0,
+			    COALESCE(CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), Fact_ConsultantSubmission[Submitted_DateTime] > _deadline), 0)
+			)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 4b9f4fc7-2536-4abb-9f0a-e745091633e8
+
+	/// Card label: Submission Coverage % with counts, or an explicit data-state label.
+	measure 'Submission Coverage Display' =
+			
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0 && NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), BLANK(),
+			    NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Source Not Connected",
+			    COALESCE([Expected Submissions], 0) = 0, "No register rows for week",
+			    FORMAT([Submission Coverage %], "0.0%") & " (" & FORMAT([Received Submissions], "0") & "/" & FORMAT([Expected Submissions], "0") & ")"
+			)
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 9e168270-8666-43f0-b1cd-db38acdfd2f1
+
+	/// Card label: Input Completion % with counts, or an explicit data-state label.
+	measure 'Input Completion Display' =
+			
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0 && NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), BLANK(),
+			    NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Source Not Connected",
+			    COALESCE([Expected Submissions], 0) = 0, "No register rows for week",
+			    IF(ISBLANK([Required Inputs]), "Required inputs not stated", FORMAT([Input Completion %], "0.0%") & " (" & FORMAT([Completed Inputs], "#,0") & "/" & FORMAT([Required Inputs], "#,0") & ")")
+			)
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 64d01987-7d2b-46f6-99dc-b7eafa495642
+
+	/// Card label: Evidence Completeness % with counts, or an explicit data-state label.
+	measure 'Evidence Completeness Display' =
+			
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0 && NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), BLANK(),
+			    NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Source Not Connected",
+			    COALESCE([Expected Submissions], 0) = 0, "No register rows for week",
+			    IF(COALESCE([Evidence Required], 0) = 0, "Evidence requirement not stated", FORMAT([Evidence Completeness %], "0.0%") & " (" & FORMAT([Evidence Referenced], "#,0") & "/" & FORMAT([Evidence Required], "#,0") & ")")
+			)
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: e03d86e2-4fe8-4ddb-b6b4-3384a263b93a
+
+	/// Card label: locally validated (Ready) projects vs expected, or a data-state label.
+	measure 'Locally Ready Display' =
+			
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0 && NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), BLANK(),
+			    NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Source Not Connected",
+			    COALESCE([Expected Submissions], 0) = 0, "No register rows for week",
+			    FORMAT([Locally Ready Projects], "0") & " of " & FORMAT(CALCULATE(DISTINCTCOUNT(Fact_ConsultantSubmission[Contract_No]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key])), "0") & " projects"
+			)
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 31f758fa-1ba4-45d1-9fd3-72e638f08408
+
+	/// Late submissions only where a governed cut-off AND submission timestamps exist; otherwise an explicit data-state label. Timestamps are never manufactured.
+	measure 'Late Submissions Display' =
+			
+			VAR _deadline =
+			    CALCULATE(MAX(DimWeek[Submission_Deadline]), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+			VAR _stamped =
+			    CALCULATE(COUNTROWS(Fact_ConsultantSubmission), REMOVEFILTERS(DimWeek),
+			    TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), NOT ISBLANK(Fact_ConsultantSubmission[Submitted_DateTime]))
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    COALESCE([Week KPI Rows], 0) = 0 && NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), BLANK(),
+			    ISBLANK(_deadline), "Not Defined - Submission Cut-off Pending",
+			    NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Source Not Connected",
+			    COALESCE(_stamped, 0) = 0, "Not measurable - no submission timestamps",
+			    FORMAT([Late Submissions], "0") & " late"
+			)
+		displayFolder: Consultant Intelligence\F Reporting Assurance
+		lineageTag: 30d3c7fa-8405-4d1f-8e79-ea97dc2da4fd
+
+	/// States whether the in-scope source rows are flagged DEMO via FactKPI[Demo_Flag]. Shown on the page so synthetic data is never read as actual performance.
+	measure 'Data Provenance Status' =
+			
+			VAR _vals = CALCULATETABLE(VALUES(FactKPI[Demo_Flag]), REMOVEFILTERS(DimWeek))
+			VAR _flagged =
+			    FILTER(
+			        _vals,
+			        NOT ISBLANK(FactKPI[Demo_Flag])
+			            && NOT (UPPER(TRIM(FactKPI[Demo_Flag])) IN {"N", "NO", "FALSE", "0"})
+			    )
+			RETURN
+			SWITCH(
+			    TRUE(),
+			    COUNTROWS(_vals) = 0, BLANK(),
+			    COUNTROWS(_flagged) > 0,
+			        "DEMO / SYNTHETIC SOURCE (Demo_Flag = " & CONCATENATEX(_flagged, FactKPI[Demo_Flag], ", ") & ") - illustrative, not verified performance",
+			    "Demo_Flag not set - provenance unverified"
+			)
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 169e9c5c-30fb-43f7-9e99-7fcd01c80854
+
+	/// Rule-based prompts that point management at the evidence on the page. They restate measured facts; they are NOT an approved escalation policy or a rating.
+	measure 'Management Focus' =
+			
+			VAR _att = [Projects Requiring Attention]
+			VAR _rec = [Recurring Critical KPIs]
+			VAR _det = [Projects Deteriorating]
+			VAR _miss = [Missing KPI Values]
+			VAR _parts =
+			    {
+			        IF(_att > 0, "Review " & FORMAT(_att, "0") & " project(s) breaching the provisional attention rule"),
+			        IF(_rec > 0, "Investigate " & FORMAT(_rec, "#,0") & " KPI(s) Critical in consecutive weeks"),
+			        IF(_det > 0, FORMAT(_det, "0") & " project(s) deteriorating like-for-like"),
+			        IF(_miss > 0, "Request " & FORMAT(_miss, "#,0") & " missing KPI value(s) before validation"),
+			        IF(NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Evidence & submission assurance cannot be confirmed (register not connected)")
+			    }
+			VAR _txt = CONCATENATEX(FILTER(_parts, NOT ISBLANK([Value])), [Value], "  |  ")
+			RETURN
+			IF(COALESCE([Week KPI Rows], 0) = 0, BLANK(), IF(_txt = "", "No exception prompts for this selection", _txt))
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: eb35ff0b-e882-4687-bb71-3cb2991baa57
+
+	/// QA: must be 0 (unique consultant key).
+	measure 'DimConsultant Duplicate Keys' =
+			
+			COUNTROWS(DimConsultant) - DISTINCTCOUNT(DimConsultant[Consultant_ID])
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: ee51de8d-9ac8-49f4-9d58-488d05255504
+
+	/// QA: Consultant_IDs exported with more than one name spelling.
+	measure 'Consultant Name Conflicts' =
+			
+			COALESCE(COUNTROWS(FILTER(DimConsultant, DimConsultant[Consultant_Name_Variants] > 1)), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 0733f590-99a4-4643-9fef-9cc2f1fac051
+
+	/// QA: consultants whose identity is not confirmed by the entity master.
+	measure 'Consultants Without Master Record' =
+			
+			COALESCE(COUNTROWS(FILTER(DimConsultant, DimConsultant[Master_Name_Check] = "NO_MASTER_RECORD")), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 3f4b9e79-ccf7-4d2e-987f-2306cb36339e
+
+	/// QA: export name differs from master name.
+	measure 'Consultant Master Name Mismatches' =
+			
+			COALESCE(COUNTROWS(FILTER(DimConsultant, DimConsultant[Master_Name_Check] = "MISMATCH")), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 53fddece-412c-4894-8cae-09048dfa4b77
+
+	/// QA: contracts exported with more than one name / area / department / contractor.
+	measure 'Project Attribute Conflicts' =
+			
+			COALESCE(COUNTROWS(FILTER(DimProject, DimProject[Attribute_Variant_Count] > 1)), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 0f90b2f5-aeeb-49df-9ef5-72845ca8bb15
+
+	/// QA: contracts assigned to more than one consultant across the loaded weeks.
+	measure 'Projects With Multiple Consultants' =
+			
+			COALESCE(COUNTROWS(FILTER(DimProject, DimProject[Consultant_Assignment_Count] > 1)), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 08fc5c6a-1b96-4972-8d75-6c969bff271f
+
+	/// QA: fact rows that cannot be attributed to a consultant.
+	measure 'FactKPI Rows Without Consultant Key' =
+			
+			COALESCE(CALCULATE(COUNTROWS(FactKPI), ISBLANK(FactKPI[Consultant_ID]), REMOVEFILTERS()), 0)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 51dd7b68-5299-4c3d-a186-a0059b6df5ba
+
+	/// QA: expected 20 for the prototype baseline.
+	measure 'Distinct Consultant IDs' =
+			
+			COUNTROWS(DimConsultant)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 5becea7a-a1f8-4c54-a14f-a39925728e11
+
+	/// QA: expected 99 for the prototype baseline.
+	measure 'Distinct Projects' =
+			
+			COUNTROWS(DimProject)
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 14158f7f-a4a5-4f70-9351-04e1ea094704
+
+	/// QA: expected 12 for the prototype baseline (names only; no Contractor_ID in source).
+	measure 'Distinct Contractors' =
+			
+			DISTINCTCOUNT(DimProject[Contractor_Name])
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: 340ef61a-6229-496f-bfd3-ca188ad06104
+
+	/// QA: register rows breaking the Consultant x Project x Week grain. Blank = register not connected.
+	measure 'Submission Register Duplicate Rows' =
+			
+			VAR _n = COUNTROWS(ALL(Fact_ConsultantSubmission)) RETURN IF(_n > 0, _n - COUNTROWS(SUMMARIZE(ALL(Fact_ConsultantSubmission), Fact_ConsultantSubmission[Consultant_ID], Fact_ConsultantSubmission[Contract_No], Fact_ConsultantSubmission[Week_Key])))
+		formatString: #,0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: cf183948-9e3f-4599-a12a-eb18bc257ddf
+
 	column Placeholder
 		isHidden
 		lineageTag: f63544c6-f027-4679-8097-6325fea52321

@@ -1,0 +1,173 @@
+table Fact_ConsultantSubmission
+	lineageTag: 25a798ad-114a-4347-b70c-06889cac14d6
+
+	column Consultant_ID
+		dataType: string
+		isHidden
+		lineageTag: 494bf6ea-ec48-44f7-96b5-025129ef2e18
+		summarizeBy: none
+		sourceColumn: Consultant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contract_No
+		dataType: string
+		isHidden
+		lineageTag: 51c6079e-48da-4857-b64e-2142cb32296f
+		summarizeBy: none
+		sourceColumn: Contract_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Reporting_Year
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6f6a8d56-70ff-40aa-965a-c1c071d4dfd5
+		summarizeBy: none
+		sourceColumn: Reporting_Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_No
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ba0bd23c-61fd-491d-bc05-49b97fe0f01d
+		summarizeBy: none
+		sourceColumn: Week_No
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f9a07f2b-c62e-4f82-90a6-336ce940fb73
+		summarizeBy: none
+		sourceColumn: Week_Key
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workbook_Received
+		dataType: string
+		lineageTag: cd2c372e-911c-4197-91c6-d867971425ca
+		summarizeBy: none
+		sourceColumn: Workbook_Received
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Received
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 7e17de0f-1692-47c0-b61d-23eab9a8ec4d
+		summarizeBy: none
+		sourceColumn: Is_Received
+
+		annotation SummarizationSetBy = Automatic
+
+	column Required_Inputs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 7305d8cb-c9c5-4979-8f1f-7a83dd891671
+		summarizeBy: none
+		sourceColumn: Required_Inputs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Completed_Inputs
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2cd70c30-33bc-429d-84ef-ee61d0797a2d
+		summarizeBy: none
+		sourceColumn: Completed_Inputs
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evidence_Required
+		dataType: int64
+		formatString: #,0
+		lineageTag: 2fbdadaf-03ba-4abb-859b-a7997088261e
+		summarizeBy: none
+		sourceColumn: Evidence_Required
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evidence_Referenced
+		dataType: int64
+		formatString: #,0
+		lineageTag: bb123fed-a519-4400-b553-35036a3e32e4
+		summarizeBy: none
+		sourceColumn: Evidence_Referenced
+
+		annotation SummarizationSetBy = Automatic
+
+	column Local_Validation_Status
+		dataType: string
+		lineageTag: 6fb33129-169c-4b59-ada0-876faeb16382
+		summarizeBy: none
+		sourceColumn: Local_Validation_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Submitted_DateTime
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae641a04-000e-4e1e-93aa-d932713374ee
+		summarizeBy: none
+		sourceColumn: Submitted_DateTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column Workbook_File
+		dataType: string
+		isHidden
+		lineageTag: c72732b4-9074-486c-9385-fe5902962d05
+		summarizeBy: none
+		sourceColumn: Workbook_File
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source_File
+		dataType: string
+		isHidden
+		lineageTag: d95eaba6-ace6-4bf2-9e5d-fca45d2f5509
+		summarizeBy: none
+		sourceColumn: Source_File
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_ConsultantSubmission = m
+		mode: import
+		source =
+				let
+				    // CPI v2.2: governed reporting-assurance fact.
+				    // Grain: one EXPECTED submission per Consultant_ID x Contract_No x Week.
+				    // Holds submission, KPI input-quality and evidence counts in one table
+				    // (separate Fact_KPIInputQuality / Fact_EvidenceStatus tables would share
+				    // the identical grain and keys, so they are intentionally not split).
+				    Source = Submission_Register_Raw,
+				    AddedWeekKey = Table.AddColumn(
+				        Source,
+				        "Week_Key",
+				        each if [Reporting_Year] = null or [Week_No] = null then null else [Reporting_Year] * 100 + [Week_No],
+				        Int64.Type
+				    ),
+				    // Only explicit Y/N style values are interpreted; anything else stays null (unknown).
+				    AddedReceived = Table.AddColumn(
+				        AddedWeekKey,
+				        "Is_Received",
+				        each
+				            let v = Text.Upper(Text.Trim([Workbook_Received] ?? "")) in
+				            if List.Contains({"Y", "YES", "TRUE", "1", "RECEIVED"}, v) then 1
+				            else if List.Contains({"N", "NO", "FALSE", "0", "NOT RECEIVED", "MISSING"}, v) then 0
+				            else null,
+				        Int64.Type
+				    )
+				in
+				    AddedReceived
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

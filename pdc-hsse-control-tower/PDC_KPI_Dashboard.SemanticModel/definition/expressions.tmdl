@@ -19,7 +19,7 @@ expression FilePath_KPI_Governance = "C:\Users\af240\Downloads\PDC_KPI_Project_S
 
 	annotation PBI_ResultType = Text
 
-expression Default_Reporting_Week_Key = 202636
+expression Default_Reporting_Week_Key = 202639
 	lineageTag: d8a0b5c4-e1f2-4b3d-c2e4-5f8a9b0c1d04
 
 	annotation PBI_NavigationStepName = Navigation
@@ -185,3 +185,140 @@ expression KPI_Master_Raw =
 
 	annotation PBI_ResultType = Table
 
+
+expression Source_Root =
+		let
+		    // CPI v2.2: single anchor for every consultant-side source.
+		    // Same derivation FactData_Raw already uses (folder of FilePath_Fact_Data);
+		    // FactData_Raw itself is left unchanged.
+		    Root = Text.BeforeDelimiter(FilePath_Fact_Data, "\", {0, RelativePosition.FromEnd})
+		in
+		    Root
+	lineageTag: 6303b6a2-3712-4967-9346-a736c8163639
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Consultant_Master_Raw =
+		let
+		    // CPI v2.2: OPTIONAL governed entity master for individual consultants.
+		    // Contract: <Source_Root>\Master\Consultant_Master.csv (UTF-8, header row)
+		    //   Consultant_ID, Consultant_Name, Consultant_Company, Identity_Verification_Status
+		    // If the file is absent or unreadable an EMPTY typed table is returned, so the
+		    // model refreshes and identities are labelled "Data_Export (unverified)".
+		    // Nothing is inferred or manufactured when the master is missing.
+		    MasterPath = Source_Root & "\Master\Consultant_Master.csv",
+		    Schema = type table [
+		        Consultant_ID = text,
+		        Consultant_Name_Master = nullable text,
+		        Consultant_Company = nullable text,
+		        Identity_Verification_Status = nullable text
+		    ],
+		    Empty = #table(Schema, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(MasterPath), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, {"Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Verification_Status"}, MissingField.UseNull),
+		                Renamed = Table.RenameColumns(Selected, {{"Consultant_Name", "Consultant_Name_Master"}}),
+		                Typed = Table.TransformColumnTypes(Renamed, {{"Consultant_ID", type text}, {"Consultant_Name_Master", type text}, {"Consultant_Company", type text}, {"Identity_Verification_Status", type text}}),
+		                NonBlank = Table.SelectRows(Typed, each [Consultant_ID] <> null and Text.Trim([Consultant_ID]) <> ""),
+		                // One master row per Consultant_ID protects DimConsultant key uniqueness
+		                Deduped = Table.Distinct(NonBlank, {"Consultant_ID"})
+		            in
+		                Table.Buffer(Deduped)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: d10a63af-5472-4447-90c4-1bd08658c644
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Submission_Register_Raw =
+		let
+		    // CPI v2.2: OPTIONAL governed consultant submission / input-quality / evidence register.
+		    // Contract: any file named Submission_Register.csv under <Source_Root>\Consultants
+		    // (one per consultant folder, or one central file). Grain = one row per
+		    // Consultant_ID x Contract_No x Reporting_Year x Week_No that is EXPECTED.
+		    // Columns: Consultant_ID, Contract_No, Reporting_Year, Week_No, Workbook_Received (Y/N),
+		    //   Required_Inputs, Completed_Inputs, Evidence_Required, Evidence_Referenced,
+		    //   Local_Validation_Status (Ready / Draft / Incomplete), Submitted_DateTime (ISO, optional),
+		    //   Workbook_File
+		    // Missing files -> EMPTY typed table; report shows "Source Not Connected".
+		    // No submission dates or evidence counts are ever synthesised here.
+		    ConsultantsFolder = Source_Root & "\Consultants",
+		    Schema = type table [
+		        Consultant_ID = text,
+		        Contract_No = text,
+		        Reporting_Year = Int64.Type,
+		        Week_No = Int64.Type,
+		        Workbook_Received = nullable text,
+		        Required_Inputs = nullable Int64.Type,
+		        Completed_Inputs = nullable Int64.Type,
+		        Evidence_Required = nullable Int64.Type,
+		        Evidence_Referenced = nullable Int64.Type,
+		        Local_Validation_Status = nullable text,
+		        Submitted_DateTime = nullable datetime,
+		        Workbook_File = nullable text,
+		        Source_File = text
+		    ],
+		    Empty = #table(Schema, {}),
+		    RegisterColumns = {"Consultant_ID", "Contract_No", "Reporting_Year", "Week_No", "Workbook_Received", "Required_Inputs", "Completed_Inputs", "Evidence_Required", "Evidence_Referenced", "Local_Validation_Status", "Submitted_DateTime", "Workbook_File"},
+		    Files =
+		        try
+		            Table.Buffer(
+		                Table.SelectRows(
+		                    Folder.Files(ConsultantsFolder),
+		                    each [Name] = "Submission_Register.csv" and [Attributes]?[Hidden]? <> true
+		                )
+		            )
+		        otherwise null,
+		    Parsed =
+		        if Files = null or Table.RowCount(Files) = 0 then
+		            null
+		        else
+		            Table.AddColumn(
+		                Files,
+		                "Data",
+		                each
+		                    let
+		                        FileRef = [Folder Path] & [Name],
+		                        Csv = Csv.Document([Content], [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                        Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                        Selected = Table.SelectColumns(Promoted, RegisterColumns, MissingField.UseNull),
+		                        WithSource = Table.AddColumn(Selected, "Source_File", each FileRef, type text)
+		                    in
+		                        WithSource
+		            ),
+		    Combined = if Parsed = null then Empty else Table.Combine(Parsed[Data]),
+		    Typed =
+		        Table.TransformColumnTypes(
+		            Combined,
+		            {
+		                {"Consultant_ID", type text},
+		                {"Contract_No", type text},
+		                {"Reporting_Year", Int64.Type},
+		                {"Week_No", Int64.Type},
+		                {"Workbook_Received", type text},
+		                {"Required_Inputs", Int64.Type},
+		                {"Completed_Inputs", Int64.Type},
+		                {"Evidence_Required", Int64.Type},
+		                {"Evidence_Referenced", Int64.Type},
+		                {"Local_Validation_Status", type text},
+		                {"Submitted_DateTime", type datetime},
+		                {"Workbook_File", type text},
+		                {"Source_File", type text}
+		            },
+		            "en-US"
+		        )
+		in
+		    Typed
+	lineageTag: bd148cba-40cf-4daa-837a-4512d49c9079
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

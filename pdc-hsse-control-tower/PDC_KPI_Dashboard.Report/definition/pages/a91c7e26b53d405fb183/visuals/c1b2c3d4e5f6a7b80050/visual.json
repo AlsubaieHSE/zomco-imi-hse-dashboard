@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c1b2c3d4e5f6a7b80050",
   "position": {
-    "x": 640,
-    "y": 478,
-    "z": 14000,
-    "height": 234,
-    "width": 630,
-    "tabOrder": 14000
+    "x": 12,
+    "y": 1506,
+    "z": 7100,
+    "height": 200,
+    "width": 760,
+    "tabOrder": 7100
   },
   "visual": {
     "visualType": "tableEx",
@@ -15,21 +15,6 @@
       "queryState": {
         "Values": {
           "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactKPI"
-                    }
-                  },
-                  "Property": "Consultant_Name"
-                }
-              },
-              "queryRef": "FactKPI.Consultant_Name",
-              "nativeQueryRef": "Consultant_Name",
-              "displayName": "Consultant"
-            },
             {
               "field": {
                 "Column": {
@@ -68,12 +53,27 @@
                       "Entity": "FactKPI"
                     }
                   },
+                  "Property": "Deficiency"
+                }
+              },
+              "queryRef": "FactKPI.Deficiency",
+              "nativeQueryRef": "Deficiency",
+              "displayName": "Deficiency"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactKPI"
+                    }
+                  },
                   "Property": "Corrective_Action"
                 }
               },
               "queryRef": "FactKPI.Corrective_Action",
               "nativeQueryRef": "Corrective_Action",
-              "displayName": "Corrective Action"
+              "displayName": "Corrective action"
             },
             {
               "field": {
@@ -88,7 +88,22 @@
               },
               "queryRef": "FactKPI.Action_Owner",
               "nativeQueryRef": "Action_Owner",
-              "displayName": "Action Owner"
+              "displayName": "Owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactKPI"
+                    }
+                  },
+                  "Property": "Due Date Display"
+                }
+              },
+              "queryRef": "FactKPI.Due Date Display",
+              "nativeQueryRef": "Due Date Display",
+              "displayName": "Due"
             },
             {
               "field": {
@@ -103,7 +118,7 @@
               },
               "queryRef": "FactKPI.Closure_Status",
               "nativeQueryRef": "Closure_Status",
-              "displayName": "Closure Status"
+              "displayName": "Closure status (source)"
             }
           ]
         }
@@ -148,7 +163,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -161,7 +176,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -273,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deficiencies & Corrective Actions'"
+                  "Value": "'Corrective actions recorded by the consultant - selected week (Closure_Status is source text; lifecycle not governed)'"
                 }
               }
             },

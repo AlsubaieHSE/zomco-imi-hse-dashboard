@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c8e7d4f6a2b903c1d057",
   "position": {
-    "x": 10,
-    "y": 144,
-    "z": 12500,
-    "height": 22,
-    "width": 1260,
-    "tabOrder": 12500
+    "x": 12,
+    "y": 76,
+    "z": 5000,
+    "height": 46,
+    "width": 620,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,10 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "PORTFOLIO METRICS, NOT A PERSONAL CONSULTANT RATING  \u2022  Reporting & evidence assurance requires a governed project-level source.",
+                    "value": "Sections A-E show the performance of PROJECTS assigned to the consultant - not a personal rating. ",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "9pt",
+                      "color": "#344054"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Section F covers the consultant's own reporting duties. Missing data is shown as a data state, never as poor performance.",
                     "textStyle": {
                       "fontWeight": "normal",
-                      "fontSize": "10pt",
+                      "fontSize": "8pt",
                       "color": "#667085"
                     }
                   }
@@ -38,15 +51,10 @@
       "background": [
         {
           "properties": {
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "ThemeDataColor": {
-                      "ColorId": 2,
-                      "Percent": 0.6
-                    }
-                  }
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

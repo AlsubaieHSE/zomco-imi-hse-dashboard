@@ -1,0 +1,87 @@
+table AccountabilityFramework
+	lineageTag: 056ae573-4563-46b0-9557-57a92a9d0d7c
+
+	column Dimension_Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4b4f81c-15f6-4208-94e3-ba1b65a48121
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dimension_Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Evaluation_Dimension
+		dataType: string
+		lineageTag: 940096b5-c5eb-4397-a2c9-ce92bd536a7d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Evaluation_Dimension]
+		sortByColumn: Dimension_Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Proposed_Weight
+		dataType: double
+		formatString: 0%
+		lineageTag: e81d5e91-ab78-4e71-a61b-fb964ab0ef43
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Proposed_Weight]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Governance_Status
+		dataType: string
+		lineageTag: 53a5652c-76ac-4cc8-849d-76aca641c6c5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Governance_Status]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Availability
+		dataType: string
+		lineageTag: fbdc2db2-1495-48e1-abc5-84c941e3adb5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Data_Availability]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Current_Evidence_Basis
+		dataType: string
+		lineageTag: feac6fc1-c684-40dc-b59b-11d5e8a421fe
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Current_Evidence_Basis]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AccountabilityFramework = calculated
+		mode: import
+		source =
+				
+				// CPI v2.2: PROPOSED consultant accountability framework - reference only.
+				// Weights are stakeholder PROPOSALS, not approved PDC policy. No score is
+				// calculated from this table anywhere in the model.
+				DATATABLE(
+				"Dimension_Order", INTEGER,
+				"Evaluation_Dimension", STRING,
+				"Proposed_Weight", DOUBLE,
+				"Governance_Status", STRING,
+				"Data_Availability", STRING,
+				"Current_Evidence_Basis", STRING,
+				{
+				{1, "HSSE Monitoring & Escalation", 0.30, "Proposed - approval pending", "Partial", "KPI exceptions visible; escalation records not sourced"},
+				{2, "Reporting & Submission Compliance", 0.20, "Proposed - approval pending", "Partial", "Data_Export completeness only; submission register / timestamps not connected"},
+				{3, "Data Quality & Evidence", 0.20, "Proposed - approval pending", "Partial", "Missing KPI values measurable; evidence references not in source"},
+				{4, "Corrective Action Follow-up", 0.15, "Proposed - approval pending", "Partial", "Closure_Status text only; action lifecycle (Action_Status_Key) unmapped"},
+				{5, "Inspection & Assurance Execution", 0.15, "Proposed - approval pending", "Not available", "No inspection / site-assurance source"}
+				}
+				)
+
+	annotation PBI_Id = b646bf7f5aab47ff823c333e972a24de

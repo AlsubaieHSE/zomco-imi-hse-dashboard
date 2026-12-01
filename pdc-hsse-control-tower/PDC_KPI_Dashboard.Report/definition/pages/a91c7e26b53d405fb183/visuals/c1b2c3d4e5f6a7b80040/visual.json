@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c1b2c3d4e5f6a7b80040",
   "position": {
-    "x": 10,
-    "y": 478,
-    "z": 13000,
-    "height": 234,
-    "width": 620,
-    "tabOrder": 13000
+    "x": 12,
+    "y": 442,
+    "z": 6000,
+    "height": 290,
+    "width": 1256,
+    "tabOrder": 6000
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,45 +20,90 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
-                    }
-                  },
-                  "Property": "Consultant_Name"
-                }
-              },
-              "queryRef": "FactKPI.Consultant_Name",
-              "nativeQueryRef": "Consultant_Name",
-              "displayName": "Consultant"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "DimProject"
                     }
                   },
                   "Property": "Contract_No"
                 }
               },
-              "queryRef": "FactKPI.Contract_No",
+              "queryRef": "DimProject.Contract_No",
               "nativeQueryRef": "Contract_No",
-              "displayName": "Contract"
+              "displayName": "Contract No."
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "DimProject"
                     }
                   },
                   "Property": "Project_Name"
                 }
               },
-              "queryRef": "FactKPI.Project_Name",
+              "queryRef": "DimProject.Project_Name",
               "nativeQueryRef": "Project_Name",
               "displayName": "Project"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "Operating_Area"
+                }
+              },
+              "queryRef": "DimProject.Operating_Area",
+              "nativeQueryRef": "Operating_Area",
+              "displayName": "Area"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "Department"
+                }
+              },
+              "queryRef": "DimProject.Department",
+              "nativeQueryRef": "Department",
+              "displayName": "Department"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProject"
+                    }
+                  },
+                  "Property": "Contractor_Name"
+                }
+              },
+              "queryRef": "DimProject.Contractor_Name",
+              "nativeQueryRef": "Contractor_Name",
+              "displayName": "Contractor"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Attention Status"
+                }
+              },
+              "queryRef": "Measure.Attention Status",
+              "nativeQueryRef": "Attention Status",
+              "displayName": "Attention status"
             },
             {
               "field": {
@@ -83,12 +128,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Critical Rate"
+                  "Property": "Week Critical Rate"
                 }
               },
-              "queryRef": "Measure.Critical Rate",
-              "nativeQueryRef": "Critical Rate",
-              "displayName": "Critical Rate"
+              "queryRef": "Measure.Week Critical Rate",
+              "nativeQueryRef": "Week Critical Rate",
+              "displayName": "Critical rate"
             },
             {
               "field": {
@@ -98,12 +143,102 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "KPI Exception Rate"
+                  "Property": "Week On Target Assessments"
                 }
               },
-              "queryRef": "Measure.KPI Exception Rate",
-              "nativeQueryRef": "KPI Exception Rate",
-              "displayName": "Exception Rate"
+              "queryRef": "Measure.Week On Target Assessments",
+              "nativeQueryRef": "Week On Target Assessments",
+              "displayName": "On target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Week At Risk Assessments"
+                }
+              },
+              "queryRef": "Measure.Week At Risk Assessments",
+              "nativeQueryRef": "Week At Risk Assessments",
+              "displayName": "At risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Week Critical Assessments"
+                }
+              },
+              "queryRef": "Measure.Week Critical Assessments",
+              "nativeQueryRef": "Week Critical Assessments",
+              "displayName": "Critical"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Week KPI Exception Count"
+                }
+              },
+              "queryRef": "Measure.Week KPI Exception Count",
+              "nativeQueryRef": "Week KPI Exception Count",
+              "displayName": "Exceptions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Missing KPI Values"
+                }
+              },
+              "queryRef": "Measure.Missing KPI Values",
+              "nativeQueryRef": "Missing KPI Values",
+              "displayName": "Missing values"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Like-for-Like Achievement Change (pp)"
+                }
+              },
+              "queryRef": "Measure.Like-for-Like Achievement Change (pp)",
+              "nativeQueryRef": "Like-for-Like Achievement Change (pp)",
+              "displayName": "Weekly change (pp, like-for-like)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Performance Trend"
+                }
+              },
+              "queryRef": "Measure.Performance Trend",
+              "nativeQueryRef": "Performance Trend",
+              "displayName": "Trend"
             }
           ]
         }
@@ -118,7 +253,7 @@
                     "Entity": "Measure"
                   }
                 },
-                "Property": "Critical Rate"
+                "Property": "Week Critical Rate"
               }
             },
             "direction": "Descending"
@@ -190,6 +325,66 @@
                 }
               }
             }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Attention Status Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Measure.Attention Status"
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Performance Trend Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Measure.Performance Trend"
           }
         }
       ],
@@ -291,7 +486,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Performance Detail (rated KPIs, worst first)'"
+                  "Value": "'Assigned projects - selected week (sorted by critical rate)'"
                 }
               }
             },
@@ -329,66 +524,47 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f1b2c3d4e5f6a7b8f002",
+        "name": "cpi22f0000000000d001",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "DimStatus"
+                "Entity": "Measure"
               }
             },
-            "Property": "Status_Name"
+            "Property": "Week KPI Rows"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "d",
-              "Entity": "DimStatus",
+              "Name": "m",
+              "Entity": "Measure",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Status_Name"
-                      }
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Week KPI Rows"
                     }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'On Target'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'At Risk'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Critical'"
-                        }
-                      }
-                    ]
-                  ]
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
                 }
               }
             }

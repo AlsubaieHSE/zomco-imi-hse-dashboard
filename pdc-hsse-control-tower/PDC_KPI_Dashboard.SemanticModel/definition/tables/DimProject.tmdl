@@ -25,20 +25,108 @@ table DimProject
 
 		annotation SummarizationSetBy = Automatic
 
+	column Department
+		dataType: string
+		lineageTag: a901ec1d-e291-44a1-9ba5-808f78685c5c
+		summarizeBy: none
+		sourceColumn: Department
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Name
+		dataType: string
+		lineageTag: 2b4836d1-cce3-49ce-8b40-c49791d7a4aa
+		summarizeBy: none
+		sourceColumn: Contractor_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Primary_Consultant_ID
+		dataType: string
+		isHidden
+		lineageTag: ba3f3a12-38e4-4446-9d06-3c24916d5465
+		summarizeBy: none
+		sourceColumn: Primary_Consultant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Assignment_Count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 841949ac-db80-4025-821a-4cf0839da626
+		summarizeBy: none
+		sourceColumn: Consultant_Assignment_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Attribute_Variant_Count
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1dacfaeb-449f-44cb-8762-ae5d9283fb08
+		summarizeBy: none
+		sourceColumn: Attribute_Variant_Count
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Verification_Status
+		dataType: string
+		lineageTag: b050e82f-738f-4ffb-9ba4-244af0ffc337
+		summarizeBy: none
+		sourceColumn: Project_Verification_Status
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimProject = m
 		mode: import
 		source =
 				let
-				Source = FactData_Raw,
-				ProjectColumns = Table.SelectColumns(
-				Source,
-				{"Contract_No", "Project_Name", "Operating_Area"}
-				),
-				UniqueProjects = Table.Distinct(ProjectColumns)
+				    // CPI v2.2 hardening (backward compatible):
+				    // v2.1 used Table.Distinct on (Contract_No, Project_Name, Operating_Area), which
+				    // creates duplicate Contract_No keys - and a failed refresh - as soon as any
+				    // contract carries two spellings. One row per Contract_No is now guaranteed;
+				    // variants are COUNTED (Attribute_Variant_Count) for data-quality review,
+				    // never silently resolved into a new identity.
+				    Source = FactData_Raw,
+				    Selected = Table.SelectColumns(
+				        Source,
+				        {"Contract_No", "Project_Name", "Operating_Area", "Department", "Contractor_Name", "Consultant_ID"},
+				        MissingField.UseNull
+				    ),
+				    NonBlankKey = Table.SelectRows(Selected, each [Contract_No] <> null and Text.Trim([Contract_No]) <> ""),
+				    Grouped = Table.Group(
+				        NonBlankKey,
+				        {"Contract_No"},
+				        {
+				            {"Project_Name", each List.Min(List.RemoveNulls([Project_Name])), type nullable text},
+				            {"Operating_Area", each List.Min(List.RemoveNulls([Operating_Area])), type nullable text},
+				            {"Department", each List.Min(List.RemoveNulls([Department])), type nullable text},
+				            {"Contractor_Name", each List.Min(List.RemoveNulls([Contractor_Name])), type nullable text},
+				            {"Primary_Consultant_ID", each List.Min(List.RemoveNulls([Consultant_ID])), type nullable text},
+				            {"Consultant_Assignment_Count", each List.Count(List.Distinct(List.RemoveNulls([Consultant_ID]))), Int64.Type},
+				            {
+				                "Attribute_Variant_Count",
+				                each List.Max({
+				                    List.Count(List.Distinct(List.RemoveNulls([Project_Name]))),
+				                    List.Count(List.Distinct(List.RemoveNulls([Operating_Area]))),
+				                    List.Count(List.Distinct(List.RemoveNulls([Department]))),
+				                    List.Count(List.Distinct(List.RemoveNulls([Contractor_Name])))
+				                }),
+				                Int64.Type
+				            }
+				        }
+				    ),
+				    // A Contract_No appearing in a consultant workbook is NOT proof of a verified contract.
+				    AddedVerification = Table.AddColumn(
+				        Grouped,
+				        "Project_Verification_Status",
+				        each "Not verified - consultant Data_Export only",
+				        type text
+				    )
 				in
-				UniqueProjects
+				    AddedVerification
 
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
-

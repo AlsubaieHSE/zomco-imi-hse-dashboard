@@ -8,7 +8,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["FilePath_KPI_Master","FilePath_Fact_Data","FilePath_KPI_Governance","Default_Reporting_Week_Key","KPI_Master_Raw","Calendar_Raw","FactData_Raw","KPI_Governance_Raw","DimKPI","DimWeek","FactKPI","DimProject","ReportConfig"]
+annotation PBI_QueryOrder = ["FilePath_KPI_Master","FilePath_Fact_Data","FilePath_KPI_Governance","Default_Reporting_Week_Key","KPI_Master_Raw","Calendar_Raw","FactData_Raw","KPI_Governance_Raw","DimKPI","DimWeek","FactKPI","DimProject","ReportConfig","Source_Root","Consultant_Master_Raw","Submission_Register_Raw","DimConsultant","Fact_ConsultantSubmission"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
@@ -29,6 +29,9 @@ ref table DimSubmissionStatus
 ref table DimActionStatus
 ref table ReportingWeek
 ref table ReportConfig
+ref table DimConsultant
+ref table Fact_ConsultantSubmission
+ref table AccountabilityFramework
 
 ref cultureInfo en-US
 

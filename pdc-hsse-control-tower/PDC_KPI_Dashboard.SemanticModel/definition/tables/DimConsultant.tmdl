@@ -1,0 +1,122 @@
+table DimConsultant
+	lineageTag: bb1a5c41-c1ec-476f-abfb-c49b9d8376aa
+
+	column Consultant_ID
+		dataType: string
+		lineageTag: bf26c9bd-1bbc-4578-937c-1b6b81711c9c
+		summarizeBy: none
+		sourceColumn: Consultant_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Name
+		dataType: string
+		lineageTag: 8bbd773c-b044-4bca-98fe-bb2d3a27bcda
+		summarizeBy: none
+		sourceColumn: Consultant_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Company
+		dataType: string
+		lineageTag: 223aef0c-1ba5-45eb-a937-6fb668632806
+		summarizeBy: none
+		sourceColumn: Consultant_Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identity_Provenance
+		dataType: string
+		lineageTag: c743a2af-d678-4c74-8c7d-1cfe99f22405
+		summarizeBy: none
+		sourceColumn: Identity_Provenance
+
+		annotation SummarizationSetBy = Automatic
+
+	column Identity_Verification_Status
+		dataType: string
+		lineageTag: 72608266-7bfe-4d12-a1e1-465efe40d6e8
+		summarizeBy: none
+		sourceColumn: Identity_Verification_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Master_Name_Check
+		dataType: string
+		isHidden
+		lineageTag: f0137427-ffbe-432f-a55c-40e1a606278e
+		summarizeBy: none
+		sourceColumn: Master_Name_Check
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Name_Variants
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 085da7bc-ab55-4e68-ae4b-117f551663e4
+		summarizeBy: none
+		sourceColumn: Consultant_Name_Variants
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DimConsultant = m
+		mode: import
+		source =
+				let
+				    // CPI v2.2: conformed dimension for the INDIVIDUAL consultant (a person, not a firm).
+				    // Key = Consultant_ID (stable technical key from the consultant Data_Export).
+				    // Display = Consultant_Name. Company is supplementary and is taken ONLY from
+				    // the optional governed master (or a Consultant_Company column if the export
+				    // ever carries one) - it is never inferred.
+				    Source = FactData_Raw,
+				    Selected = Table.SelectColumns(Source, {"Consultant_ID", "Consultant_Name", "Consultant_Company"}, MissingField.UseNull),
+				    NonBlankKey = Table.SelectRows(Selected, each [Consultant_ID] <> null and Text.Trim([Consultant_ID]) <> ""),
+				    Grouped = Table.Group(
+				        NonBlankKey,
+				        {"Consultant_ID"},
+				        {
+				            {"Consultant_Name", each List.Min(List.RemoveNulls([Consultant_Name])), type nullable text},
+				            {"Consultant_Name_Variants", each List.Count(List.Distinct(List.RemoveNulls([Consultant_Name]))), Int64.Type},
+				            {"Consultant_Company_Export", each List.Min(List.RemoveNulls([Consultant_Company])), type nullable text}
+				        }
+				    ),
+				    MergedMaster = Table.NestedJoin(Grouped, {"Consultant_ID"}, Consultant_Master_Raw, {"Consultant_ID"}, "Master", JoinKind.LeftOuter),
+				    ExpandedMaster = Table.ExpandTableColumn(
+				        MergedMaster,
+				        "Master",
+				        {"Consultant_Name_Master", "Consultant_Company", "Identity_Verification_Status"},
+				        {"Consultant_Name_Master", "Consultant_Company_Master", "Identity_Verification_Status_Master"}
+				    ),
+				    AddedCompany = Table.AddColumn(ExpandedMaster, "Consultant_Company", each [Consultant_Company_Master] ?? [Consultant_Company_Export], type nullable text),
+				    AddedProvenance = Table.AddColumn(
+				        AddedCompany,
+				        "Identity_Provenance",
+				        each if [Consultant_Name_Master] <> null then "Entity Master" else "Data_Export (unverified)",
+				        type text
+				    ),
+				    AddedVerification = Table.AddColumn(
+				        AddedProvenance,
+				        "Identity_Verification_Status",
+				        each [Identity_Verification_Status_Master] ?? "Not verified",
+				        type text
+				    ),
+				    AddedNameCheck = Table.AddColumn(
+				        AddedVerification,
+				        "Master_Name_Check",
+				        each
+				            if [Consultant_Name_Master] = null then "NO_MASTER_RECORD"
+				            else if Text.Lower(Text.Trim([Consultant_Name_Master])) = Text.Lower(Text.Trim([Consultant_Name] ?? "")) then "MATCH"
+				            else "MISMATCH",
+				        type text
+				    ),
+				    Final = Table.SelectColumns(
+				        AddedNameCheck,
+				        {"Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Provenance", "Identity_Verification_Status", "Master_Name_Check", "Consultant_Name_Variants"}
+				    )
+				in
+				    Final
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

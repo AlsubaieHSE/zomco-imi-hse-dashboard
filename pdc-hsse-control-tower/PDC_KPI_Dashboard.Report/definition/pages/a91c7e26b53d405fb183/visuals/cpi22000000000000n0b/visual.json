@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cpi22000000000000n0b",
+  "position": {
+    "x": 12,
+    "y": 330,
+    "z": 5700,
+    "height": 30,
+    "width": 1256,
+    "tabOrder": 5700
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Rates = assessments in status / rated assessments (On Target + At Risk + Critical) for the selected week; Not Rated KPIs and missing values are excluded. Project-weighted = mean of project averages (each project counts once); KPI-weighted = mean of all rated KPI rows, as on the other pages. Achievement is not capped above 100%. Attention rule = existing DEMO thresholds (Critical rate >= 60% and achievement < 85%) - provisional, not approved policy.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "8pt",
+                      "color": "#667085"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-  "name": "c1b2c3d4e5f6a7b80010",
+  "name": "cpi22000000000000t0e",
   "position": {
-    "x": 10,
-    "y": 68,
-    "z": 5000,
-    "height": 96,
-    "width": 1260,
-    "tabOrder": 5000
+    "x": 954,
+    "y": 762,
+    "z": 6400,
+    "height": 246,
+    "width": 314,
+    "tabOrder": 6400
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,78 +20,81 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "DimKPI"
                     }
                   },
-                  "Property": "Consultant_ID"
+                  "Property": "Data_Sheet_KPI_Name"
                 }
               },
-              "queryRef": "FactKPI.Consultant_ID",
-              "nativeQueryRef": "Consultant_ID",
-              "displayName": "Consultant ID"
+              "queryRef": "DimKPI.Data_Sheet_KPI_Name",
+              "nativeQueryRef": "Data_Sheet_KPI_Name",
+              "displayName": "KPI"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "Measure"
                     }
                   },
-                  "Property": "Consultant_Name"
+                  "Property": "Week Critical Assessments"
                 }
               },
-              "queryRef": "FactKPI.Consultant_Name",
-              "nativeQueryRef": "Consultant_Name",
-              "displayName": "Consultant"
+              "queryRef": "Measure.Week Critical Assessments",
+              "nativeQueryRef": "Week Critical Assessments",
+              "displayName": "Critical"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "Measure"
                     }
                   },
-                  "Property": "Contract_No"
+                  "Property": "Critical Assessments (Prior Week)"
                 }
               },
-              "queryRef": "FactKPI.Contract_No",
-              "nativeQueryRef": "Contract_No",
-              "displayName": "Contract No."
+              "queryRef": "Measure.Critical Assessments (Prior Week)",
+              "nativeQueryRef": "Critical Assessments (Prior Week)",
+              "displayName": "Prior"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "Measure"
                     }
                   },
-                  "Property": "Project_Name"
+                  "Property": "Critical Movement"
                 }
               },
-              "queryRef": "FactKPI.Project_Name",
-              "nativeQueryRef": "Project_Name",
-              "displayName": "Project"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "FactKPI"
-                    }
-                  },
-                  "Property": "Contractor_Name"
-                }
-              },
-              "queryRef": "FactKPI.Contractor_Name",
-              "nativeQueryRef": "Contractor_Name",
-              "displayName": "Contractor"
+              "queryRef": "Measure.Critical Movement",
+              "nativeQueryRef": "Critical Movement",
+              "displayName": "Move"
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Measure"
+                  }
+                },
+                "Property": "Week Critical Assessments"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -133,7 +136,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -146,14 +149,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
             "wordWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -170,106 +173,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "120D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Contract_No"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "250D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Project_Name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Operating_Area"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "150D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Department"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "100D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Consultant_ID"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "220D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Consultant_Name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "260D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Contractor_Name"
           }
         }
       ]
@@ -358,7 +261,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Project Identity  (select a project to focus the page)'"
+                  "Value": "'Indicators under pressure'"
                 }
               }
             },
@@ -392,5 +295,58 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "cpi22f0000000000e001",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Measure"
+              }
+            },
+            "Property": "Week KPI Exception Count"
+          }
+        },
+        "type": "Advanced",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "m",
+              "Entity": "Measure",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Week KPI Exception Count"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User"
+      }
+    ]
   }
 }

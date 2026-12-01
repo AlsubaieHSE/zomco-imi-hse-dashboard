@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 1000,
-    "height": 64,
+    "height": 72,
     "width": 1280,
     "tabOrder": 1000
   },
@@ -19,11 +19,24 @@
               {
                 "textRuns": [
                   {
-                    "value": "PDC KPI  |  Consultant Performance Intelligence",
+                    "value": "Consultant Performance Intelligence",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "20pt",
-                      "color": "#0b3a5b"
+                      "color": "#0B3A5B"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "Portfolio Performance  |  Reporting Assurance  |  Accountability",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#667085"
                     }
                   }
                 ],

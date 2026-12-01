@@ -51,3 +51,19 @@ relationship e5f6a7b8-c9d0-4123-d456-e7f8a9b0c1d2
 	fromColumn: FactKPI.Action_Status_Key
 	toColumn: DimActionStatus.Action_Status_Key
 
+
+relationship 766bddb0-f336-4bb9-9523-1a7b50d2e2bb
+	fromColumn: FactKPI.Consultant_ID
+	toColumn: DimConsultant.Consultant_ID
+
+relationship e98706ce-5090-42bd-ac86-e286626df1ec
+	fromColumn: Fact_ConsultantSubmission.Consultant_ID
+	toColumn: DimConsultant.Consultant_ID
+
+relationship 5ccba11c-3a1f-489d-9966-1c2c16f6582c
+	fromColumn: Fact_ConsultantSubmission.Contract_No
+	toColumn: DimProject.Contract_No
+
+relationship bf6fbfa3-9fc6-4cb0-a21c-408947b1b7cd
+	fromColumn: Fact_ConsultantSubmission.Week_Key
+	toColumn: DimWeek.Week_Key
