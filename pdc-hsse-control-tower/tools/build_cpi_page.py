@@ -420,10 +420,23 @@ def build_model_assurance():
         V.append(card(f"cpi22ma000000000c{i:03d}", x, y, 202, 88, 3200 + i * 10, m, m, value_size=20))
     for v in V: write_visual(MAP, v)
 
+# ================================================================ 5. Executive Overview card overlap (v2.1 defect)
+EXO = "845358614650a1624700"
+def fix_exec_overview_cards():
+    """Row-1 KPI cards (y=69, h=108) overlapped row-2 cards (y=155) by 22 px. Height only -> 84."""
+    fixed = []
+    for vid in ["ef0aa266aaac2ab0baa3", "ab1aa4cc99330882c8ce", "f4a5b6c7d8e9f0a1b2dd", "2af2721ea869ffebdfc3", "d8e9f0a1b2c3d4e5f6bb"]:
+        f = os.path.join(PAGES, EXO, "visuals", vid, "visual.json")
+        v = load(f)
+        if v["position"]["y"] + v["position"]["height"] > 155:
+            v["position"]["height"] = 84; save(f, v); fixed.append(vid)
+    return fixed
+
 if __name__ == "__main__":
     n = build_cpi()
     build_project_drillthrough()
     ch = harmonise_weeks()
     build_model_assurance()
+    print("exec overview cards resized:", fix_exec_overview_cards())
     print(f"CPI visuals written: {n}")
     print("week slicers harmonised:", ch)

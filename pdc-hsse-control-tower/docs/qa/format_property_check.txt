@@ -1,0 +1,6 @@
+new property combos vs baseline: 4
+   ('actionButton', 'objects', 'icon', 'shapeType') NOT CONFIRMED
+   ('actionButton', 'visualContainerObjects', 'title', 'show') NOT CONFIRMED
+   ('actionButton', 'visualContainerObjects', 'visualLink', 'show') NOT CONFIRMED
+   ('actionButton', 'visualContainerObjects', 'visualLink', 'type') NOT CONFIRMED
+UNCONFIRMED: 4

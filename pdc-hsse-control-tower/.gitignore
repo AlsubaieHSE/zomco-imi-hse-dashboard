@@ -2,3 +2,4 @@
 # The full release zip under releases/ carries cache.abf for convenience.
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
+.schema-cache/

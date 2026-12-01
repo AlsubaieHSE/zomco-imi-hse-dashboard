@@ -1,0 +1,70 @@
+{
+  "Executive Overview": {
+    "visuals": 17,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
+  },
+  "Operation Area Performance": {
+    "visuals": 13,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
+  },
+  "Consultant Performance Intelligence": {
+    "visuals": 60,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 5
+  },
+  "Project & Contractor Performance": {
+    "visuals": 15,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 4
+  },
+  "Risk & Exceptions": {
+    "visuals": 15,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 4
+  },
+  "Model Assurance": {
+    "visuals": 33,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 0
+  },
+  "Page 1": {
+    "visuals": 8,
+    "out_of_bounds": [],
+    "unexpected_overlaps": [
+      {
+        "a": "166ee88edeabbe89932d",
+        "b": "551c84c286175eb08c7f",
+        "by_design_header_band": false
+      },
+      {
+        "a": "166ee88edeabbe89932d",
+        "b": "ded56e210e553e7e9f4b",
+        "by_design_header_band": false
+      },
+      {
+        "a": "551c84c286175eb08c7f",
+        "b": "554bba7b0ac8b8ee1521",
+        "by_design_header_band": false
+      },
+      {
+        "a": "551c84c286175eb08c7f",
+        "b": "2b177d0cef8126381f21",
+        "by_design_header_band": false
+      },
+      {
+        "a": "554bba7b0ac8b8ee1521",
+        "b": "2b177d0cef8126381f21",
+        "by_design_header_band": false
+      }
+    ],
+    "header_band_overlaps": 0
+  }
+}

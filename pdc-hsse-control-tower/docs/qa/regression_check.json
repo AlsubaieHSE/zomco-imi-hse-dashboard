@@ -1,0 +1,80 @@
+{
+  "measures": {
+    "baseline": 58,
+    "current": 128,
+    "removed": [],
+    "expression_changed": [],
+    "format_changed": [],
+    "added": 70
+  },
+  "relationships": {
+    "baseline": 12,
+    "current": 16,
+    "removed": [],
+    "added": [
+      "('FactKPI.Consultant_ID', 'DimConsultant.Consultant_ID', False)",
+      "('Fact_ConsultantSubmission.Consultant_ID', 'DimConsultant.Consultant_ID', False)",
+      "('Fact_ConsultantSubmission.Contract_No', 'DimProject.Contract_No', False)",
+      "('Fact_ConsultantSubmission.Week_Key', 'DimWeek.Week_Key', False)"
+    ],
+    "bidirectional_current": []
+  },
+  "tables": {
+    "removed": [],
+    "added": [
+      "AccountabilityFramework.tmdl",
+      "DimConsultant.tmdl",
+      "Fact_ConsultantSubmission.tmdl"
+    ],
+    "modified": [
+      "DimProject.tmdl",
+      "Measure.tmdl"
+    ],
+    "columns_removed": {
+      "DimProject.tmdl": [],
+      "Measure.tmdl": []
+    }
+  },
+  "pages": {
+    "order_preserved": true,
+    "removed": [],
+    "renamed": {},
+    "page_json_changed": [
+      "Consultant Performance Intelligence",
+      "Model Assurance",
+      "Project & Contractor Performance"
+    ]
+  },
+  "visuals": {
+    "removed": [
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80010",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80031"
+    ],
+    "changed": [
+      "Executive Overview/2af2721ea869ffebdfc3",
+      "Executive Overview/ef0aa266aaac2ab0baa3",
+      "Executive Overview/ab1aa4cc99330882c8ce",
+      "Executive Overview/d8e9f0a1b2c3d4e5f6bb",
+      "Executive Overview/8af12ebd41d80228c716",
+      "Executive Overview/f4a5b6c7d8e9f0a1b2dd",
+      "Operation Area Performance/a0c1e2000000000000s2",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80004",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80003",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80002",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80023",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80021",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80040",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80022",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80025",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80001",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80050",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80030",
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80024",
+      "Consultant Performance Intelligence/c8e7d4f6a2b903c1d057",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80002",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80004"
+    ],
+    "added": 61,
+    "unchanged": 78
+  }
+}
