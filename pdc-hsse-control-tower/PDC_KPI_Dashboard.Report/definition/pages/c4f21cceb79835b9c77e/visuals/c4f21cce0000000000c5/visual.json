@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c4f21cce0000000000c5",
   "position": {
-    "x": 1026.2255493842067,
-    "y": 69.8575223375996,
-    "z": 6400,
-    "height": 102.00434677614102,
-    "width": 243.57401593817917,
-    "tabOrder": 6400
+    "x": 957.0,
+    "y": 188,
+    "z": 1360,
+    "height": 76,
+    "width": 153.5,
+    "tabOrder": 1360
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,28 +28,10 @@
               },
               "queryRef": "Measure.Projects Requiring Attention",
               "nativeQueryRef": "Projects Requiring Attention",
-              "displayName": "Projects Requiring Attention"
+              "displayName": "Projects requiring attention"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "Projects Requiring Attention"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -61,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D92D20'"
+                      "Value": "'#0B3A5B'"
                     }
                   }
                 }
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "24D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,7 +82,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

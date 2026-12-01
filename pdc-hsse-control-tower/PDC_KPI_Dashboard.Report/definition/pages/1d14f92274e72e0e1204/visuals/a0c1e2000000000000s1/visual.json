@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
   "name": "a0c1e2000000000000s1",
   "position": {
-    "x": 871,
-    "y": 4,
+    "x": 946,
+    "y": 8,
     "z": 2000,
     "height": 56,
-    "width": 209,
+    "width": 160,
     "tabOrder": 2000
   },
   "visual": {
@@ -101,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Operation Area'"
+                  "Value": "'Focus area (sections D-E)'"
                 }
               }
             },

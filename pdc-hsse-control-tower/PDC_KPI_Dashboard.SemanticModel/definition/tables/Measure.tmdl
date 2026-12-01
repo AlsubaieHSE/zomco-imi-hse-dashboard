@@ -1685,6 +1685,463 @@ table Measure
 		displayFolder: Consultant Intelligence\G Governance & Data Quality
 		lineageTag: a2754c95-ac85-4d4c-a0e7-9c92282332be
 
+	/// Week key two weeks before the selected week (calendar order).
+	measure 'Prior 2 Week Key' =
+			
+			VAR _p = [Prior Week Key]
+			RETURN IF(NOT ISBLANK(_p), MAXX(FILTER(ALL(DimWeek[Week_Key]), DimWeek[Week_Key] < _p), DimWeek[Week_Key]))
+		formatString: 0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 09162691-ae72-414b-949b-567e474c20cd
+
+	/// Project x KPI pairs Critical in the selected week that were RATED On Target / At Risk in the prior week.
+	measure 'Newly Critical KPIs' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _c = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			VAR _ok = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2})
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_pri), COALESCE(COUNTROWS(INTERSECT(_c, _ok)), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 7ccf3807-cf04-4726-a451-fa7719bffbbf
+
+	/// Critical pairs this week with no rated status in the prior week (new data, not a proven deterioration).
+	measure 'Critical Without Prior Rating' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _c = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			VAR _r = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2, 3})
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_pri), COALESCE(COUNTROWS(EXCEPT(_c, _r)), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: da80ccce-05cc-4f71-b635-714aa65c2e3e
+
+	/// Pairs Critical in the selected week AND each of the two prior weeks.
+	measure 'Persistently Critical KPIs (3+ Weeks)' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _p1 = [Prior Week Key]
+			VAR _p2 = [Prior 2 Week Key]
+			VAR _c = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			VAR _a = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_p1}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			VAR _b = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_p2}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_p2), COALESCE(COUNTROWS(INTERSECT(INTERSECT(_c, _a), _b)), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: c764e1e5-af64-4e18-96ae-b4dd1c170ae3
+
+	/// Pairs Critical in the prior week that are now RATED On Target / At Risk (missing data is not counted as resolved).
+	measure 'Resolved Critical KPIs' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _was = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), FactKPI[Status_Key] = 3)
+			VAR _now = CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2})
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_pri), COALESCE(COUNTROWS(INTERSECT(_was, _now)), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: af83bd66-671b-45a4-9987-bc66a440cad9
+
+	/// Pairs rated in both weeks whose status worsened (e.g. On Target -> At Risk/Critical).
+	measure 'Status Deteriorated Assessments' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _common = INTERSECT(CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2, 3}), CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2, 3}))
+			VAR _t =
+			    ADDCOLUMNS(
+			        _common,
+			        "@c", CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key])),
+			        "@p", CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]))
+			    )
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_pri), COALESCE(COUNTROWS(FILTER(_t, [@c] > [@p])), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 860d5fb9-a3d2-4c8d-81e6-930a3d6deb2d
+
+	/// Pairs rated in both weeks whose status improved.
+	measure 'Status Improved Assessments' =
+			
+			VAR _cur = [Selected Week Key]
+			VAR _pri = [Prior Week Key]
+			VAR _common = INTERSECT(CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2, 3}), CALCULATETABLE(SUMMARIZE(FactKPI, FactKPI[Contract_No], FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]), FactKPI[Status_Key] IN {1, 2, 3}))
+			VAR _t =
+			    ADDCOLUMNS(
+			        _common,
+			        "@c", CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({_cur}, DimWeek[Week_Key])),
+			        "@p", CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({_pri}, DimWeek[Week_Key]))
+			    )
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0 && NOT ISBLANK(_pri), COALESCE(COUNTROWS(FILTER(_t, [@c] < [@p])), 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 9b080cd1-4f4d-42db-b287-aef41551013a
+
+	/// Per project x KPI row: classifies a Critical assessment as Persistent (3+ wks), Recurring (2 wks), Newly critical, or Critical with no prior rating.
+	measure 'Exception Recurrence Class' =
+			
+			VAR _s = CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+			VAR _p1 = CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({[Prior Week Key]}, DimWeek[Week_Key]))
+			VAR _p2 = CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({[Prior 2 Week Key]}, DimWeek[Week_Key]))
+			RETURN
+			IF(
+			    HASONEVALUE(FactKPI[KPI_Code]) && HASONEVALUE(FactKPI[Contract_No]) && _s = 3,
+			    SWITCH(TRUE(), _p1 = 3 && _p2 = 3, "Persistent (3+ wks)", _p1 = 3, "Recurring (2 wks)", _p1 IN {1, 2}, "Newly critical", "Critical (no prior rating)")
+			)
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 8de9c665-c6cf-4b7a-abcc-ae382515c61d
+
+	/// Formatting helper for [Exception Recurrence Class].
+	measure 'Exception Recurrence Color' =
+			
+			SWITCH([Exception Recurrence Class], "Persistent (3+ wks)", "#912018", "Recurring (2 wks)", "#D92D20", "Newly critical", "#B54708", "#667085")
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: eca950b7-adab-487b-bb82-be4f05eba360
+
+	/// Per project x KPI row: consecutive weeks up to the selected week with Critical status. A week without a rated status ends the streak.
+	measure 'Critical Streak (Weeks)' =
+			
+			VAR _sel = [Selected Week Key]
+			VAR _isCrit = CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key])) = 3
+			VAR _weeks =
+			    ADDCOLUMNS(
+			        FILTER(ALL(DimWeek[Week_Key]), DimWeek[Week_Key] <= _sel),
+			        "@s", VAR k = DimWeek[Week_Key] RETURN CALCULATE(MAX(FactKPI[Status_Key]), REMOVEFILTERS(DimWeek), TREATAS({k}, DimWeek[Week_Key]))
+			    )
+			VAR _break = MAXX(FILTER(_weeks, [@s] <> 3), DimWeek[Week_Key])
+			RETURN
+			IF(
+			    _isCrit && HASONEVALUE(FactKPI[KPI_Code]) && HASONEVALUE(FactKPI[Contract_No]),
+			    COUNTROWS(FILTER(_weeks, DimWeek[Week_Key] > _break))
+			)
+		formatString: #,0
+		displayFolder: Executive Experience\Recurrence
+		lineageTag: 6a5ea3c0-6b4d-4cfd-a8f4-4c2d54f38083
+
+	/// Exported rows with no status in the selected week (KPI value or target missing). Neutral data state, not performance.
+	measure 'Week Unassessed Assessments' =
+			
+			VAR _n = CALCULATE(COUNTROWS(FactKPI), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), ISBLANK(FactKPI[Status_Key]))
+			RETURN IF(COALESCE([Week KPI Rows], 0) > 0, COALESCE(_n, 0))
+		formatString: #,0
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: 8280cb92-3e90-4669-a115-bdf49c85956e
+
+	/// Week Not Rated Assessments / Week KPI Rows.
+	measure 'Not Rated Share' =
+			
+			DIVIDE([Week Not Rated Assessments], [Week KPI Rows])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: d1db9e9e-dcec-4acf-b6d0-9f5fb833cb79
+
+	/// Week Unassessed Assessments / Week KPI Rows.
+	measure 'Unassessed Share' =
+			
+			DIVIDE([Week Unassessed Assessments], [Week KPI Rows])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: 6005984b-d3f3-4d1a-986a-16e4cc0b41e8
+
+	/// Projects Reporting / Assigned Projects (selected week).
+	measure 'Reporting Coverage %' =
+			
+			DIVIDE([Projects Reporting], [Assigned Projects])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: b5e8a3c6-b046-4924-a2e1-95d43c7a29e0
+
+	/// Projects Requiring Attention / Assigned Projects - normalises for unequal project counts between areas. Rule is the existing PROVISIONAL threshold.
+	measure 'Attention Share of Projects' =
+			
+			DIVIDE([Projects Requiring Attention], [Assigned Projects])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: 26ffd784-32da-4d55-8db4-8e04ea5238e7
+
+	/// This row's Critical assessments / all Critical assessments in the current slicer selection (selected week).
+	measure 'Share of Critical Exposure' =
+			
+			DIVIDE([Week Critical Assessments], CALCULATE([Week Critical Assessments], ALLSELECTED()))
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: 2f9b1968-ba89-4dfb-98de-57e03933bb43
+
+	/// One-line executive signal assembled from governed measures (no new thresholds).
+	measure 'Portfolio Status Headline' =
+			
+			VAR _a = [Current Week Achievement]
+			VAR _d = [Like-for-Like Achievement Change (pp)]
+			VAR _cr = [Week Critical Rate]
+			VAR _att = [Projects Requiring Attention]
+			VAR _n = [Assigned Projects]
+			RETURN
+			IF(
+			    COALESCE([Week KPI Rows], 0) = 0, "No KPI rows for the selected week",
+			    [Reporting Week Display] & ":  achievement " & FORMAT(_a, "0.0%")
+			        & IF(ISBLANK(_d), "  (no comparable prior week)", "  (" & FORMAT(_d, "+0.0;-0.0;0.0") & " pp like-for-like)")
+			        & "  |  critical rate " & FORMAT(_cr, "0.0%")
+			        & "  |  " & FORMAT(COALESCE(_att, 0), "0") & " of " & FORMAT(_n, "0") & " projects require attention (provisional rule)"
+			)
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: c8c1ca5c-4636-42af-aedd-f788814f38d8
+
+	/// Context line under the achievement card.
+	measure 'Ctx Achievement' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, "Prior week " & COALESCE(FORMAT([Previous Week Achievement], "0.0%"), "n/a") & "  |  KPI-weighted")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: ab4ada51-c1f3-4480-a629-97d7082f7c63
+
+	/// Context line under the like-for-like change card.
+	measure 'Ctx Change' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, "Raw " & COALESCE(FORMAT([Achievement Change (pp)], "+0.0;-0.0;0.0"), "n/a") & " pp  |  coverage " & COALESCE(FORMAT([Like-for-Like Coverage %], "0%"), "n/a"))
+		displayFolder: Executive Experience\Card Context
+		lineageTag: 6ada5c2f-14a8-41e9-945b-0bb687ded797
+
+	/// Context line under the YTD card.
+	measure 'Ctx YTD' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, "Weeks 1-" & [Selected Week No] & " of " & [Selected Reporting Year] & "  |  KPI-weighted")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: 95e2f7fe-82db-47cb-94e4-51a068ec2dd7
+
+	/// Context line under the on-target card.
+	measure 'Ctx On Target' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, FORMAT([Week On Target Assessments], "#,0") & " of " & FORMAT([Week Rated Assessments], "#,0") & " rated assessments")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: 95156df4-7e95-4409-9f8a-58db580002c1
+
+	/// Context line under the critical-rate card.
+	measure 'Ctx Critical' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, FORMAT([Week Critical Assessments], "#,0") & " critical  |  " & COALESCE(FORMAT([Critical Movement], "+#,0;-#,0;0"), "n/a") & " vs prior week")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: b1485d02-fbd0-4d85-b77a-491fff2e18d7
+
+	/// Context line under the attention card.
+	measure 'Ctx Attention' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, "of " & FORMAT([Assigned Projects], "0") & " projects  |  provisional rule")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: 24d7762a-7411-463e-92be-658edbc42e34
+
+	/// Context line under the exception-rate card.
+	measure 'Ctx Exceptions' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, FORMAT([Week KPI Exception Count], "#,0") & " at risk + critical")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: 8db7f1f1-6218-48b1-a381-8e807541306a
+
+	/// Context line under the rated-coverage card.
+	measure 'Ctx Coverage' =
+			
+			IF(COALESCE([Week KPI Rows], 0) > 0, FORMAT([Week Rated Assessments], "#,0") & " rated of " & FORMAT([Week KPI Rows], "#,0") & " exported rows")
+		displayFolder: Executive Experience\Card Context
+		lineageTag: aad09be4-577a-482e-bf09-cfd294f5da20
+
+	/// Selected project name, or guidance when several projects are in scope.
+	measure 'Project Display' =
+			
+			IF(
+			    HASONEVALUE(DimProject[Contract_No]),
+			    SELECTEDVALUE(DimProject[Project_Name]),
+			    "All projects in scope (" & FORMAT(COALESCE([Assigned Projects], 0), "0") & ") - select or drill through to one"
+			)
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: d4f30e61-4e21-472f-8ba1-0e206125bf6b
+
+	/// Contract number of the selected project.
+	measure 'Project Contract Display' =
+			
+			IF(HASONEVALUE(DimProject[Contract_No]), COALESCE(SELECTEDVALUE(DimProject[Contract_No]), "Not in source"), "-")
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: 4c323034-3b50-49e4-a938-865bbde32b1a
+
+	/// Contractor (corporate entity) of the selected project - not the consultant.
+	measure 'Project Contractor Display' =
+			
+			IF(HASONEVALUE(DimProject[Contract_No]), COALESCE(SELECTEDVALUE(DimProject[Contractor_Name]), "Not in source"), "-")
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: ae080ce5-9466-4d83-8fc8-6386d7d3e4da
+
+	/// Operation Area of the selected project.
+	measure 'Project Area Display' =
+			
+			IF(HASONEVALUE(DimProject[Contract_No]), COALESCE(SELECTEDVALUE(DimProject[Operating_Area]), "Not in source"), "-")
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: 2b31a750-28e2-41c2-883e-d7c9349ac119
+
+	/// Department of the selected project.
+	measure 'Project Department Display' =
+			
+			IF(HASONEVALUE(DimProject[Contract_No]), COALESCE(SELECTEDVALUE(DimProject[Department]), "Not in source"), "-")
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: ecf5fcf9-b732-45da-b642-4cce33af8055
+
+	/// Consultant(s) (individual persons) exporting this project's KPIs in the selected week.
+	measure 'Project Consultant Display' =
+			
+			IF(
+			    HASONEVALUE(DimProject[Contract_No]),
+			    COALESCE(
+			        CALCULATE(CONCATENATEX(VALUES(FactKPI[Consultant_Name]), FactKPI[Consultant_Name], ", "), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key])),
+			        "Not reported this week"
+			    ),
+			    "-"
+			)
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: 3ecd008e-1fc4-4306-a321-288ff115663f
+
+	/// Operational KPIs in the KPI Master (DimKPI). The 34-KPI Mandatory framework is NOT in the model.
+	measure 'KPIs in Catalogue' =
+			
+			COUNTROWS(DimKPI)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 99dda855-53e9-4323-9c40-4d7eabb366bf
+
+	/// KPIs with Is_Rated = Y, an approved performance direction and a default target.
+	measure 'KPIs Governed for Rating' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, DimKPI[Is_Rated] = "Y" && NOT ISBLANK(DimKPI[Performance_Direction_Approved]) && DimKPI[Performance_Direction_Approved] <> "" && NOT ISBLANK(DimKPI[Target_Default]))), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 29f0d110-9c64-4ff0-8055-5021a470ec64
+
+	/// KPIs explicitly excluded from RAG rating in the governance change log.
+	measure 'KPIs Not Rated (Governance)' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, DimKPI[Is_Rated] = "N")), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 6a4cadc7-d715-49f4-88bf-110a8b9536aa
+
+	/// KPIs with no row in the governance change log.
+	measure 'KPIs Not in Governance Log' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, ISBLANK(DimKPI[Is_Rated]))), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: dbc6f4f1-220c-46b9-8d0e-02c52cc09c07
+
+	/// KPIs whose performance direction is not approved.
+	measure 'KPIs Without Approved Direction' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, ISBLANK(DimKPI[Performance_Direction_Approved]) || DimKPI[Performance_Direction_Approved] = "")), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 271920f9-565f-4dc7-8de4-92af4849222d
+
+	/// KPIs without a target in the KPI Master.
+	measure 'KPIs Without Default Target' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, ISBLANK(DimKPI[Target_Default]))), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: e4e52313-740e-430c-9285-7f3813a35af4
+
+	/// KPIs without a named data owner.
+	measure 'KPIs Without Data Owner' =
+			
+			COALESCE(COUNTROWS(FILTER(DimKPI, ISBLANK(DimKPI[Data_Owner]) || DimKPI[Data_Owner] = "")), 0)
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 275fc406-6d26-41d8-bd47-c758dc52d8e9
+
+	/// Mean KPI Master Data_Readiness_Score (scale as defined in the KPI Master).
+	measure 'Average Data Readiness Score' =
+			
+			AVERAGE(DimKPI[Data_Readiness_Score])
+		formatString: 0.0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: f6e90728-92d1-4590-8836-bd56df03f1e8
+
+	/// Distinct KPIs with at least one value entered in the selected week.
+	measure 'KPIs Reported This Week' =
+			
+			CALCULATE(DISTINCTCOUNT(FactKPI[KPI_Code]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), NOT ISBLANK(FactKPI[KPI_Value]))
+		formatString: #,0
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 3a67a05a-2550-4e43-92a7-a1ad9120ee37
+
+	/// KPIs Reported This Week / KPIs in Catalogue.
+	measure 'KPI Reporting Coverage %' =
+			
+			DIVIDE([KPIs Reported This Week], [KPIs in Catalogue])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: cc246df5-40b5-4dc6-aaa2-5a7bc79c7f45
+
+	/// Per KPI: governance readiness only (not performance, not data).
+	measure 'KPI Governance State' =
+			
+			VAR _r = SELECTEDVALUE(DimKPI[Is_Rated])
+			VAR _d = SELECTEDVALUE(DimKPI[Performance_Direction_Approved])
+			VAR _t = SELECTEDVALUE(DimKPI[Target_Default])
+			RETURN
+			IF(
+			    HASONEVALUE(DimKPI[KPI_Code]),
+			    SWITCH(TRUE(),
+			        ISBLANK(_r), "Not in governance log",
+			        _r = "N", "Not rated - governance pending",
+			        ISBLANK(_d) || _d = "", "Direction not approved",
+			        ISBLANK(_t), "Target not set",
+			        "Governed for rating")
+			)
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: 87a49ebb-31cc-494e-be1a-23499a434a2b
+
+	/// Navy when governed; neutral grey when pending (never red).
+	measure 'KPI Governance State Color' =
+			
+			IF(HASONEVALUE(DimKPI[KPI_Code]), IF([KPI Governance State] = "Governed for rating", "#0B3A5B", "#98A2B3"))
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: a741cf93-c73a-4a0d-8fec-a451bc0e1b62
+
+	/// Per KPI: data availability in the selected week (not performance).
+	measure 'KPI Data State (Week)' =
+			
+			VAR _rows = CALCULATE(COUNTROWS(FactKPI), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+			VAR _val = CALCULATE(COUNTROWS(FactKPI), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]), NOT ISBLANK(FactKPI[KPI_Value]))
+			RETURN
+			IF(
+			    HASONEVALUE(DimKPI[KPI_Code]),
+			    SWITCH(TRUE(),
+			        COALESCE(_rows, 0) = 0, "Not exported this week",
+			        COALESCE(_val, 0) = 0, "No values entered",
+			        FORMAT(DIVIDE(_val, _rows), "0%") & " entered (" & FORMAT(_val, "0") & "/" & FORMAT(_rows, "0") & ")")
+			)
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: ccfc335c-4fe1-485c-8da0-5da9634b6c2a
+
+	/// Selected-week KPI-weighted achievement shown ONLY for KPIs governed for rating; blank (suppressed) otherwise, so no proxy value is presented.
+	measure 'Governed KPI Achievement' =
+			
+			IF(HASONEVALUE(DimKPI[KPI_Code]) && [KPI Governance State] = "Governed for rating", [Current Week Achievement])
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Executive Experience\KPI Governance
+		lineageTag: c6e00aa4-d6c9-4811-91f8-92f1ee9b61b3
+
+	/// Average entered KPI_Value in the selected week (one project = its value; several projects = simple average, label accordingly).
+	measure 'Week KPI Value (Avg)' =
+			
+			CALCULATE(AVERAGE(FactKPI[KPI_Value]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+		formatString: 0.00
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: 50506839-03a1-4d73-b27e-7316e243deb6
+
+	/// Average row-level Target in the selected week.
+	measure 'Week KPI Target (Avg)' =
+			
+			CALCULATE(AVERAGE(FactKPI[Target]), REMOVEFILTERS(DimWeek), TREATAS({[Selected Week Key]}, DimWeek[Week_Key]))
+		formatString: 0.00
+		displayFolder: Executive Experience\Project Profile
+		lineageTag: ddb30eb7-1cb6-4510-b4d6-361767eba42b
+
 	column Placeholder
 		isHidden
 		lineageTag: f63544c6-f027-4679-8097-6325fea52321

@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "f1b2c3d4e5f6a7b80040",
   "position": {
-    "x": 10,
-    "y": 478,
-    "z": 13000,
-    "height": 234,
-    "width": 620,
-    "tabOrder": 13000
+    "x": 12,
+    "y": 918,
+    "z": 2200,
+    "height": 300,
+    "width": 1256,
+    "tabOrder": 2200
   },
   "visual": {
     "visualType": "tableEx",
@@ -20,70 +20,45 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "DimKPI"
                     }
                   },
                   "Property": "KPI_Code"
                 }
               },
-              "queryRef": "FactKPI.KPI_Code",
+              "queryRef": "DimKPI.KPI_Code",
               "nativeQueryRef": "KPI_Code",
-              "displayName": "KPI Code"
+              "displayName": "KPI code"
             },
             {
               "field": {
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "FactKPI"
+                      "Entity": "DimKPI"
                     }
                   },
-                  "Property": "KPI_Name"
+                  "Property": "Data_Sheet_KPI_Name"
                 }
               },
-              "queryRef": "FactKPI.KPI_Name",
-              "nativeQueryRef": "KPI_Name",
-              "displayName": "KPI Name"
+              "queryRef": "DimKPI.Data_Sheet_KPI_Name",
+              "nativeQueryRef": "Data_Sheet_KPI_Name",
+              "displayName": "KPI"
             },
             {
               "field": {
-                "Aggregation": {
+                "Column": {
                   "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FactKPI"
-                        }
-                      },
-                      "Property": "Target"
+                    "SourceRef": {
+                      "Entity": "DimKPI"
                     }
                   },
-                  "Function": 1
+                  "Property": "KPI_Domain"
                 }
               },
-              "queryRef": "Avg(FactKPI.Target)",
-              "nativeQueryRef": "Average of Target",
-              "displayName": "Target"
-            },
-            {
-              "field": {
-                "Aggregation": {
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "FactKPI"
-                        }
-                      },
-                      "Property": "KPI_Value"
-                    }
-                  },
-                  "Function": 1
-                }
-              },
-              "queryRef": "Avg(FactKPI.KPI_Value)",
-              "nativeQueryRef": "Average of KPI_Value",
-              "displayName": "Actual"
+              "queryRef": "DimKPI.KPI_Domain",
+              "nativeQueryRef": "KPI_Domain",
+              "displayName": "Group"
             },
             {
               "field": {
@@ -93,27 +68,102 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Average Achievement"
+                  "Property": "Week KPI Value (Avg)"
                 }
               },
-              "queryRef": "Measure.Average Achievement",
-              "nativeQueryRef": "Average Achievement",
-              "displayName": "Achievement %"
+              "queryRef": "Measure.Week KPI Value (Avg)",
+              "nativeQueryRef": "Week KPI Value (Avg)",
+              "displayName": "Value"
             },
             {
               "field": {
-                "Column": {
+                "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimStatus"
+                      "Entity": "Measure"
                     }
                   },
-                  "Property": "Status_Name"
+                  "Property": "Week KPI Target (Avg)"
                 }
               },
-              "queryRef": "DimStatus.Status_Name",
-              "nativeQueryRef": "Status_Name",
-              "displayName": "Status"
+              "queryRef": "Measure.Week KPI Target (Avg)",
+              "nativeQueryRef": "Week KPI Target (Avg)",
+              "displayName": "Target"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Current Week Achievement"
+                }
+              },
+              "queryRef": "Measure.Current Week Achievement",
+              "nativeQueryRef": "Current Week Achievement",
+              "displayName": "Achievement"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Week Critical Assessments"
+                }
+              },
+              "queryRef": "Measure.Week Critical Assessments",
+              "nativeQueryRef": "Week Critical Assessments",
+              "displayName": "Critical"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Week At Risk Assessments"
+                }
+              },
+              "queryRef": "Measure.Week At Risk Assessments",
+              "nativeQueryRef": "Week At Risk Assessments",
+              "displayName": "At risk"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Exception Recurrence Class"
+                }
+              },
+              "queryRef": "Measure.Exception Recurrence Class",
+              "nativeQueryRef": "Exception Recurrence Class",
+              "displayName": "Recurrence"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Critical Streak (Weeks)"
+                }
+              },
+              "queryRef": "Measure.Critical Streak (Weeks)",
+              "nativeQueryRef": "Critical Streak (Weeks)",
+              "displayName": "Critical streak (wks)"
             }
           ]
         }
@@ -128,13 +178,13 @@
                     "Entity": "Measure"
                   }
                 },
-                "Property": "Average Achievement"
+                "Property": "Current Week Achievement"
               }
             },
             "direction": "Ascending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -208,18 +258,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Aggregation": {
+                    "Measure": {
                       "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DimStatus"
-                            }
-                          },
-                          "Property": "Status_Color_Hex"
+                        "SourceRef": {
+                          "Entity": "Measure"
                         }
                       },
-                      "Function": 3
+                      "Property": "Exception Recurrence Color"
                     }
                   }
                 }
@@ -234,42 +279,7 @@
                 }
               }
             ],
-            "metadata": "DimStatus.Status_Name"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Aggregation": {
-                      "Expression": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Entity": "DimStatus"
-                            }
-                          },
-                          "Property": "Status_Color_Hex"
-                        }
-                      },
-                      "Function": 3
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Measure.Average Achievement"
+            "metadata": "Measure.Exception Recurrence Class"
           }
         }
       ],
@@ -283,92 +293,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "118D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.KPI_Code"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "200D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.KPI_Name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "58D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Avg(FactKPI.Target)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "58D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Avg(FactKPI.KPI_Value)"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Measure.Average Achievement"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "72D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DimStatus.Status_Name"
           }
         }
       ]
@@ -457,7 +381,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'KPI Performance Detail (rated KPIs, worst first)'"
+                  "Value": "'At-risk and critical KPIs - selected week (recurrence needs one project in focus)'"
                 }
               }
             },
@@ -495,66 +419,47 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "f1b2c3d4e5f6a7b8f002",
+        "name": "x23prf0000000000e001",
         "field": {
-          "Column": {
+          "Measure": {
             "Expression": {
               "SourceRef": {
-                "Entity": "DimStatus"
+                "Entity": "Measure"
               }
             },
-            "Property": "Status_Name"
+            "Property": "Week KPI Exception Count"
           }
         },
-        "type": "Categorical",
+        "type": "Advanced",
         "filter": {
           "Version": 2,
           "From": [
             {
-              "Name": "d",
-              "Entity": "DimStatus",
+              "Name": "m",
+              "Entity": "Measure",
               "Type": 0
             }
           ],
           "Where": [
             {
               "Condition": {
-                "In": {
-                  "Expressions": [
-                    {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Source": "d"
-                          }
-                        },
-                        "Property": "Status_Name"
-                      }
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "m"
+                        }
+                      },
+                      "Property": "Week KPI Exception Count"
                     }
-                  ],
-                  "Values": [
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'On Target'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'At Risk'"
-                        }
-                      }
-                    ],
-                    [
-                      {
-                        "Literal": {
-                          "Value": "'Critical'"
-                        }
-                      }
-                    ]
-                  ]
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "1L"
+                    }
+                  }
                 }
               }
             }

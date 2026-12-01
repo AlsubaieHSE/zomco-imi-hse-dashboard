@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "f4a5b6c7d8e9f0a1b2dd",
   "position": {
-    "x": 518.6796116504854,
-    "y": 68.50485436893204,
-    "z": 3200,
-    "height": 84,
-    "width": 243.2621359223301,
-    "tabOrder": 3200
+    "x": 169.5,
+    "y": 188,
+    "z": 1310,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1310
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,15 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Achievement Change"
+                  "Property": "Like-for-Like Achievement Change (pp)"
                 }
               },
-              "queryRef": "Measure.Achievement Change",
-              "nativeQueryRef": "Achievement Change",
-              "displayName": "Achievement Change"
+              "queryRef": "Measure.Like-for-Like Achievement Change (pp)",
+              "nativeQueryRef": "Like-for-Like Achievement Change (pp)",
+              "displayName": "Weekly change, like-for-like (pp)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "Achievement Change"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -60,90 +42,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 1,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Achievement Change"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#12B76A'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Achievement Change"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#D92D20'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 0,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Achievement Change"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#0B3A5B'"
-                            }
-                          }
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
                         }
-                      ]
+                      },
+                      "Property": "Performance Trend Color"
                     }
                   }
                 }
@@ -159,7 +64,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "20D"
                 }
               }
             }
@@ -182,7 +87,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -198,7 +103,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

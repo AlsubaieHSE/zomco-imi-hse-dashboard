@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "a0c1e2000000000000b1",
   "position": {
-    "x": 10,
-    "y": 198,
-    "z": 9000,
-    "height": 246,
-    "width": 310,
-    "tabOrder": 9000
+    "x": 328.0,
+    "y": 388,
+    "z": 1510,
+    "height": 210,
+    "width": 308.0,
+    "tabOrder": 1510
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimOperationArea.Operating_Area",
-              "nativeQueryRef": "Operating_Area",
-              "active": true
+              "nativeQueryRef": "Operating_Area"
             }
           ]
         },
@@ -42,12 +41,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "On Target Rate"
+                  "Property": "Week On Target Rate"
                 }
               },
-              "queryRef": "Measure.On Target Rate",
-              "nativeQueryRef": "On Target Rate",
-              "displayName": "On Target Rate"
+              "queryRef": "Measure.Week On Target Rate",
+              "nativeQueryRef": "Week On Target Rate",
+              "displayName": "On target"
             }
           ]
         }
@@ -62,13 +61,13 @@
                     "Entity": "Measure"
                   }
                 },
-                "Property": "On Target Rate"
+                "Property": "Week On Target Rate"
               }
             },
             "direction": "Descending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -79,6 +78,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#344054'"
+                    }
+                  }
                 }
               }
             }
@@ -99,12 +109,22 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Measure.Week On Target Rate"
           }
         }
       ],
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
@@ -129,6 +149,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -233,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Operation Area On Target Rate'"
+                  "Value": "'On target rate'"
                 }
               }
             },

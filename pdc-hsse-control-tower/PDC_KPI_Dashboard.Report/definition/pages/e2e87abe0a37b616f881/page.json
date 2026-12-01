@@ -1,9 +1,8 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
   "name": "e2e87abe0a37b616f881",
-  "displayName": "Page 1",
-  "displayOption": "FitToPage",
-  "height": 720,
-  "width": 1280,
-  "visibility": "HiddenInViewMode"
+  "displayName": "KPI Governance & Readiness",
+  "displayOption": "FitToWidth",
+  "height": 1296,
+  "width": 1280
 }

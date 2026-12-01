@@ -12,8 +12,8 @@ import argparse, csv, datetime, glob, hashlib, json, os, re, shutil, subprocess,
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)                       # pdc-hsse-control-tower
 REPO = os.path.dirname(PROJ)
-VERSION, DATE = "v2.3", "2026-12-01"
-NAME = f"PDC_PowerBI_V2_3_Portable_{DATE}"
+VERSION, DATE = "V2.3 Executive Experience Upgrade", "2026-12-01"
+NAME = "PDC HSSE Control Tower V2.3 - Executive Experience Upgrade"
 TOP = "PDC_HSSE"
 BASELINE_COMMIT = "154140b"                        # v2.1 as received
 PREV_ZIP = os.path.join(REPO, "releases", "PDC_PowerBI_V2_2_Consultant_Performance_2026-12-01.zip")
@@ -133,6 +133,8 @@ def stage(tmp):
     shutil.copytree(os.path.join(PROJ, "docs"), os.path.join(root, "Docs"))
     shutil.copytree(HERE, os.path.join(root, "Tools"), ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(os.path.join(PROJ, "release_templates", "README_SETUP.md"), root)
+    for extra in ("CONSULTANT_PAGE_PROTECTION_REPORT.md", "DESKTOP_ACCEPTANCE_CHECKLIST.md"):
+        if os.path.exists(os.path.join(PROJ, extra)): shutil.copy2(os.path.join(PROJ, extra), root)
     return root, cache_note, copied
 
 # ------------------------------------------------------------------ checks on staged project
@@ -245,7 +247,7 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
     p, s, m, rg, st = R["portability"], R["schema"], R["semantic"], R["regression"], R["structure"]
     mm = rg["measures"]
     def row(t, ok, ev): return f"| {t} | **{'PASS' if ok else 'FAIL'}** | {ev} |"
-    L = [f"# QA_REPORT — PDC HSSE Control Tower {VERSION} (portable corrective release)", "",
+    L = [f"# QA_REPORT — PDC HSSE Control Tower {VERSION} (portable release)", "",
          f"Generated {datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} by `Tools/build_release.py` on the staged package.", "",
          "> **This release is NOT operationally validated.** It has not been opened or refreshed in Power BI Desktop. "
          "It may only be called validated after sections 3–5 below are completed successfully on the work laptop.", "",
@@ -278,7 +280,9 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
     desk = ["Open `Project\\PDC KPI Dashboard.pbip` from the extracted location without load/upgrade errors",
             "`pDataRoot` appears under Home → Transform data → Edit parameters and accepts the new folder",
             "All 7 pages render; Consultant Performance Intelligence renders", "Consultant / Area / Department / Contractor / Week slicers propagate",
-            "Drill-through project → Project & Contractor Performance; Back button returns", "Model Assurance section E lists Source_Health"]
+            "Drill-through project → Project & Contractor Performance; Back button returns", "Model Assurance section 1 lists Source_Health",
+            "Consultant Performance Intelligence identical to the approved state (frozen page)",
+            "Page navigator, matrix drill-down and 100% stacked visuals render on the upgraded pages"]
     for i, t in enumerate(desk, 1): L.append(f"| DT-{i:02d} | {t} | NOT TESTED |")
     L += ["", "## 4. Refresh tests pending", "", "| ID | Test | Status |", "|---|---|---|"]
     ref = ["`Source_Health` preview: every Required row = OK", "Full refresh succeeds with optional sources absent",

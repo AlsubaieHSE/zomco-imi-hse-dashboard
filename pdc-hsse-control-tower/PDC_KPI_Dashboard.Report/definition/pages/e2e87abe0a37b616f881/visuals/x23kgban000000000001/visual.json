@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "x23kgban000000000001",
+  "position": {
+    "x": 12,
+    "y": 116,
+    "z": 1100,
+    "height": 44,
+    "width": 1256,
+    "tabOrder": 1100
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "MANDATORY KPI FRAMEWORK - NOT LOADED: the 34-KPI mandatory set (11 lagging / 23 leading; readiness 11 Data Ready / 4 Logic Update / 4 Design-Alignment / 15 Source Required) is not in this model because its source was not supplied. This page governs the OPERATIONAL KPI catalogue (DimKPI); every count below is computed from the model, none is assumed.",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "9pt",
+                      "color": "#B54708"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

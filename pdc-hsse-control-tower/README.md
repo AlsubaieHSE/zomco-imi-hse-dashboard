@@ -1,4 +1,15 @@
-# PDC HSSE Control Tower — Power BI Project, Release v2.3 (portable corrective release)
+# PDC HSSE Control Tower — Power BI Project, V2.3 Executive Experience Upgrade
+
+> **Open:** `Project\PDC KPI Dashboard.pbip` (inside the release ZIP, after extracting to `C:\`). Setup: `README_SETUP.md`. Test: `DESKTOP_ACCEPTANCE_CHECKLIST.md`.
+>
+> **This release:**
+> - Five pages are redesigned (Executive, Regional, Project, Risk, Model Assurance).
+> - Hidden "Page 1" has become *KPI Governance & Readiness*.
+> - **Consultant Performance Intelligence is frozen and byte-identical** (`CONSULTANT_PAGE_PROTECTION_REPORT.md`).
+> - Page-by-page detail: `docs/08_Page_Design_Improvement_Report.md`.
+> - Validation is static only; it has not been runtime-tested.
+
+## Previous: v2.3 (portable corrective release)
 
 > **v2.3 = portability fix on top of v2.2.**
 > - All source paths now derive from **one parameter, `pDataRoot`** (default `C:\PDC_HSSE\Data`). The three hard-coded `C:\Users\af240\Downloads\…` paths are gone.

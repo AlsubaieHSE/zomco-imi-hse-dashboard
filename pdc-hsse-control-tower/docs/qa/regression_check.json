@@ -1,11 +1,11 @@
 {
   "measures": {
     "baseline": 58,
-    "current": 129,
+    "current": 176,
     "removed": [],
     "expression_changed": [],
     "format_changed": [],
-    "added": 71
+    "added": 118
   },
   "relationships": {
     "baseline": 12,
@@ -39,26 +39,65 @@
   "pages": {
     "order_preserved": true,
     "removed": [],
-    "renamed": {},
+    "renamed": {
+      "e2e87abe0a37b616f881": [
+        "Page 1",
+        "KPI Governance & Readiness"
+      ]
+    },
     "page_json_changed": [
       "Consultant Performance Intelligence",
+      "Executive Overview",
+      "KPI Governance & Readiness",
       "Model Assurance",
-      "Project & Contractor Performance"
+      "Operation Area Performance",
+      "Project & Contractor Performance",
+      "Risk & Exceptions"
     ]
   },
   "visuals": {
     "removed": [
+      "Executive Overview/e0a2b3c4d5e6f7a80001",
+      "Executive Overview/9de6640013bdbce376ab",
+      "Operation Area Performance/a0c1e2000000000000c5",
+      "Operation Area Performance/a0c1e2000000000000c2",
+      "Operation Area Performance/a0c1e2000000000000c3",
+      "Operation Area Performance/a0c1e2000000000000c1",
+      "Operation Area Performance/a0c1e2000000000000c4",
+      "Operation Area Performance/a0c1e2000000000000k1",
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80010",
-      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80031"
+      "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80031",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80031",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80010",
+      "Page 1/166ee88edeabbe89932d",
+      "Page 1/551c84c286175eb08c7f",
+      "Page 1/ded56e210e553e7e9f4b",
+      "Page 1/554bba7b0ac8b8ee1521",
+      "Page 1/2b177d0cef8126381f21"
     ],
     "changed": [
+      "Executive Overview/bad4763dce1746a1b25d",
+      "Executive Overview/e0a2b3c4d5e6f7a80002",
       "Executive Overview/2af2721ea869ffebdfc3",
+      "Executive Overview/b6c7d8e9f0a1b2c3d4ff",
       "Executive Overview/ef0aa266aaac2ab0baa3",
       "Executive Overview/ab1aa4cc99330882c8ce",
       "Executive Overview/d8e9f0a1b2c3d4e5f6bb",
+      "Executive Overview/e0a2b3c4d5e6f7a80004",
       "Executive Overview/8af12ebd41d80228c716",
+      "Executive Overview/5fba03cd4c71911b4e36",
+      "Executive Overview/f573837c974492b12565",
+      "Executive Overview/9d56cd1650182a3ca097",
+      "Executive Overview/e0a2b3c4d5e6f7a80003",
       "Executive Overview/f4a5b6c7d8e9f0a1b2dd",
+      "Executive Overview/dbdb78b40920e57a3c60",
+      "Operation Area Performance/a0c1e2000000000000b1",
       "Operation Area Performance/a0c1e2000000000000s2",
+      "Operation Area Performance/a0c1e2000000000000t1",
+      "Operation Area Performance/a0c1e2000000000000p1",
+      "Operation Area Performance/a0c1e2000000000000h1",
+      "Operation Area Performance/a0c1e2000000000000s1",
+      "Operation Area Performance/a0c1e2000000000000b2",
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80004",
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80003",
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80002",
@@ -72,10 +111,54 @@
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80030",
       "Consultant Performance Intelligence/c1b2c3d4e5f6a7b80024",
       "Consultant Performance Intelligence/c8e7d4f6a2b903c1d057",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80021",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80030",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80025",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80024",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80023",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80050",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80040",
       "Project & Contractor Performance/f1b2c3d4e5f6a7b80002",
-      "Project & Contractor Performance/f1b2c3d4e5f6a7b80004"
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80001",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80022",
+      "Project & Contractor Performance/f1b2c3d4e5f6a7b80004",
+      "Risk & Exceptions/c4f21cce0000000000b1",
+      "Risk & Exceptions/c4f21cce0000000000d1",
+      "Risk & Exceptions/c4f21cce0000000000c5",
+      "Risk & Exceptions/c4f21cce0000000000c2",
+      "Risk & Exceptions/c4f21cce0000000000h1",
+      "Risk & Exceptions/c4f21cce0000000000p1",
+      "Risk & Exceptions/c4f21cce0000000000b2",
+      "Risk & Exceptions/c4f21cce0000000000k1",
+      "Risk & Exceptions/c4f21cce0000000000c1",
+      "Risk & Exceptions/c4f21cce0000000000s4",
+      "Risk & Exceptions/c4f21cce0000000000c3",
+      "Risk & Exceptions/c4f21cce0000000000c4",
+      "Model Assurance/b3e7f1a2000000000n01",
+      "Model Assurance/b3e7f1a2000000000g04",
+      "Model Assurance/b3e7f1a2000000000t0b",
+      "Model Assurance/b3e7f1a2000000000h01",
+      "Model Assurance/b3e7f1a2000000000n03",
+      "Model Assurance/b3e7f1a2000000000g03",
+      "Model Assurance/b3e7f1a2000000000n06",
+      "Model Assurance/b3e7f1a2000000000t0s",
+      "Model Assurance/b3e7f1a2000000000g07",
+      "Model Assurance/b3e7f1a2000000000n02",
+      "Model Assurance/b3e7f1a2000000000g08",
+      "Model Assurance/b3e7f1a2000000000n05",
+      "Model Assurance/b3e7f1a2000000000g05",
+      "Model Assurance/b3e7f1a2000000000g01",
+      "Model Assurance/b3e7f1a2000000000t0a",
+      "Model Assurance/b3e7f1a2000000000n04",
+      "Model Assurance/b3e7f1a2000000000g09",
+      "Model Assurance/b3e7f1a2000000000g02",
+      "Model Assurance/b3e7f1a2000000000g06",
+      "Model Assurance/b3e7f1a2000000000t0c",
+      "Page 1/70f1203a4a98645a87a0",
+      "Page 1/2f988fcdc5f3475f4fec",
+      "Page 1/6b2569913c1c6f974736"
     ],
-    "added": 64,
-    "unchanged": 78
+    "added": 187,
+    "unchanged": 4
   }
 }

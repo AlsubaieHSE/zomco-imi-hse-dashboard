@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "a0c1e2000000000000p1",
   "position": {
-    "x": 10,
-    "y": 452,
-    "z": 12000,
-    "height": 260,
-    "width": 630,
-    "tabOrder": 12000
+    "x": 848,
+    "y": 898,
+    "z": 1920,
+    "height": 250,
+    "width": 420,
+    "tabOrder": 1920
   },
   "visual": {
     "visualType": "tableEx",
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "DimProject.Contract_No",
-              "nativeQueryRef": "Contract_No"
+              "nativeQueryRef": "Contract_No",
+              "displayName": "Contract"
             },
             {
               "field": {
@@ -41,21 +42,8 @@
                 }
               },
               "queryRef": "DimProject.Project_Name",
-              "nativeQueryRef": "Project_Name"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimProject"
-                    }
-                  },
-                  "Property": "Operating_Area"
-                }
-              },
-              "queryRef": "DimProject.Operating_Area",
-              "nativeQueryRef": "Operating_Area"
+              "nativeQueryRef": "Project_Name",
+              "displayName": "Project"
             },
             {
               "field": {
@@ -65,11 +53,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Current Week Achievement"
+                  "Property": "Week Critical Rate"
                 }
               },
-              "queryRef": "Measure.Current Week Achievement",
-              "nativeQueryRef": "Current Week Achievement"
+              "queryRef": "Measure.Week Critical Rate",
+              "nativeQueryRef": "Week Critical Rate",
+              "displayName": "Critical"
             },
             {
               "field": {
@@ -79,26 +68,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "KPI Exception Rate"
+                  "Property": "Attention Status"
                 }
               },
-              "queryRef": "Measure.KPI Exception Rate",
-              "nativeQueryRef": "KPI Exception Rate",
-              "displayName": "Exception Rate"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Measure"
-                    }
-                  },
-                  "Property": "Critical Rate"
-                }
-              },
-              "queryRef": "Measure.Critical Rate",
-              "nativeQueryRef": "Critical Rate"
+              "queryRef": "Measure.Attention Status",
+              "nativeQueryRef": "Attention Status",
+              "displayName": "Attention"
             }
           ]
         }
@@ -107,18 +82,19 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "DimProject"
+                    "Entity": "Measure"
                   }
                 },
-                "Property": "Project_Name"
+                "Property": "Week Critical Rate"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
-        ]
+        ],
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -167,19 +143,6 @@
           }
         }
       ],
-      "total": [
-        {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
-        }
-      ],
       "values": [
         {
           "properties": {
@@ -193,489 +156,53 @@
             "wordWrap": {
               "expr": {
                 "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Measure"
+                        }
+                      },
+                      "Property": "Attention Status Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "Measure.Attention Status"
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
                   "Value": "false"
                 }
               }
             }
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Current Week Achievement"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.75D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#D92D20'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "And": {
-                              "Left": {
-                                "Comparison": {
-                                  "ComparisonKind": 2,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "Current Week Achievement"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.75D"
-                                    }
-                                  }
-                                }
-                              },
-                              "Right": {
-                                "Comparison": {
-                                  "ComparisonKind": 3,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "Current Week Achievement"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.85D"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#F79009'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 2,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Current Week Achievement"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.85D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#12B76A'"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Measure.Current Week Achievement"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 2,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Critical Rate"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.6D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#D92D20'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "And": {
-                              "Left": {
-                                "Comparison": {
-                                  "ComparisonKind": 2,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "Critical Rate"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.4D"
-                                    }
-                                  }
-                                }
-                              },
-                              "Right": {
-                                "Comparison": {
-                                  "ComparisonKind": 3,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "Critical Rate"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.6D"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#F79009'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "Critical Rate"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.4D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#12B76A'"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Measure.Critical Rate"
-          }
-        },
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Conditional": {
-                      "Cases": [
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 2,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "KPI Exception Rate"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.75D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#D92D20'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "And": {
-                              "Left": {
-                                "Comparison": {
-                                  "ComparisonKind": 2,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "KPI Exception Rate"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.6D"
-                                    }
-                                  }
-                                }
-                              },
-                              "Right": {
-                                "Comparison": {
-                                  "ComparisonKind": 3,
-                                  "Left": {
-                                    "Measure": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Entity": "Measure"
-                                        }
-                                      },
-                                      "Property": "KPI Exception Rate"
-                                    }
-                                  },
-                                  "Right": {
-                                    "Literal": {
-                                      "Value": "0.75D"
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#F79009'"
-                            }
-                          }
-                        },
-                        {
-                          "Condition": {
-                            "Comparison": {
-                              "ComparisonKind": 3,
-                              "Left": {
-                                "Measure": {
-                                  "Expression": {
-                                    "SourceRef": {
-                                      "Entity": "Measure"
-                                    }
-                                  },
-                                  "Property": "KPI Exception Rate"
-                                }
-                              },
-                              "Right": {
-                                "Literal": {
-                                  "Value": "0.6D"
-                                }
-                              }
-                            }
-                          },
-                          "Value": {
-                            "Literal": {
-                              "Value": "'#12B76A'"
-                            }
-                          }
-                        }
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "Measure.KPI Exception Rate"
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DimProject.Contract_No"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "168D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DimProject.Project_Name"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "70D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "DimProject.Operating_Area"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "96D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Measure.Current Week Achievement"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "86D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Measure.KPI Exception Rate"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "80D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "Measure.Critical Rate"
           }
         }
       ]
@@ -764,7 +291,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Projects Requiring Attention'"
+                  "Value": "'Projects (drill through to project detail)'"
                 }
               }
             },
@@ -802,7 +329,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "a0c1e2000000000000f1",
+        "name": "x23oaf0000000000d002",
         "field": {
           "Measure": {
             "Expression": {
@@ -810,7 +337,7 @@
                 "Entity": "Measure"
               }
             },
-            "Property": "Projects Requiring Attention"
+            "Property": "Week KPI Rows"
           }
         },
         "type": "Advanced",
@@ -835,7 +362,7 @@
                           "Source": "m"
                         }
                       },
-                      "Property": "Projects Requiring Attention"
+                      "Property": "Week KPI Rows"
                     }
                   },
                   "Right": {

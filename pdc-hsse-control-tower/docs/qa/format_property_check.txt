@@ -1,6 +1,57 @@
-new property combos vs baseline: 4
+new property combos vs baseline: 55
    ('actionButton', 'objects', 'icon', 'shapeType') NOT CONFIRMED
-   ('actionButton', 'visualContainerObjects', 'title', 'show') NOT CONFIRMED
-   ('actionButton', 'visualContainerObjects', 'visualLink', 'show') NOT CONFIRMED
-   ('actionButton', 'visualContainerObjects', 'visualLink', 'type') NOT CONFIRMED
-UNCONFIRMED: 4
+   ('actionButton', 'visualContainerObjects', 'title', 'show') confirmed
+   ('actionButton', 'visualContainerObjects', 'visualLink', 'show') confirmed
+   ('actionButton', 'visualContainerObjects', 'visualLink', 'type') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'categoryAxis', 'fontSize') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'categoryAxis', 'showAxisTitle') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'dataPoint', 'fill') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'labels', 'color') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'labels', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'legend', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'valueAxis', 'gridlineShow') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'valueAxis', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'objects', 'valueAxis', 'showAxisTitle') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'background', 'color') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'background', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'background', 'transparency') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'border', 'color') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'border', 'radius') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'border', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'border', 'width') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'title', 'bold') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'title', 'fontColor') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'title', 'fontSize') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'title', 'show') confirmed
+   ('hundredPercentStackedBarChart', 'visualContainerObjects', 'title', 'text') confirmed
+   ('pageNavigator', 'visualContainerObjects', 'background', 'show') confirmed
+   ('pivotTable', 'objects', 'columnHeaders', 'bold') confirmed
+   ('pivotTable', 'objects', 'columnHeaders', 'fontColor') confirmed
+   ('pivotTable', 'objects', 'columnHeaders', 'fontSize') confirmed
+   ('pivotTable', 'objects', 'columnHeaders', 'wordWrap') confirmed
+   ('pivotTable', 'objects', 'values', 'fontSize') confirmed
+   ('pivotTable', 'visualContainerObjects', 'background', 'color') confirmed
+   ('pivotTable', 'visualContainerObjects', 'background', 'show') confirmed
+   ('pivotTable', 'visualContainerObjects', 'background', 'transparency') confirmed
+   ('pivotTable', 'visualContainerObjects', 'border', 'color') confirmed
+   ('pivotTable', 'visualContainerObjects', 'border', 'radius') confirmed
+   ('pivotTable', 'visualContainerObjects', 'border', 'show') confirmed
+   ('pivotTable', 'visualContainerObjects', 'border', 'width') confirmed
+   ('pivotTable', 'visualContainerObjects', 'title', 'bold') confirmed
+   ('pivotTable', 'visualContainerObjects', 'title', 'fontColor') confirmed
+   ('pivotTable', 'visualContainerObjects', 'title', 'fontSize') confirmed
+   ('pivotTable', 'visualContainerObjects', 'title', 'show') confirmed
+   ('pivotTable', 'visualContainerObjects', 'title', 'text') confirmed
+   ('scatterChart', 'visualContainerObjects', 'background', 'color') confirmed
+   ('scatterChart', 'visualContainerObjects', 'background', 'show') confirmed
+   ('scatterChart', 'visualContainerObjects', 'background', 'transparency') confirmed
+   ('scatterChart', 'visualContainerObjects', 'border', 'color') confirmed
+   ('scatterChart', 'visualContainerObjects', 'border', 'radius') confirmed
+   ('scatterChart', 'visualContainerObjects', 'border', 'show') confirmed
+   ('scatterChart', 'visualContainerObjects', 'border', 'width') confirmed
+   ('scatterChart', 'visualContainerObjects', 'title', 'bold') confirmed
+   ('scatterChart', 'visualContainerObjects', 'title', 'fontColor') confirmed
+   ('scatterChart', 'visualContainerObjects', 'title', 'fontSize') confirmed
+   ('scatterChart', 'visualContainerObjects', 'title', 'show') confirmed
+   ('scatterChart', 'visualContainerObjects', 'title', 'text') confirmed
+UNCONFIRMED: 1

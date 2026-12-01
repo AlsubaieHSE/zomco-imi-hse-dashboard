@@ -1,11 +1,11 @@
 {
   "report": "PDC HSSE Control Tower - CPI v2.2 validation",
-  "generated_utc": "2026-12-01T07:27:17Z",
+  "generated_utc": "2026-12-01T11:04:42Z",
   "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
   "summary": {
     "PASS": 22,
     "FAIL": 0,
-    "NOT TESTED": 14
+    "NOT TESTED": 17
   },
   "matrix": [
     {
@@ -30,7 +30,7 @@
       "test": "Every PBIR / platform JSON validates against its declared Microsoft JSON schema",
       "method": "static",
       "status": "PASS",
-      "evidence": "179 PASS, 0 FAIL, 10 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
+      "evidence": "287 PASS, 0 FAIL, 12 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
     },
     {
       "id": "S04",
@@ -54,7 +54,7 @@
       "test": "No visual outside page bounds; no unintended overlaps on visible pages",
       "method": "static",
       "status": "PASS",
-      "evidence": "out-of-bounds=0, unexpected overlaps on visible pages=0 (v2.1 Executive Overview card-row overlap repaired); header-band overlaps by design=17; hidden scratch 'Page 1' retains 5 pre-existing overlaps (untouched, see backlog)"
+      "evidence": "out-of-bounds=0, unexpected overlaps on visible pages=0 (v2.1 Executive Overview card-row overlap repaired); header-band overlaps by design=20; hidden scratch 'Page 1' retains 0 pre-existing overlaps (untouched, see backlog)"
     },
     {
       "id": "S07",
@@ -78,7 +78,7 @@
       "test": "Every table / column / measure referenced by report visuals, filters and sorts exists",
       "method": "static",
       "status": "PASS",
-      "evidence": "439 field references checked, 0 unresolved"
+      "evidence": "495 field references checked, 0 unresolved"
     },
     {
       "id": "M02",
@@ -86,7 +86,7 @@
       "test": "Every DAX reference ([Measure], Table[Column]) resolves",
       "method": "static",
       "status": "PASS",
-      "evidence": "129 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
+      "evidence": "176 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
     },
     {
       "id": "M03",
@@ -134,7 +134,7 @@
       "test": "No existing measure removed or altered (expression and format)",
       "method": "static",
       "status": "PASS",
-      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=71"
+      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=118"
     },
     {
       "id": "R02",
@@ -147,18 +147,18 @@
     {
       "id": "R03",
       "category": "Regression",
-      "test": "No page lost, renamed or reordered",
+      "test": "No page lost or reordered; only documented rename",
       "method": "static",
       "status": "PASS",
-      "evidence": "page.json changed only for: Consultant Performance Intelligence, Model Assurance, Project & Contractor Performance"
+      "evidence": "7 pages, order preserved; renamed: {'e2e87abe0a37b616f881': ['Page 1', 'KPI Governance & Readiness']}"
     },
     {
       "id": "R04",
       "category": "Regression",
-      "test": "Visuals outside the consultant page unchanged except documented fixes",
+      "test": "Frozen Consultant Performance Intelligence page: byte-identical + all indirect dependencies unchanged",
       "method": "static",
       "status": "PASS",
-      "evidence": "78 visuals byte-identical; changed outside CPI: ['Executive Overview/2af2721ea869ffebdfc3', 'Executive Overview/8af12ebd41d80228c716', 'Executive Overview/ab1aa4cc99330882c8ce', 'Executive Overview/d8e9f0a1b2c3d4e5f6bb', 'Executive Overview/ef0aa266aaac2ab0baa3', 'Executive Overview/f4a5b6c7d8e9f0a1b2dd', 'Operation Area Performance/a0c1e2000000000000s2', 'Project & Contractor Performance/f1b2c3d4e5f6a7b80002', 'Project & Contractor Performance/f1b2c3d4e5f6a7b80004'] (3 week slicers -> Week39, 1 EOA preset cleared, 5 Executive Overview card heights 108->84). Removed: Consultant Performance Intelligence/c1b2c3d4e5f6a7b80010, Consultant Performance Intelligence/c1b2c3d4e5f6a7b80031 (superseded on CPI page)"
+      "evidence": "tools/qa/protection_check.py: PROTECTION PASS; 12 checks (hashes, positions, measures, tables, relationships, Power Query, theme, report settings). Other pages were intentionally redesigned."
     },
     {
       "id": "R05",
@@ -166,7 +166,7 @@
       "test": "No individual consultant score / rating is calculated",
       "method": "static",
       "status": "PASS",
-      "evidence": "measures named *Score*/*Rating*: none; AccountabilityFramework is a static reference table only"
+      "evidence": "consultant/accountability score measures or measures using Proposed_Weight: none; AccountabilityFramework is a static reference table only"
     },
     {
       "id": "R06",
@@ -268,6 +268,30 @@
       "id": "F11",
       "category": "Functional (runtime)",
       "test": "Back button icon property (actionButton icon.shapeType) renders",
+      "method": "requires Desktop",
+      "status": "NOT TESTED",
+      "evidence": "Power BI Desktop / Analysis Services engine not available in the Linux build environment"
+    },
+    {
+      "id": "F12",
+      "category": "Functional (runtime)",
+      "test": "New native visual types render: page navigator, matrix drill-down (Area>Department>Project>KPI), 100% stacked status bar",
+      "method": "requires Desktop",
+      "status": "NOT TESTED",
+      "evidence": "Power BI Desktop / Analysis Services engine not available in the Linux build environment"
+    },
+    {
+      "id": "F13",
+      "category": "Functional (runtime)",
+      "test": "Recurrence measures (newly / recurring / persistent / resolved, critical streak) evaluate within acceptable time on full data",
+      "method": "requires Desktop",
+      "status": "NOT TESTED",
+      "evidence": "Power BI Desktop / Analysis Services engine not available in the Linux build environment"
+    },
+    {
+      "id": "F14",
+      "category": "Functional (runtime)",
+      "test": "Consultant Performance Intelligence looks identical to the approved state (visual comparison with your screenshot)",
       "method": "requires Desktop",
       "status": "NOT TESTED",
       "evidence": "Power BI Desktop / Analysis Services engine not available in the Linux build environment"

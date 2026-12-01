@@ -1,6 +1,6 @@
-# QA_REPORT — PDC HSSE Control Tower v2.3 (portable corrective release)
+# QA_REPORT — PDC HSSE Control Tower V2.3 Executive Experience Upgrade (portable release)
 
-Generated 2026-12-01 07:27 UTC by `Tools/build_release.py` on the staged package.
+Generated 2026-12-01 11:05 UTC by `Tools/build_release.py` on the staged package.
 
 > **This release is NOT operationally validated.** It has not been opened or refreshed in Power BI Desktop. It may only be called validated after sections 3–5 below are completed successfully on the work laptop.
 
@@ -9,20 +9,20 @@ Generated 2026-12-01 07:27 UTC by `Tools/build_release.py` on the staged package
 | Check | Result | Evidence |
 |---|---|---|
 | PBIP launcher → `PDC_KPI_Dashboard.Report`; `definition.pbir` byPath (relative) → SemanticModel | **PASS** | report path `PDC_KPI_Dashboard.Report`, byPath `../PDC_KPI_Dashboard.SemanticModel` |
-| All PBIR / platform JSON valid against Microsoft schemas | **PASS** | 179 pass, 0 fail |
-| All report → model references and DAX references resolve | **PASS** | 439 field refs, 129 measures |
+| All PBIR / platform JSON valid against Microsoft schemas | **PASS** | 287 pass, 0 fail |
+| All report → model references and DAX references resolve | **PASS** | 495 field refs, 176 measures |
 | DAX / M lexical integrity | **PASS** | 0 issues |
 | **No absolute path to any developer machine** (all TMDL/PBIR files) | **PASS** | blocking hits: 0; only literal = pDataRoot default `C:\PDC_HSSE\Data` |
 | `pDataRoot` is a real Power Query parameter | **PASS** | meta IsParameterQuery=true, Required |
 | Every file-system query resolves through `pDataRoot` | **PASS** | Calendar_Raw, Consultant_Master_Raw, FactData_Raw, KPI_Governance_Raw, KPI_Master_Raw, Submission_Register_Raw, table:Source_Health |
-| 58 original measures unchanged (expression + format) | **PASS** | baseline 58, current 129 |
+| 58 original measures unchanged (expression + format) | **PASS** | baseline 58, current 176 |
 | 7 pages preserved, order unchanged | **PASS** | 7 pages |
 | Drill-through binding on Project & Contractor Performance | **PASS** | pageBinding type Drillthrough |
 | No relationship removed; none bidirectional | **PASS** | 16 relationships |
 | User-specific `localSettings.json` excluded | **PASS** | Microsoft PBIP guidance |
 | Windows path length (extract to `C:\`) | **PASS** | 129 chars (limit 259) |
-| Windows path length (default Extract-All inside Downloads, 20-char user name) | **PASS** | 203 chars |
-| ZIP integrity, single top folder `PDC_HSSE`, re-extract hash-identical, launcher + portability re-checked after extract | **PASS** | CRC OK, 254 entries, hash-identical=True, portability after extract=PASS |
+| Windows path length (default Extract-All inside Downloads, 20-char user name) | **PASS** | 225 chars |
+| ZIP integrity, single top folder `PDC_HSSE`, re-extract hash-identical, launcher + portability re-checked after extract | **PASS** | CRC OK, 383 entries, hash-identical=True, portability after extract=PASS |
 
 ## 2. Source files verified
 
@@ -46,7 +46,9 @@ No source file was supplied, so **no source file could be verified**. At refresh
 | DT-03 | All 7 pages render; Consultant Performance Intelligence renders | NOT TESTED |
 | DT-04 | Consultant / Area / Department / Contractor / Week slicers propagate | NOT TESTED |
 | DT-05 | Drill-through project → Project & Contractor Performance; Back button returns | NOT TESTED |
-| DT-06 | Model Assurance section E lists Source_Health | NOT TESTED |
+| DT-06 | Model Assurance section 1 lists Source_Health | NOT TESTED |
+| DT-07 | Consultant Performance Intelligence identical to the approved state (frozen page) | NOT TESTED |
+| DT-08 | Page navigator, matrix drill-down and 100% stacked visuals render on the upgraded pages | NOT TESTED |
 
 ## 4. Refresh tests pending
 
@@ -71,5 +73,5 @@ No source file was supplied, so **no source file could be verified**. At refresh
 ## Notes
 
 * `cache.abf`: included (v2.1 data cache; stale until refreshed). Before the first refresh, pages may show data the previous developer loaded — this is **not** evidence that your sources work.
-* Earlier static matrix (v2.2): {'PASS': 22, 'FAIL': 0, 'NOT TESTED': 14}. Full machine-readable results: `Docs/qa/`.
-* ZIP SHA-256 is recorded next to the ZIP in the repository (`releases/PDC_PowerBI_V2_3_Portable_2026-12-01.verification.json`).
+* Earlier static matrix (v2.2): {'PASS': 22, 'FAIL': 0, 'NOT TESTED': 17}. Full machine-readable results: `Docs/qa/`.
+* ZIP SHA-256 is recorded next to the ZIP in the repository (`releases/PDC HSSE Control Tower V2.3 - Executive Experience Upgrade.verification.json`).

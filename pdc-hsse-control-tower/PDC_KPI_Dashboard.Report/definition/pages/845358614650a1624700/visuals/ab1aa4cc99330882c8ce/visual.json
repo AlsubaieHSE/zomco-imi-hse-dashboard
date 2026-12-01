@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ab1aa4cc99330882c8ce",
   "position": {
-    "x": 264.2330097087379,
-    "y": 68.50485436893204,
-    "z": 3100,
-    "height": 84,
-    "width": 243.2621359223301,
-    "tabOrder": 3100
+    "x": 484.5,
+    "y": 188,
+    "z": 1330,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1330
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,15 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "On Target Rate"
+                  "Property": "Week On Target Rate"
                 }
               },
-              "queryRef": "Measure.On Target Rate",
-              "nativeQueryRef": "On Target Rate",
-              "displayName": "On Target Rate"
+              "queryRef": "Measure.Week On Target Rate",
+              "nativeQueryRef": "Week On Target Rate",
+              "displayName": "On target rate"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "On Target Rate"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,7 +82,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

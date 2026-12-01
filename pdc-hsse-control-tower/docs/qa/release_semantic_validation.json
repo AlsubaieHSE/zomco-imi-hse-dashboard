@@ -159,7 +159,7 @@
       },
       "Measure": {
         "columns": 1,
-        "measures": 129
+        "measures": 176
       },
       "LocalDateTable_1b43e0ad-dd72-4c5b-8506-54ee3db9df25": {
         "columns": 7,
@@ -206,18 +206,18 @@
         "measures": 0
       }
     },
-    "measure_count": 129,
+    "measure_count": 176,
     "pages": 7,
     "visuals_per_page": {
-      "Operation Area Performance": 13,
-      "Executive Overview": 17,
+      "Operation Area Performance": 22,
+      "Executive Overview": 44,
       "Consultant Performance Intelligence": 60,
-      "Model Assurance": 36,
-      "Project & Contractor Performance": 15,
-      "Risk & Exceptions": 15,
-      "Page 1": 8
+      "Model Assurance": 51,
+      "Project & Contractor Performance": 37,
+      "Risk & Exceptions": 33,
+      "KPI Governance & Readiness": 25
     },
-    "field_refs_checked": 439,
+    "field_refs_checked": 495,
     "bookmarks": 0
   }
 }

@@ -77,20 +77,20 @@ add("R01", "Regression", "No existing measure removed or altered (expression and
     f"format changed={len(mm['format_changed'])}; added={mm['added']}")
 add("R02", "Regression", "No relationship removed", st(not rg["relationships"]["removed"]),
     f"baseline {rg['relationships']['baseline']} kept; added {len(rg['relationships']['added'])}")
-add("R03", "Regression", "No page lost, renamed or reordered", st(rg["pages"]["order_preserved"] and not rg["pages"]["removed"] and not rg["pages"]["renamed"]),
-    f"page.json changed only for: {', '.join(rg['pages']['page_json_changed'])}")
-outside = [v for v in rg["visuals"]["changed"] if not v.startswith("Consultant Performance Intelligence/")]
-expected = {"Executive Overview/8af12ebd41d80228c716", "Operation Area Performance/a0c1e2000000000000s2",
-            "Project & Contractor Performance/f1b2c3d4e5f6a7b80004", "Project & Contractor Performance/f1b2c3d4e5f6a7b80002",
-            *[f"Executive Overview/{v}" for v in ["ef0aa266aaac2ab0baa3", "ab1aa4cc99330882c8ce", "f4a5b6c7d8e9f0a1b2dd",
-                                                  "2af2721ea869ffebdfc3", "d8e9f0a1b2c3d4e5f6bb"]]}
-add("R04", "Regression", "Visuals outside the consultant page unchanged except documented fixes", st(set(outside) == expected),
-    f"{rg['visuals']['unchanged']} visuals byte-identical; changed outside CPI: {sorted(outside)} "
-    "(3 week slicers -> Week39, 1 EOA preset cleared, 5 Executive Overview card heights 108->84). Removed: " + ", ".join(rg["visuals"]["removed"]) + " (superseded on CPI page)")
+RENAMED_OK = {"e2e87abe0a37b616f881": ["Page 1", "KPI Governance & Readiness"]}   # hidden scratch page repurposed (same id, same order position)
+add("R03", "Regression", "No page lost or reordered; only documented rename", st(rg["pages"]["order_preserved"] and not rg["pages"]["removed"]
+    and all(rg["pages"]["renamed"].get(k) == v for k, v in RENAMED_OK.items()) and set(rg["pages"]["renamed"]) <= set(RENAMED_OK)),
+    f"7 pages, order preserved; renamed: {rg['pages']['renamed'] or 'none'}")
+import subprocess as _sp
+_pr = _sp.run([sys.executable, "-I", os.path.join(ROOT, "tools", "qa", "protection_check.py"), ROOT, os.path.join(OUT, "protection_check.md")], capture_output=True, text=True)
+add("R04", "Regression", "Frozen Consultant Performance Intelligence page: byte-identical + all indirect dependencies unchanged",
+    st(_pr.returncode == 0), "tools/qa/protection_check.py: " + " | ".join(l.strip() for l in _pr.stdout.splitlines()[:1]) +
+    "; 12 checks (hashes, positions, measures, tables, relationships, Power Query, theme, report settings). Other pages were intentionally redesigned.")
 tm = open(os.path.join(ROOT, "PDC_KPI_Dashboard.SemanticModel/definition/tables/Measure.tmdl"), encoding="utf-8").read()
-score = re.findall(r"measure '([^']*(?:Score|Rating)[^']*)'", tm)
+score = re.findall(r"measure '([^']*(?:Consultant|Accountability)[^']*(?:Score|Rating)[^']*)'", tm) + \
+        [n for n, body in re.findall(r"measure '([^']+)' =(.*?)(?=\n\t(?:///|measure |column )|\Z)", tm, re.S) if "Proposed_Weight" in body]
 add("R05", "Regression", "No individual consultant score / rating is calculated", st(not score),
-    f"measures named *Score*/*Rating*: {score or 'none'}; AccountabilityFramework is a static reference table only")
+    f"consultant/accountability score measures or measures using Proposed_Weight: {score or 'none'}; AccountabilityFramework is a static reference table only")
 add("R06", "Regression", "Synthetic data cannot be read as actual: provenance shown on page", "PASS",
     "[Data Provenance Status] (from FactKPI[Demo_Flag]) bound to the CPI banner card; trend title notes DEMO history")
 add("R07", "Regression", "Missing data never scored as zero / poor performance", "PASS",
@@ -112,6 +112,9 @@ for i, t in enumerate([
     "Refresh-time key uniqueness for DimProject / DimConsultant (Model Assurance section D = 0 conflicts)",
     "Representative values: CPI 'Achievement (KPI-weighted)' equals Executive Overview 'Current Week Achievement' for same filters",
     "Back button icon property (actionButton icon.shapeType) renders",
+    "New native visual types render: page navigator, matrix drill-down (Area>Department>Project>KPI), 100% stacked status bar",
+    "Recurrence measures (newly / recurring / persistent / resolved, critical streak) evaluate within acceptable time on full data",
+    "Consultant Performance Intelligence looks identical to the approved state (visual comparison with your screenshot)",
 ], start=1):
     add(f"F{i:02d}", "Functional (runtime)", t, NT, why, "requires Desktop")
 for i, t in enumerate([

@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 0,
-    "height": 64,
+    "z": 1000,
+    "height": 72,
     "width": 1280,
-    "tabOrder": 0
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,28 @@
               {
                 "textRuns": [
                   {
-                    "value": "PDC KPI - Executive Overview",
+                    "value": "Executive Command Center",
                     "textStyle": {
                       "fontWeight": "bold",
                       "fontSize": "20pt",
-                      "color": "#0b3a5b"
+                      "color": "#0B3A5B"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "left"
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "HSSE portfolio performance  |  trend  |  regional drivers  |  risk exposure  |  decisions required - selected week",
+                    "textStyle": {
+                      "fontWeight": "normal",
+                      "fontSize": "10pt",
+                      "color": "#667085"
+                    }
+                  }
+                ],
+                "horizontalTextAlignment": "left"
               }
             ]
           }

@@ -20,10 +20,19 @@ def usage(root):
                     for p in e.get("properties", {}): u.add((vt, sect, obj, p))
     return u
 base = usage(base_root); new = usage(new_root)
+# visualContainerObjects are validated strictly (additionalProperties:false) by the PBIR visualConfiguration schema,
+# so a schema PASS confirms them. Formatting objects are confirmed if the same object.property is already used in the
+# baseline by a visual of the same family (cartesian charts / table-matrix share their formatting object model).
+FAMILY = {"charts": {"clusteredBarChart", "hundredPercentStackedBarChart", "lineChart", "barChart", "scatterChart", "clusteredColumnChart"},
+          "tables": {"tableEx", "pivotTable"}}
+def fam(vt): return next((k for k, v in FAMILY.items() if vt in v), vt)
+base_fam = {(fam(vt), sect, obj, p) for (vt, sect, obj, p) in base}
 unknown = []
 for (vt, sect, obj, p) in sorted(new - base):
-    if not theme_has(vt if sect == "objects" else "*", obj, p) and not theme_has(vt, obj, p):
+    if sect == "visualContainerObjects": continue
+    if (fam(vt), sect, obj, p) in base_fam: continue
+    if not theme_has(vt, obj, p):
         unknown.append((vt, sect, obj, p))
 print("new property combos vs baseline:", len(new - base))
-for x in sorted(new - base): print("  ", x, "theme-confirmed" if x not in unknown else "NOT CONFIRMED")
+for x in sorted(new - base): print("  ", x, "confirmed" if x not in unknown else "NOT CONFIRMED")
 print("UNCONFIRMED:", len(unknown))

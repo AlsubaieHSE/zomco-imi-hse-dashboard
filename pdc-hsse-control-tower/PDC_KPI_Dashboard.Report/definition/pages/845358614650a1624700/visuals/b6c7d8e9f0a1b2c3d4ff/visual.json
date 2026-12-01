@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "b6c7d8e9f0a1b2c3d4ff",
   "position": {
-    "x": 1005.8246800289785,
-    "y": 154.55204056991064,
-    "z": 4300,
-    "height": 95.204056991064959,
-    "width": 262.12026080656847,
-    "tabOrder": 4300
+    "x": 799.5,
+    "y": 188,
+    "z": 1350,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1350
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,15 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "KPI Exception Rate"
+                  "Property": "Week KPI Exception Rate"
                 }
               },
-              "queryRef": "Measure.KPI Exception Rate",
-              "nativeQueryRef": "KPI Exception Rate",
-              "displayName": "Exception Rate"
+              "queryRef": "Measure.Week KPI Exception Rate",
+              "nativeQueryRef": "Week KPI Exception Rate",
+              "displayName": "Exception rate (at risk + critical)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "KPI Exception Rate"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -61,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F79009'"
+                      "Value": "'#0B3A5B'"
                     }
                   }
                 }
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,14 +82,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

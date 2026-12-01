@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "2af2721ea869ffebdfc3",
   "position": {
-    "x": 771.7281553398058,
-    "y": 68.50485436893204,
-    "z": 3300,
-    "height": 84,
-    "width": 244.66019417475727,
-    "tabOrder": 3300
+    "x": 327.0,
+    "y": 188,
+    "z": 1320,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1320
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,28 +28,10 @@
               },
               "queryRef": "Measure.YTD Average Achievement",
               "nativeQueryRef": "YTD Average Achievement",
-              "displayName": "YTD Average Achievement"
+              "displayName": "YTD achievement"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "YTD Average Achievement"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,7 +82,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

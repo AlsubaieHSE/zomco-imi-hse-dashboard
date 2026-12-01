@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "5fba03cd4c71911b4e36",
   "position": {
-    "x": 871,
-    "y": 4,
-    "z": 1000,
+    "x": 946,
+    "y": 8,
+    "z": 3000,
     "height": 56,
-    "width": 209,
-    "tabOrder": 1000
+    "width": 160,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "slicer",
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimProject"
+                      "Entity": "DimOperationArea"
                     }
                   },
-                  "Property": "Project_Name"
+                  "Property": "Operating_Area"
                 }
               },
-              "queryRef": "DimProject.Project_Name",
-              "nativeQueryRef": "Project_Name",
-              "active": true
+              "queryRef": "DimOperationArea.Operating_Area",
+              "nativeQueryRef": "Operating_Area"
             }
           ]
         }
@@ -44,20 +43,8 @@
                   "Value": "'Dropdown'"
                 }
               }
-            },
-            "isInvertedSelectionMode": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
             }
           }
-        }
-      ],
-      "general": [
-        {
-          "properties": {}
         }
       ],
       "header": [
@@ -66,7 +53,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Project Name'"
+                  "Value": "'Operation Area'"
                 }
               }
             },

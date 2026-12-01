@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c4f21cce0000000000b1",
   "position": {
-    "x": 10,
-    "y": 172,
-    "z": 7000,
-    "height": 206,
-    "width": 300,
-    "tabOrder": 7000
+    "x": 644.0,
+    "y": 554,
+    "z": 1820,
+    "height": 250,
+    "width": 308.0,
+    "tabOrder": 1820
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -27,8 +27,7 @@
                 }
               },
               "queryRef": "DimOperationArea.Operating_Area",
-              "nativeQueryRef": "Operating_Area",
-              "active": true
+              "nativeQueryRef": "Operating_Area"
             }
           ]
         },
@@ -42,12 +41,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "KPI Exception Rate"
+                  "Property": "Share of Critical Exposure"
                 }
               },
-              "queryRef": "Measure.KPI Exception Rate",
-              "nativeQueryRef": "KPI Exception Rate",
-              "displayName": "Exception Rate"
+              "queryRef": "Measure.Share of Critical Exposure",
+              "nativeQueryRef": "Share of Critical Exposure",
+              "displayName": "Share of critical"
             }
           ]
         }
@@ -62,13 +61,13 @@
                     "Entity": "Measure"
                   }
                 },
-                "Property": "KPI Exception Rate"
+                "Property": "Share of Critical Exposure"
               }
             },
             "direction": "Descending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -79,6 +78,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#344054'"
+                    }
+                  }
                 }
               }
             }
@@ -93,18 +103,28 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#F79009'"
+                      "Value": "'#D92D20'"
                     }
                   }
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Measure.Share of Critical Exposure"
           }
         }
       ],
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
@@ -129,6 +149,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -233,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Exception Rate by Operation Area'"
+                  "Value": "'By area - share of critical'"
                 }
               }
             },

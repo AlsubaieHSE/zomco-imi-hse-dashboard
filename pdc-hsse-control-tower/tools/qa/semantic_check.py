@@ -85,7 +85,9 @@ for t,d in tables.items():
                 elif tn.upper() not in ("VAR","RETURN"):
                     pass
             # bare [X] refs (not preceded by table name)
+            local_cols = set(re.findall(r'"(@?[^"\n]+)"\s*,', expr))   # ADDCOLUMNS/SELECTCOLUMNS names
             for cm in re.findall(r"(?<![\w'\]])\[([^\]]+)\]", e):
+                if cm in local_cols: continue
                 if cm not in allmeas and not re.fullmatch(r"Value\d*", cm) and not any(cm in tables[x]["columns"] for x in tables):
                     issues.append({"sev":"FAIL","area":"dax","msg":f"{t}[{n}] refs [{cm}] (no such measure/column)"})
 # Report field refs

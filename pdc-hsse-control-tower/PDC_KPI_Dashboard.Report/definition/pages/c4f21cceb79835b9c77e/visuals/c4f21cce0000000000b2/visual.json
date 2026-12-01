@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "c4f21cce0000000000b2",
   "position": {
-    "x": 320,
-    "y": 172,
-    "z": 7100,
-    "height": 206,
-    "width": 300,
-    "tabOrder": 7100
+    "x": 960.0,
+    "y": 554,
+    "z": 1830,
+    "height": 250,
+    "width": 308.0,
+    "tabOrder": 1830
   },
   "visual": {
     "visualType": "clusteredBarChart",
@@ -20,15 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "DimOperationArea"
+                      "Entity": "DimProject"
                     }
                   },
-                  "Property": "Operating_Area"
+                  "Property": "Project_Name"
                 }
               },
-              "queryRef": "DimOperationArea.Operating_Area",
-              "nativeQueryRef": "Operating_Area",
-              "active": true
+              "queryRef": "DimProject.Project_Name",
+              "nativeQueryRef": "Project_Name"
             }
           ]
         },
@@ -42,11 +41,12 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "Critical Rate"
+                  "Property": "Week Critical Assessments"
                 }
               },
-              "queryRef": "Measure.Critical Rate",
-              "nativeQueryRef": "Critical Rate"
+              "queryRef": "Measure.Week Critical Assessments",
+              "nativeQueryRef": "Week Critical Assessments",
+              "displayName": "Critical"
             }
           ]
         }
@@ -61,13 +61,13 @@
                     "Entity": "Measure"
                   }
                 },
-                "Property": "Critical Rate"
+                "Property": "Week Critical Assessments"
               }
             },
             "direction": "Descending"
           }
         ],
-        "isDefaultSort": true
+        "isDefaultSort": false
       }
     },
     "objects": {
@@ -78,6 +78,17 @@
               "expr": {
                 "Literal": {
                   "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#344054'"
+                    }
+                  }
                 }
               }
             }
@@ -98,12 +109,22 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Measure.Week Critical Assessments"
           }
         }
       ],
       "valueAxis": [
         {
           "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
             "gridlineShow": {
               "expr": {
                 "Literal": {
@@ -128,6 +149,13 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
                 }
               }
             }
@@ -232,7 +260,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Critical Rate by Operation Area'"
+                  "Value": "'By project - critical (ranked)'"
                 }
               }
             },

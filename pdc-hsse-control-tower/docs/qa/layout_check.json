@@ -1,70 +1,79 @@
 {
   "Executive Overview": {
-    "visuals": 17,
+    "visuals": 44,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
     "unexpected_overlaps": [],
     "header_band_overlaps": 2
   },
   "Operation Area Performance": {
-    "visuals": 13,
+    "visuals": 22,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
     "unexpected_overlaps": [],
     "header_band_overlaps": 2
   },
   "Consultant Performance Intelligence": {
     "visuals": 60,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [
+      {
+        "visual": "cpi22000000000000n0f",
+        "kind": "textbox overflow",
+        "need_px": 2082,
+        "width": 1256,
+        "height": 30
+      },
+      {
+        "visual": "cpi22000000000000b11",
+        "kind": "card label",
+        "chars": 53,
+        "width": 136.0
+      },
+      {
+        "visual": "cpi22000000000000n0b",
+        "kind": "textbox overflow",
+        "need_px": 2651,
+        "width": 1256,
+        "height": 30
+      }
+    ],
     "unexpected_overlaps": [],
     "header_band_overlaps": 5
   },
   "Project & Contractor Performance": {
-    "visuals": 15,
+    "visuals": 37,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
     "unexpected_overlaps": [],
     "header_band_overlaps": 4
   },
   "Risk & Exceptions": {
-    "visuals": 15,
+    "visuals": 33,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
     "unexpected_overlaps": [],
     "header_band_overlaps": 4
   },
   "Model Assurance": {
-    "visuals": 36,
+    "visuals": 51,
     "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
     "unexpected_overlaps": [],
-    "header_band_overlaps": 0
+    "header_band_overlaps": 1
   },
-  "Page 1": {
-    "visuals": 8,
+  "KPI Governance & Readiness": {
+    "visuals": 25,
     "out_of_bounds": [],
-    "unexpected_overlaps": [
-      {
-        "a": "166ee88edeabbe89932d",
-        "b": "551c84c286175eb08c7f",
-        "by_design_header_band": false
-      },
-      {
-        "a": "166ee88edeabbe89932d",
-        "b": "ded56e210e553e7e9f4b",
-        "by_design_header_band": false
-      },
-      {
-        "a": "551c84c286175eb08c7f",
-        "b": "554bba7b0ac8b8ee1521",
-        "by_design_header_band": false
-      },
-      {
-        "a": "551c84c286175eb08c7f",
-        "b": "2b177d0cef8126381f21",
-        "by_design_header_band": false
-      },
-      {
-        "a": "554bba7b0ac8b8ee1521",
-        "b": "2b177d0cef8126381f21",
-        "by_design_header_band": false
-      }
-    ],
-    "header_band_overlaps": 0
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
   }
 }

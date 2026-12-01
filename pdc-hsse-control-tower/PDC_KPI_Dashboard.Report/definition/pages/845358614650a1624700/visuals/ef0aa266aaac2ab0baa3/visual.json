@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "ef0aa266aaac2ab0baa3",
   "position": {
-    "x": 9.78640776699029,
-    "y": 68.50485436893204,
-    "z": 3000,
-    "height": 84,
-    "width": 244.66019417475727,
-    "tabOrder": 3000
+    "x": 12.0,
+    "y": 188,
+    "z": 1300,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1300
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,28 +28,10 @@
               },
               "queryRef": "Measure.Current Week Achievement",
               "nativeQueryRef": "Current Week Achievement",
-              "displayName": "Current Week Achievement"
+              "displayName": "Achievement (KPI-weighted)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "Current Week Achievement"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,7 +82,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }

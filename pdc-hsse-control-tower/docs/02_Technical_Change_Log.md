@@ -1,5 +1,29 @@
 # 02 · Technical Change Log
 
+## V2.3 Executive Experience Upgrade (builds on v2.3 Portable, git `be7db49`)
+
+**Frozen:** Consultant Performance Intelligence, `pages/a91c7e26b53d405fb183`. All 61 files are byte-identical. See `CONSULTANT_PAGE_PROTECTION_REPORT.md`.
+
+| Area | Change |
+|---|---|
+| Semantic model | **+47 measures, additive only** (`tools/exec_measures.py` plus 2 project measures), in display folder `Executive Experience\…`. Groups: recurrence (newly / recurring / persistent / resolved critical, status improved / deteriorated, recurrence class, critical streak, prior-2-week key); normalised portfolio (unassessed, not-rated share, reporting coverage, attention share, share of critical exposure, headline); card context lines; project profile; KPI governance (catalogue, governed, not rated, gaps, readiness, coverage, governance and data state, governed-only achievement). **No existing measure, table, relationship, Power Query expression, theme or report setting changed.** |
+| Executive Overview | Rebuilt as the Executive Command Center (44 visuals). See 08 §1. |
+| Operation Area Performance | Rebuilt as Regional Intelligence (22 visuals). The COA focus preset is kept, with NoFilter on the comparison visuals. See 08 §2. |
+| Project & Contractor Performance | Rebuilt as Project Intelligence (37 visuals). The drill-through binding, Back button, area and project slicers are unchanged. See 08 §3. |
+| Risk & Exceptions | Rebuilt as the escalation view (33 visuals). The consultant, area and project slicers are unchanged. See 08 §4. |
+| Page 1 (hidden scratch) | Same id and position; renamed **KPI Governance & Readiness** and made visible (25 visuals). Scatter kept. See 08 §5. |
+| Model Assurance (hidden) | Reorganised into a 6-section control room (51 visuals). Every existing check card kept. See 08 §6. |
+| `pages.json` | `activePageName` set to Executive Overview. Page order unchanged. |
+| New visual types | `pageNavigator`, `pivotTable` (matrix), `hundredPercentStackedBarChart`. Only formatting properties confirmed by schema, base theme or same-family baseline usage are emitted. |
+| Tooling | `tools/build_exec_pages.py` refuses any write inside the frozen page. `tools/qa/protection_check.py` (12 direct and indirect checks; negative control proven). Layout check extended with interaction-reference and clipping heuristics. The release builder produces the requested ZIP name. |
+
+**Removed visuals:** only on non-frozen pages, and every one was superseded:
+- **Executive Overview:** `e0a2…0001`, `9de6…`
+- **Operation Area:** cards `c1`–`c5`, KPI table `k1`
+- **Project:** header fact table `…0010`, status bar `…0031`
+- **Page 1:** 4 unpinned cards and the status bar
+
+
 ## Release v2.3 — portable corrective release
 
 **Defect fixed (P-01, blocker for the iPad → Teams → laptop workflow).** The model read its sources from three hard-coded text queries pointing at one developer's profile:

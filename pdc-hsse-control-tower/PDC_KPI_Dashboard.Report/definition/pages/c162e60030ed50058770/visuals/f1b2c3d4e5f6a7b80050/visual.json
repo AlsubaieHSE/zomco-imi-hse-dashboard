@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "f1b2c3d4e5f6a7b80050",
   "position": {
-    "x": 640,
-    "y": 478,
-    "z": 14000,
-    "height": 234,
-    "width": 630,
-    "tabOrder": 14000
+    "x": 12,
+    "y": 1248,
+    "z": 2400,
+    "height": 200,
+    "width": 1256,
+    "tabOrder": 2400
   },
   "visual": {
     "visualType": "tableEx",
@@ -28,7 +28,7 @@
               },
               "queryRef": "FactKPI.KPI_Code",
               "nativeQueryRef": "KPI_Code",
-              "displayName": "KPI Code"
+              "displayName": "KPI"
             },
             {
               "field": {
@@ -42,7 +42,8 @@
                 }
               },
               "queryRef": "FactKPI.Deficiency",
-              "nativeQueryRef": "Deficiency"
+              "nativeQueryRef": "Deficiency",
+              "displayName": "Deficiency"
             },
             {
               "field": {
@@ -57,7 +58,7 @@
               },
               "queryRef": "FactKPI.Corrective_Action",
               "nativeQueryRef": "Corrective_Action",
-              "displayName": "Corrective Action"
+              "displayName": "Corrective action"
             },
             {
               "field": {
@@ -72,7 +73,7 @@
               },
               "queryRef": "FactKPI.Action_Owner",
               "nativeQueryRef": "Action_Owner",
-              "displayName": "Action Owner"
+              "displayName": "Owner"
             },
             {
               "field": {
@@ -87,7 +88,7 @@
               },
               "queryRef": "FactKPI.Due Date Display",
               "nativeQueryRef": "Due Date Display",
-              "displayName": "Due Date"
+              "displayName": "Due"
             },
             {
               "field": {
@@ -102,28 +103,10 @@
               },
               "queryRef": "FactKPI.Closure_Status",
               "nativeQueryRef": "Closure_Status",
-              "displayName": "Closure Status"
+              "displayName": "Closure status (source)"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Column": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "FactKPI"
-                  }
-                },
-                "Property": "Due Date Display"
-              }
-            },
-            "direction": "Ascending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -165,7 +148,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             }
@@ -178,7 +161,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -202,92 +185,6 @@
                 }
               }
             }
-          }
-        }
-      ],
-      "columnWidth": [
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "108D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.KPI_Code"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "136D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Deficiency"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "146D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Corrective_Action"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "80D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Action_Owner"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "72.47283264911857D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Due Date Display"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "66D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "FactKPI.Closure_Status"
           }
         }
       ]
@@ -376,7 +273,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deficiencies & Corrective Actions'"
+                  "Value": "'Deficiencies & corrective actions - selected week (Closure status is consultant source text; lifecycle not governed)'"
                 }
               }
             },

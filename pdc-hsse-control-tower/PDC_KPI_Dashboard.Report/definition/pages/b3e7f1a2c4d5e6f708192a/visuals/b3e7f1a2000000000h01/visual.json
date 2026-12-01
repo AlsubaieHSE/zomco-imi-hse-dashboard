@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 1100,
-    "height": 64,
+    "z": 1000,
+    "height": 72,
     "width": 1280,
-    "tabOrder": 1100
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "PDC KPI - Model Assurance",
+                    "value": "Governance & Model Assurance Control Room",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontSize": "20pt",
-                      "color": "#0b3a5b",
-                      "fontWeight": "bold"
+                      "color": "#0B3A5B"
                     }
                   }
                 ],
@@ -32,10 +32,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Model validation and data-quality controls",
+                    "value": "Data quality, source availability and model integrity - NOT operational HSSE performance  (author page, hidden in reading view)",
                     "textStyle": {
+                      "fontWeight": "normal",
                       "fontSize": "10pt",
-                      "color": "#3d5a73"
+                      "color": "#667085"
                     }
                   }
                 ],

@@ -3,11 +3,11 @@
   "name": "bad4763dce1746a1b25d",
   "position": {
     "x": 520,
-    "y": 256,
-    "z": 6000,
-    "height": 216,
-    "width": 750,
-    "tabOrder": 6000
+    "y": 330,
+    "z": 1600,
+    "height": 250,
+    "width": 480,
+    "tabOrder": 1600
   },
   "visual": {
     "visualType": "lineChart",
@@ -46,7 +46,23 @@
                 }
               },
               "queryRef": "Measure.Weekly Achievement Trend",
-              "nativeQueryRef": "Weekly Achievement Trend"
+              "nativeQueryRef": "Weekly Achievement Trend",
+              "displayName": "Achievement (KPI-weighted)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Measure"
+                    }
+                  },
+                  "Property": "Weekly Critical Rate Trend"
+                }
+              },
+              "queryRef": "Measure.Weekly Critical Rate Trend",
+              "nativeQueryRef": "Weekly Critical Rate Trend",
+              "displayName": "Critical rate"
             }
           ]
         }
@@ -98,6 +114,27 @@
                 }
               }
             }
+          },
+          "selector": {
+            "metadata": "Measure.Weekly Achievement Trend"
+          }
+        },
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D92D20'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Measure.Weekly Critical Rate Trend"
           }
         }
       ],
@@ -208,7 +245,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -300,7 +337,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Weekly Achievement Trend'"
+                  "Value": "'Portfolio trend up to the selected week'"
                 }
               }
             },

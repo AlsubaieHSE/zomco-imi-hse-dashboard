@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "cpi23ma000000000l001",
   "position": {
-    "x": 10,
-    "y": 952,
-    "z": 4100,
-    "height": 26,
-    "width": 1260,
-    "tabOrder": 4100
+    "x": 12,
+    "y": 116,
+    "z": 1100,
+    "height": 22,
+    "width": 1256,
+    "tabOrder": 1100
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,23 @@
               {
                 "textRuns": [
                   {
-                    "value": "E · Source Health (v2.3 portability)  ",
+                    "value": "1  ",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "11pt",
+                      "fontSize": "10pt",
+                      "color": "#667085"
+                    }
+                  },
+                  {
+                    "value": "SOURCE AVAILABILITY",
+                    "textStyle": {
+                      "fontWeight": "bold",
+                      "fontSize": "10pt",
                       "color": "#0B3A5B"
                     }
                   },
                   {
-                    "value": "Resolved from the single parameter pDataRoot. Every Required row must be OK before any figure is trusted.",
+                    "value": "     Are all required sources present with the expected schema?",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "9pt",

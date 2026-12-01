@@ -1,13 +1,13 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.12.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
   "name": "dbdb78b40920e57a3c60",
   "position": {
-    "x": 189.78990581985028,
-    "y": 154.55204056991064,
-    "z": 4000,
-    "height": 95.204056991064959,
-    "width": 262.12026080656847,
-    "tabOrder": 4000
+    "x": 1114.5,
+    "y": 188,
+    "z": 1370,
+    "height": 74,
+    "width": 153.5,
+    "tabOrder": 1370
   },
   "visual": {
     "visualType": "cardVisual",
@@ -23,33 +23,15 @@
                       "Entity": "Measure"
                     }
                   },
-                  "Property": "On Target Assessments"
+                  "Property": "Rated Coverage %"
                 }
               },
-              "queryRef": "Measure.On Target Assessments",
-              "nativeQueryRef": "On Target",
-              "displayName": "On Target"
+              "queryRef": "Measure.Rated Coverage %",
+              "nativeQueryRef": "Rated Coverage %",
+              "displayName": "Rated coverage"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "Measure"
-                  }
-                },
-                "Property": "On Target Assessments"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -61,7 +43,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#12B76A'"
+                      "Value": "'#0B3A5B'"
                     }
                   }
                 }
@@ -77,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "15D"
+                  "Value": "20D"
                 }
               }
             }
@@ -100,14 +82,14 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
             "textWrap": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -116,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#0B3A5B'"
+                      "Value": "'#667085'"
                     }
                   }
                 }
