@@ -186,29 +186,17 @@ expression KPI_Master_Raw =
 	annotation PBI_ResultType = Table
 
 
-expression Source_Root =
-		let
-		    // CPI v2.2: single anchor for every consultant-side source.
-		    // Same derivation FactData_Raw already uses (folder of FilePath_Fact_Data);
-		    // FactData_Raw itself is left unchanged.
-		    Root = Text.BeforeDelimiter(FilePath_Fact_Data, "\", {0, RelativePosition.FromEnd})
-		in
-		    Root
-	lineageTag: 6303b6a2-3712-4967-9346-a736c8163639
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Text
-
 expression Consultant_Master_Raw =
 		let
 		    // CPI v2.2: OPTIONAL governed entity master for individual consultants.
-		    // Contract: <Source_Root>\Master\Consultant_Master.csv (UTF-8, header row)
+		    // Contract: <folder of FilePath_Fact_Data>\Master\Consultant_Master.csv (UTF-8, header row)
 		    //   Consultant_ID, Consultant_Name, Consultant_Company, Identity_Verification_Status
 		    // If the file is absent or unreadable an EMPTY typed table is returned, so the
 		    // model refreshes and identities are labelled "Data_Export (unverified)".
 		    // Nothing is inferred or manufactured when the master is missing.
-		    MasterPath = Source_Root & "\Master\Consultant_Master.csv",
+		    // Root derived inline from the FilePath_Fact_Data PARAMETER (same as FactData_Raw):
+		    // referencing a non-parameter query here would trip the Power Query formula firewall.
+		    MasterPath = Text.BeforeDelimiter(FilePath_Fact_Data, "\", {0, RelativePosition.FromEnd}) & "\Master\Consultant_Master.csv",
 		    Schema = type table [
 		        Consultant_ID = text,
 		        Consultant_Name_Master = nullable text,
@@ -241,7 +229,7 @@ expression Consultant_Master_Raw =
 expression Submission_Register_Raw =
 		let
 		    // CPI v2.2: OPTIONAL governed consultant submission / input-quality / evidence register.
-		    // Contract: any file named Submission_Register.csv under <Source_Root>\Consultants
+		    // Contract: any file named Submission_Register.csv under <folder of FilePath_Fact_Data>\Consultants
 		    // (one per consultant folder, or one central file). Grain = one row per
 		    // Consultant_ID x Contract_No x Reporting_Year x Week_No that is EXPECTED.
 		    // Columns: Consultant_ID, Contract_No, Reporting_Year, Week_No, Workbook_Received (Y/N),
@@ -250,7 +238,9 @@ expression Submission_Register_Raw =
 		    //   Workbook_File
 		    // Missing files -> EMPTY typed table; report shows "Source Not Connected".
 		    // No submission dates or evidence counts are ever synthesised here.
-		    ConsultantsFolder = Source_Root & "\Consultants",
+		    // Root derived inline from the FilePath_Fact_Data PARAMETER (same as FactData_Raw):
+		    // referencing a non-parameter query here would trip the Power Query formula firewall.
+		    ConsultantsFolder = Text.BeforeDelimiter(FilePath_Fact_Data, "\", {0, RelativePosition.FromEnd}) & "\Consultants",
 		    Schema = type table [
 		        Consultant_ID = text,
 		        Contract_No = text,
