@@ -1,9 +1,9 @@
 {
   "report": "PDC HSSE Control Tower - CPI v2.2 validation",
-  "generated_utc": "2026-12-01T06:54:42Z",
+  "generated_utc": "2026-12-01T07:27:17Z",
   "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
   "summary": {
-    "PASS": 21,
+    "PASS": 22,
     "FAIL": 0,
     "NOT TESTED": 14
   },
@@ -30,7 +30,7 @@
       "test": "Every PBIR / platform JSON validates against its declared Microsoft JSON schema",
       "method": "static",
       "status": "PASS",
-      "evidence": "176 PASS, 0 FAIL, 9 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
+      "evidence": "179 PASS, 0 FAIL, 10 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
     },
     {
       "id": "S04",
@@ -46,7 +46,7 @@
       "test": "model.tmdl table refs <-> table files; sortByColumn and date-variation relationships resolve",
       "method": "static",
       "status": "PASS",
-      "evidence": "20 tables, 0 model/column issues"
+      "evidence": "21 tables, 0 model/column issues"
     },
     {
       "id": "S06",
@@ -65,12 +65,20 @@
       "evidence": "All new properties reuse v2.1 patterns except the Back button: visualLink.show/type are defined by the PBIR visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F11)."
     },
     {
+      "id": "S08",
+      "category": "Structural",
+      "test": "Portable sources: no developer-machine path; every file-system query resolves through parameter pDataRoot",
+      "method": "static",
+      "status": "PASS",
+      "evidence": "blocking absolute paths=0; pDataRoot parameter=True (default C:\\PDC_HSSE\\Data); unrooted source queries=none"
+    },
+    {
       "id": "M01",
       "category": "Semantic",
       "test": "Every table / column / measure referenced by report visuals, filters and sorts exists",
       "method": "static",
       "status": "PASS",
-      "evidence": "431 field references checked, 0 unresolved"
+      "evidence": "439 field references checked, 0 unresolved"
     },
     {
       "id": "M02",
@@ -78,7 +86,7 @@
       "test": "Every DAX reference ([Measure], Table[Column]) resolves",
       "method": "static",
       "status": "PASS",
-      "evidence": "128 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
+      "evidence": "129 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
     },
     {
       "id": "M03",
@@ -126,7 +134,7 @@
       "test": "No existing measure removed or altered (expression and format)",
       "method": "static",
       "status": "PASS",
-      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=70"
+      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=71"
     },
     {
       "id": "R02",

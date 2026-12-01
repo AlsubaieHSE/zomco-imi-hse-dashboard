@@ -1,0 +1,109 @@
+{
+  "absolute_path_hits": [
+    {
+      "file": "PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl",
+      "line": 1,
+      "match": "C:\\PDC_HSSE\\Data",
+      "allowed_default_of_pDataRoot": true
+    }
+  ],
+  "blocking_absolute_paths": 0,
+  "pDataRoot_is_parameter": true,
+  "pDataRoot_default": "C:\\PDC_HSSE\\Data",
+  "path_configuration": {
+    "FilePath_Consultant_Master": "DataRoot & \"\\source\\Master\\Consultant_Master.csv\"",
+    "FilePath_KPI_Governance": "DataRoot & \"\\documentation\\KPI_Direction_Change_Log.xlsx\"",
+    "FolderPath_Consultants": "DataRoot & \"\\source\\Consultants\"",
+    "FilePath_KPI_Master": "DataRoot & \"\\source\\PDC_KPI_Dashboard_DEMO.xlsx\"",
+    "FilePath_Fact_Data": "DataRoot & \"\\source\\PDC_Procedure_16_PowerBI_Project_Source_DEMO.xlsx\"",
+    "DataRoot": "let\n\t\t    // v2.3 PORTABILITY: the ONLY machine-specific setting is the pDataRoot parameter.\n\t\t    // pDataRoot = folder that contains the 'source' and 'documentation' sub-folders.\n\t\t    // Tolerates surrounding quotes/spaces (\"Copy as path\") and a trailing back-slash.\n\t\t    Raw = if pDataRoot = null then \"\" else Text.Trim(pDataRoot, {\" \", \"\"\"\"}),\n\t\t    Root = Text.TrimEnd(Raw, {\"\\\", \"/\"})\n\t\tin\n\t\t    if Root = \"\" then\n\t\t        error Error.Record(\"PDC.Config\", \"pDataRoot is empty\", \"Home > Transform data > Edit parameters: set pDataRoot to the folder that contains 'source' and 'documentation'.\")\n\t\t    else\n\t\t        Root"
+  },
+  "source_queries": [
+    {
+      "query": "Calendar_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_KPI_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Consultant_Master_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Consultant_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "FactData_Raw",
+      "functions": [
+        "Folder.Files"
+      ],
+      "direct_refs": [
+        "FilePath_Fact_Data"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "KPI_Governance_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_KPI_Governance"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "KPI_Master_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_KPI_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Submission_Register_Raw",
+      "functions": [
+        "Folder.Files"
+      ],
+      "direct_refs": [
+        "FolderPath_Consultants"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "table:Source_Health",
+      "functions": [
+        "File.Contents",
+        "Folder.Contents",
+        "Folder.Files"
+      ],
+      "direct_refs": [
+        "DataRoot",
+        "FilePath_Consultant_Master",
+        "FilePath_Fact_Data",
+        "FilePath_KPI_Governance",
+        "FilePath_KPI_Master",
+        "FolderPath_Consultants"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    }
+  ],
+  "source_queries_not_rooted": [],
+  "status": "PASS"
+}

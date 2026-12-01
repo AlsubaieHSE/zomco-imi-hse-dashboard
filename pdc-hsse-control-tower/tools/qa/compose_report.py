@@ -47,6 +47,11 @@ add("S07", "Structural", "New formatting properties confirmed by baseline usage,
     "All new properties reuse v2.1 patterns except the Back button: visualLink.show/type are defined by the PBIR "
     "visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F11).")
 
+pt = J("portability_check.json")
+add("S08", "Structural", "Portable sources: no developer-machine path; every file-system query resolves through parameter pDataRoot",
+    st(pt["status"] == "PASS"), f"blocking absolute paths={pt['blocking_absolute_paths']}; pDataRoot parameter={pt['pDataRoot_is_parameter']} "
+    f"(default {pt['pDataRoot_default']}); unrooted source queries={pt['source_queries_not_rooted'] or 'none'}")
+
 # ---------------- semantic
 add("M01", "Semantic", "Every table / column / measure referenced by report visuals, filters and sorts exists",
     st(not issues(rm, "report")), f"{rm['inventory']['field_refs_checked']} field references checked, 0 unresolved")

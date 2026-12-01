@@ -1674,6 +1674,17 @@ table Measure
 		displayFolder: Consultant Intelligence\G Governance & Data Quality
 		lineageTag: cf183948-9e3f-4599-a12a-eb18bc257ddf
 
+	/// QA (v2.3 portability): required sources in Source_Health whose Status is not OK. Must be 0 before results are trusted.
+	measure 'Required Sources Not OK' =
+			
+			COALESCE(
+			    COUNTROWS(FILTER(Source_Health, Source_Health[Requirement] = "Required" && Source_Health[Status] <> "OK")),
+			    0
+			)
+		formatString: 0
+		displayFolder: Consultant Intelligence\G Governance & Data Quality
+		lineageTag: a2754c95-ac85-4d4c-a0e7-9c92282332be
+
 	column Placeholder
 		isHidden
 		lineageTag: f63544c6-f027-4679-8097-6325fea52321

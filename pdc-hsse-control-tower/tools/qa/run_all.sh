@@ -12,5 +12,6 @@ python3 -I "$HERE/schema_validate.py"   "$ROOT" "$CACHE" "$OUT/release_schema_va
 python3 -I "$HERE/semantic_check.py"    "$ROOT"          "$OUT/release_semantic_validation.json"
 python3 -I "$HERE/format_props_check.py" "$ROOT" "$BASE" | tee "$OUT/format_property_check.txt"
 python3 -I "$HERE/regression_check.py"  "$BASE" "$ROOT"  "$OUT/regression_check.json" > /dev/null
+python3 -I "$HERE/portability_check.py"  "$ROOT"          "$OUT/portability_check.json"
 python3 -I "$HERE/layout_check.py"      "$ROOT"          "$OUT/layout_check.json"
 python3 -I "$HERE/compose_report.py"    "$OUT"

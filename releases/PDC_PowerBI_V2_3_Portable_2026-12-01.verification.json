@@ -1,0 +1,112 @@
+{
+  "release": "PDC_PowerBI_V2_3_Portable_2026-12-01",
+  "version": "v2.3",
+  "zip_verification": {
+    "zip": "PDC_PowerBI_V2_3_Portable_2026-12-01.zip",
+    "size_bytes": 13745801,
+    "sha256": "302cbf33558f7ea6d68fa295133efb3146a02f0b8af92ef72edaef260266a392",
+    "crc_test": "OK",
+    "entries": 254,
+    "single_top_folder": true,
+    "no_backslash_or_absolute_entries": true,
+    "extracted_files_hash_identical_to_staging": true,
+    "mismatches": [],
+    "pbip_launcher_resolves_after_extract": true,
+    "portability_after_extract": "PASS",
+    "data_folders_present": true,
+    "status": "PASS"
+  },
+  "path_budget": {
+    "longest_relative_path": "PDC_HSSE\\Project\\PDC_KPI_Dashboard.SemanticModel\\definition\\tables\\DateTableTemplate_cabaa1cb-ae90-438f-82c5-dd1dd261a63d.tmdl",
+    "chars_recommended_C_root": 129,
+    "chars_default_extract_in_Downloads_20char_user": 203,
+    "windows_max_path": 259,
+    "ok_recommended": true,
+    "ok_downloads_default": true
+  },
+  "sources": [
+    {
+      "id": "SRC-01",
+      "expected": "source\\PDC_KPI_Dashboard_DEMO.xlsx",
+      "requirement": "Required",
+      "queries": "FilePath_KPI_Master \u2192 KPI_Master_Raw, Calendar_Raw",
+      "feeds": "DimKPI \u2192 FactKPI; DimWeek \u2192 ReportingWeek",
+      "included": false,
+      "verification": "MISSING \u2014 not supplied"
+    },
+    {
+      "id": "SRC-02",
+      "expected": "documentation\\KPI_Direction_Change_Log.xlsx",
+      "requirement": "Required",
+      "queries": "FilePath_KPI_Governance \u2192 KPI_Governance_Raw",
+      "feeds": "DimKPI (Is_Rated, approved direction) \u2192 FactKPI",
+      "included": false,
+      "verification": "MISSING \u2014 not supplied"
+    },
+    {
+      "id": "SRC-03",
+      "expected": "source\\Consultants\\<consultant>\\Data_Export.csv",
+      "requirement": "Required (one per consultant; baseline 20)",
+      "queries": "FilePath_Fact_Data (folder) \u2192 FactData_Raw",
+      "feeds": "FactKPI, DimProject, DimConsultant",
+      "included": false,
+      "file_count": 0,
+      "verification": "MISSING \u2014 not supplied"
+    },
+    {
+      "id": "SRC-04",
+      "expected": "source\\Master\\Consultant_Master.csv",
+      "requirement": "Optional",
+      "queries": "FilePath_Consultant_Master \u2192 Consultant_Master_Raw",
+      "feeds": "DimConsultant (company, verification)",
+      "included": false,
+      "verification": "not supplied (optional \u2014 refresh does not need it)"
+    },
+    {
+      "id": "SRC-05",
+      "expected": "source\\Consultants\\<consultant>\\Submission_Register.csv",
+      "requirement": "Optional",
+      "queries": "FolderPath_Consultants \u2192 Submission_Register_Raw",
+      "feeds": "Fact_ConsultantSubmission",
+      "included": false,
+      "file_count": 0,
+      "verification": "not supplied (optional \u2014 refresh does not need it)"
+    },
+    {
+      "id": "SRC-06",
+      "expected": "source\\PDC_Procedure_16_PowerBI_Project_Source_DEMO.xlsx",
+      "requirement": "Not required (folder anchor only)",
+      "queries": "FilePath_Fact_Data",
+      "feeds": "none \u2014 its folder locates Consultants\\",
+      "included": false,
+      "verification": "not supplied (not needed)"
+    }
+  ],
+  "static": {
+    "schema_fail": 0,
+    "semantic_fail": 0,
+    "lexical": 0,
+    "portability": "PASS",
+    "structure": {
+      "pbip_report_path": "PDC_KPI_Dashboard.Report",
+      "report_definition_exists": true,
+      "pbir_byPath": "../PDC_KPI_Dashboard.SemanticModel",
+      "semantic_model_resolves": true,
+      "byPath_is_relative": true,
+      "page_count": 7,
+      "all_pages_present": true,
+      "drillthrough_binding": true,
+      "localSettings_excluded": true
+    },
+    "measures": {
+      "baseline": 58,
+      "current": 129,
+      "removed": [],
+      "expression_changed": [],
+      "format_changed": [],
+      "added": 71
+    },
+    "relationships_removed": []
+  },
+  "operationally_validated": false
+}

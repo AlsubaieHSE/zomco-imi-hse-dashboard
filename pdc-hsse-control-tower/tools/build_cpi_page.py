@@ -407,7 +407,7 @@ def harmonise_weeks():
 # ================================================================ 4. Model Assurance: entity governance checks
 def build_model_assurance():
     pj_path = os.path.join(PAGES, MAP, "page.json")
-    pj = load(pj_path); pj["height"] = 950; pj["displayOption"] = "FitToWidth"; save(pj_path, pj)
+    pj = load(pj_path); pj["height"] = max(pj["height"], 950); pj["displayOption"] = "FitToWidth"; save(pj_path, pj)
     V = [textbox("cpi22ma000000000l001", 10, 722, 1260, 26, 3100,
                  [[("D · Entity & Reporting-Assurance Governance (CPI v2.2)  ", 11, True, NAVY),
                    ("Expected prototype baseline: 20 consultants, 99 projects, 12 contractors. Conflict counts must be 0.", 9, False, MUTED)]])]
@@ -432,11 +432,27 @@ def fix_exec_overview_cards():
             v["position"]["height"] = 84; save(f, v); fixed.append(vid)
     return fixed
 
+# ================================================================ 6. Model Assurance: source health (v2.3 portability)
+def build_source_health_section():
+    pj_path = os.path.join(PAGES, MAP, "page.json")
+    pj = load(pj_path); pj["height"] = 1220; save(pj_path, pj)
+    V = [textbox("cpi23ma000000000l001", 10, 952, 1260, 26, 4100,
+                 [[("E \u00b7 Source Health (v2.3 portability)  ", 11, True, NAVY),
+                   ("Resolved from the single parameter pDataRoot. Every Required row must be OK before any figure is trusted.", 9, False, MUTED)]]),
+         card("cpi23ma000000000c001", 10, 982, 202, 88, 4200, "Required Sources Not OK", "Required sources not OK (must be 0)", value_size=20),
+         table("cpi23ma000000000t001", 222, 982, 1048, 230, 4300, "Source_Health - expected location, status and schema detail",
+               [(cref("Source_Health", "Check_Order"), "#"), (cref("Source_Health", "Source"), "Source"),
+                (cref("Source_Health", "Requirement"), "Requirement"), (cref("Source_Health", "Status"), "Status"),
+                (cref("Source_Health", "Expected_Location"), "Expected location"), (cref("Source_Health", "Detail"), "Detail")],
+               sort=(cref("Source_Health", "Check_Order"), "Ascending"), font=8)]
+    for v in V: write_visual(MAP, v)
+
 if __name__ == "__main__":
     n = build_cpi()
     build_project_drillthrough()
     ch = harmonise_weeks()
     build_model_assurance()
     print("exec overview cards resized:", fix_exec_overview_cards())
+    build_source_health_section()
     print(f"CPI visuals written: {n}")
     print("week slicers harmonised:", ch)

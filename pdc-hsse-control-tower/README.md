@@ -1,4 +1,12 @@
-# PDC HSSE Control Tower — Power BI Project, Release v2.2 (Consultant Performance Intelligence)
+# PDC HSSE Control Tower — Power BI Project, Release v2.3 (portable corrective release)
+
+> **v2.3 = portability fix on top of v2.2.**
+> - All source paths now derive from **one parameter, `pDataRoot`** (default `C:\PDC_HSSE\Data`). The three hard-coded `C:\Users\af240\Downloads\…` paths are gone.
+> - A `Source_Health` query reports any missing file, sheet or column before you refresh.
+> - The release ZIP is built by `tools/build_release.py` as one top folder `PDC_HSSE\`.
+> - Install steps are in **`README_SETUP.md`**. Sources are listed in **`SOURCE_MANIFEST.md`**. Validation status is in **`QA_REPORT.md`**.
+>
+> The dashboard itself is unchanged from v2.2.
 
 A native **Power BI Project (PBIP: PBIR report + TMDL semantic model)**. It continues from the v2.1 REISSUED 2026-12-01 package. The unmodified baseline is git commit `154140b`.
 
@@ -8,12 +16,7 @@ A native **Power BI Project (PBIP: PBIR report + TMDL semantic model)**. It cont
 
 ## Open
 
-1. Extract the release zip, keeping the folder structure. Open `PDC KPI Dashboard.pbip` in a current version of Power BI Desktop.
-2. Set the parameters `FilePath_Fact_Data`, `FilePath_KPI_Master` and `FilePath_KPI_Governance` to your source locations, then **Refresh**. The 3 new tables need a refresh; the existing tables load from `cache.abf` until you refresh.
-3. *Optional* governed sources, located relative to the folder of `FilePath_Fact_Data`. Templates are in `docs/templates/`.
-   - `Consultants\**\Submission_Register.csv`. Without it, the reporting-assurance cards show "Source Not Connected".
-   - `Master\Consultant_Master.csv`. Without it, the consultant company shows "Not provided in source".
-4. Follow the runtime acceptance script in `docs/04_QA_Report.md`.
+See **`README_SETUP.md`**: extract the ZIP to `C:\` → open `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` → set `pDataRoot` (Home → Transform data → Edit parameters) → check `Source_Health` → Refresh.
 
 ## What changed in v2.2
 

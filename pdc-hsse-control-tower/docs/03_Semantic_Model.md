@@ -12,7 +12,17 @@ Master\Consultant_Master.csv (optional) ► Consultant_Master_Raw ──► enri
 KPI Master workbook  ► KPI_Master_Raw + KPI_Governance_Raw ► DimKPI ; Calendar_Raw ► DimWeek ► ReportingWeek (calc, axis)
 ```
 
-All sources are resolved relative to the **`FilePath_Fact_Data`** parameter (its folder), exactly as v2.1 `FactData_Raw` does. The optional queries reference only that parameter — never another query — to stay clear of the Power Query formula firewall.
+**v2.3:** every source is resolved from **one parameter, `pDataRoot`**, through text-only path queries:
+
+```
+pDataRoot → DataRoot → FilePath_KPI_Master        = <root>\source\PDC_KPI_Dashboard_DEMO.xlsx
+                     → FilePath_Fact_Data         = <root>\source\PDC_Procedure_16_…_DEMO.xlsx   (folder anchor only)
+                     → FilePath_KPI_Governance    = <root>\documentation\KPI_Direction_Change_Log.xlsx
+                     → FolderPath_Consultants     = <root>\source\Consultants
+                     → FilePath_Consultant_Master = <root>\source\Master\Consultant_Master.csv
+```
+
+Source queries reference these path queries exactly as v2.1 referenced its hard-coded ones, so the query and privacy structure is unchanged. `Source_Health` reports missing files and schema gaps without failing.
 
 **Target pattern (Fabric):** Consultant Excel → controlled ingestion (Dataflow Gen2 / notebook writing the same `Data_Export` + `Submission_Register` schemas to a Lakehouse) → data-quality validation → this semantic model (Direct Lake or import) → reporting. Because the model consumes *schemas*, not workbook layouts, that migration does not change any measure.
 

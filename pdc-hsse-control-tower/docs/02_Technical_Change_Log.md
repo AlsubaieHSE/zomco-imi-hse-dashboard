@@ -1,4 +1,28 @@
-# 02 · Technical Change Log — Release v2.2 (CPI)
+# 02 · Technical Change Log
+
+## Release v2.3 — portable corrective release
+
+**Defect fixed (P-01, blocker for the iPad → Teams → laptop workflow).** The model read its sources from three hard-coded text queries pointing at one developer's profile:
+
+- `FilePath_KPI_Master = "C:\Users\af240\Downloads\PDC_KPI_Project_Step1\source\PDC_KPI_Dashboard_DEMO.xlsx"`
+- `FilePath_Fact_Data` (also used to locate `source\Consultants`)
+- `FilePath_KPI_Governance`
+
+These were plain queries, not parameters, so they were not even listed under *Edit parameters*.
+
+| Change | Detail |
+|---|---|
+| New parameter `pDataRoot` (Text, required) | Default `C:\PDC_HSSE\Data`. It is the only machine-specific setting. |
+| New `DataRoot` | Normalises `pDataRoot`: trims quotes and spaces, drops a trailing `\`. Raises a readable `PDC.Config` error if the parameter is empty. |
+| `FilePath_KPI_Master`, `FilePath_Fact_Data`, `FilePath_KPI_Governance` | Now `DataRoot & "\source\…"` / `"\documentation\…"`. Lineage tags are kept. The source queries **KPI_Master_Raw, Calendar_Raw, KPI_Governance_Raw and FactData_Raw are unchanged**. |
+| New `FolderPath_Consultants`, `FilePath_Consultant_Master` | The v2.2 optional sources now use the central configuration. |
+| New table `Source_Health` (+ measure `Required Sources Not OK`) | Checks every source's folder, file, sheet and required columns. The requirements are generated from the real queries by `tools/build_source_health.py`. The query never fails. It is shown in Model Assurance section E. |
+| Release tooling | `tools/build_release.py` stages and verifies the portable ZIP. `tools/qa/portability_check.py` checks the path dependency graph. `release_templates/` holds the setup and data READMEs. |
+| Package | Single top folder `PDC_HSSE\` containing `Project\`, `Data\` (= pDataRoot), `Docs\` and `Tools\`. `localSettings.json` (user-specific) is excluded. `cache.abf` is carried and labelled stale. |
+
+Not changed: every report page except Model Assurance (section E added), all 58 original measures, and every relationship.
+
+# Release v2.2 (CPI)
 
 **Baseline:** v2.1 REISSUED 2026-12-01, git commit `154140b`.
 **Release:** v2.2. Every change is reproducible from two scripts:

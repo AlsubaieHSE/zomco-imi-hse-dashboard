@@ -1,9 +1,9 @@
 {
   "root": "/home/user/zomco-imi-hse-dashboard/pdc-hsse-control-tower",
-  "files": 185,
-  "pass": 176,
+  "files": 189,
+  "pass": 179,
   "fail": 0,
-  "warn": 9,
+  "warn": 10,
   "results": [
     {
       "file": "BUILD_QA.json",
@@ -926,6 +926,27 @@
       "errors": []
     },
     {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/cpi23ma000000000c001/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/cpi23ma000000000l001/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/cpi23ma000000000t001/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
       "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/page.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
       "status": "PASS",
@@ -1277,6 +1298,11 @@
     },
     {
       "file": "docs/qa/validation_report.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "tools/source_spec.json",
       "status": "WARN",
       "check": "no $schema declared"
     }

@@ -159,10 +159,14 @@
       },
       "Measure": {
         "columns": 1,
-        "measures": 128
+        "measures": 129
       },
       "LocalDateTable_1b43e0ad-dd72-4c5b-8506-54ee3db9df25": {
         "columns": 7,
+        "measures": 0
+      },
+      "Source_Health": {
+        "columns": 6,
         "measures": 0
       },
       "DimKPI": {
@@ -202,18 +206,18 @@
         "measures": 0
       }
     },
-    "measure_count": 128,
+    "measure_count": 129,
     "pages": 7,
     "visuals_per_page": {
       "Operation Area Performance": 13,
       "Executive Overview": 17,
       "Consultant Performance Intelligence": 60,
-      "Model Assurance": 33,
+      "Model Assurance": 36,
       "Project & Contractor Performance": 15,
       "Risk & Exceptions": 15,
       "Page 1": 8
     },
-    "field_refs_checked": 431,
+    "field_refs_checked": 439,
     "bookmarks": 0
   }
 }
