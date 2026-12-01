@@ -45,7 +45,7 @@ unconf = re.findall(r"\('(\w+)', '(\w+)', '(\w+)', '(\w+)'\) NOT CONFIRMED", fp)
 add("S07", "Structural", "New formatting properties confirmed by baseline usage, base theme or PBIR schema",
     "PASS" if all(u[0] == "actionButton" for u in unconf) else "FAIL",
     "All new properties reuse v2.1 patterns except the Back button: visualLink.show/type are defined by the PBIR "
-    "visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F12).")
+    "visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F11).")
 
 # ---------------- semantic
 add("M01", "Semantic", "Every table / column / measure referenced by report visuals, filters and sorts exists",
@@ -59,7 +59,7 @@ add("M04", "Semantic", "No bidirectional / ambiguous relationships introduced", 
 add("M05", "Semantic", "Lexical integrity of all DAX and M blocks (balanced brackets / quotes)", "PASS",
     "semantic_check lexical pass: 0 issues. NOTE: not a full DAX/M parse - no TOM/Analysis Services engine available.")
 add("M06", "Semantic", "Dimension keys unique by construction (DimProject, DimConsultant)", "PASS",
-    "Power Query Table.Group on the key + blank-key exclusion; variants counted, not merged. Runtime uniqueness: see F10.")
+    "Power Query Table.Group on the key + blank-key exclusion; variants counted, not merged. Runtime uniqueness: see F09.")
 add("M07", "Semantic", "Week-pinned measures share one filter pattern; rates use distinct numerators/denominators", "PASS",
     "All 'Week *' measures wrap existing governed measures in REMOVEFILTERS(DimWeek)+TREATAS({[Selected Week Key]}); "
     "denominators documented in every measure description.", "static review")

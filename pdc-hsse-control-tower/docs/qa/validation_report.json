@@ -1,6 +1,6 @@
 {
   "report": "PDC HSSE Control Tower - CPI v2.2 validation",
-  "generated_utc": "2026-12-01T06:54:27Z",
+  "generated_utc": "2026-12-01T06:54:42Z",
   "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
   "summary": {
     "PASS": 21,
@@ -62,7 +62,7 @@
       "test": "New formatting properties confirmed by baseline usage, base theme or PBIR schema",
       "method": "static",
       "status": "PASS",
-      "evidence": "All new properties reuse v2.1 patterns except the Back button: visualLink.show/type are defined by the PBIR visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F12)."
+      "evidence": "All new properties reuse v2.1 patterns except the Back button: visualLink.show/type are defined by the PBIR visualConfiguration schema (validated); title.show is a common property; icon.shapeType is runtime-unverified (see F11)."
     },
     {
       "id": "M01",
@@ -110,7 +110,7 @@
       "test": "Dimension keys unique by construction (DimProject, DimConsultant)",
       "method": "static",
       "status": "PASS",
-      "evidence": "Power Query Table.Group on the key + blank-key exclusion; variants counted, not merged. Runtime uniqueness: see F10."
+      "evidence": "Power Query Table.Group on the key + blank-key exclusion; variants counted, not merged. Runtime uniqueness: see F09."
     },
     {
       "id": "M07",
