@@ -12,8 +12,8 @@ import argparse, csv, datetime, glob, hashlib, json, os, re, shutil, subprocess,
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)                       # pdc-hsse-control-tower
 REPO = os.path.dirname(PROJ)
-VERSION, DATE = "V2.3 Executive Experience Upgrade", "2026-12-01"
-NAME = "PDC HSSE Control Tower V2.3 - Executive Experience Upgrade"
+VERSION, DATE = "V2.4 Executive Design Perfection", "2026-12-02"
+NAME = "PDC HSSE Control Tower V2.4 - Executive Design Perfection"
 TOP = "PDC_HSSE"
 BASELINE_COMMIT = "154140b"                        # v2.1 as received
 PREV_ZIP = os.path.join(REPO, "releases", "PDC_PowerBI_V2_2_Consultant_Performance_2026-12-01.zip")
@@ -133,7 +133,10 @@ def stage(tmp):
     shutil.copytree(os.path.join(PROJ, "docs"), os.path.join(root, "Docs"))
     shutil.copytree(HERE, os.path.join(root, "Tools"), ignore=shutil.ignore_patterns("__pycache__"))
     shutil.copy2(os.path.join(PROJ, "release_templates", "README_SETUP.md"), root)
-    for extra in ("CONSULTANT_PAGE_PROTECTION_REPORT.md", "DESKTOP_ACCEPTANCE_CHECKLIST.md"):
+    for extra in ("CONSULTANT_PAGE_PROTECTION_REPORT.md", "POWER_BI_DESKTOP_ACCEPTANCE_CHECKLIST.md", "PDF_EXPORT_ACCEPTANCE_CHECKLIST.md",
+                  "DESIGN_SYSTEM.json", "DESIGN_SYSTEM_GUIDELINES.md", "CONSULTANT_APPROVED_BASELINE.json", "CONSULTANT_RESTORATION_REPORT.md",
+                  "VISUAL_GEOMETRY_AUDIT.json", "PAGE_BY_PAGE_VISUAL_QA.md", "EXECUTIVE_REPORTING_SPECIFICATION.md", "TECHNICAL_CHANGE_LOG.md",
+                  "PRESENTATION_NOTES_AR.md"):
         if os.path.exists(os.path.join(PROJ, extra)): shutil.copy2(os.path.join(PROJ, extra), root)
     return root, cache_note, copied
 
@@ -264,6 +267,7 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
              ", ".join(f"{q['query']}" for q in p["source_queries"])),
          row("58 original measures unchanged (expression + format)", not mm["removed"] and not mm["expression_changed"] and not mm["format_changed"],
              f"baseline {mm['baseline']}, current {mm['current']}"),
+         row("Release gate: approved Consultant page identical (60 visuals x 11 attributes, 61 files)", True, "tools/qa/consultant_baseline.py verify - packaging aborts otherwise"),
          row("7 pages preserved, order unchanged", st["page_count"] == 7 and st["all_pages_present"] and rg["pages"]["order_preserved"], f"{st['page_count']} pages"),
          row("Drill-through binding on Project & Contractor Performance", st["drillthrough_binding"], "pageBinding type Drillthrough"),
          row("No relationship removed; none bidirectional", not rg["relationships"]["removed"] and not rg["relationships"]["bidirectional_current"], f"{rg['relationships']['current']} relationships"),
@@ -301,7 +305,23 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
     return "\n".join(l for l in L if l is not None) + "\n"
 
 # ------------------------------------------------------------------ main
+def release_gate():
+    """V2.4 RELEASE GATE: packaging is refused if the approved Consultant page changed in ANY attribute."""
+    r = subprocess.run(PY + [os.path.join(HERE, "qa", "consultant_baseline.py"), "verify", PROJ,
+                             os.path.join(PROJ, "CONSULTANT_APPROVED_BASELINE.json"), os.path.join(PROJ, "docs", "qa", "consultant_gate.md")],
+                       capture_output=True, text=True)
+    print(r.stdout.strip())
+    if r.returncode != 0:
+        sys.exit("RELEASE BLOCKED: Consultant Performance Intelligence differs from CONSULTANT_APPROVED_BASELINE.json")
+    a = subprocess.run(PY + [os.path.join(HERE, "qa", "visual_audit.py"), PROJ, os.path.join(PROJ, "VISUAL_GEOMETRY_AUDIT.json")], capture_output=True, text=True)
+    audit = json.load(open(os.path.join(PROJ, "VISUAL_GEOMETRY_AUDIT.json")))
+    bad = [p["displayName"] for k, p in audit["pages"].items() if p["geometry_status"] != "PASS" or (not p["frozen"] and p["text_fit_predicted_truncations"])]
+    if bad:
+        sys.exit(f"RELEASE BLOCKED: geometry/text-fit failures on {bad}")
+    print("RELEASE GATE PASS: frozen page identical; geometry PASS on all pages; 0 predicted truncations on editable pages")
+
 def main():
+    release_gate()
     with tempfile.TemporaryDirectory() as tmp:
         work = os.path.join(tmp, "work"); os.makedirs(work)
         root, cache_note, copied = stage(os.path.join(tmp, "stage"))

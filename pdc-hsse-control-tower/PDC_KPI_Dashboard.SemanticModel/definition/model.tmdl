@@ -33,6 +33,7 @@ ref table DimConsultant
 ref table Fact_ConsultantSubmission
 ref table AccountabilityFramework
 ref table Source_Health
+ref table ExecFocusPrompt
 
 ref cultureInfo en-US
 

@@ -1,6 +1,6 @@
-# QA_REPORT — PDC HSSE Control Tower V2.3 Executive Experience Upgrade (portable release)
+# QA_REPORT — PDC HSSE Control Tower V2.4 Executive Design Perfection (portable release)
 
-Generated 2026-12-01 11:05 UTC by `Tools/build_release.py` on the staged package.
+Generated 2026-12-02 09:16 UTC by `Tools/build_release.py` on the staged package.
 
 > **This release is NOT operationally validated.** It has not been opened or refreshed in Power BI Desktop. It may only be called validated after sections 3–5 below are completed successfully on the work laptop.
 
@@ -9,20 +9,21 @@ Generated 2026-12-01 11:05 UTC by `Tools/build_release.py` on the staged package
 | Check | Result | Evidence |
 |---|---|---|
 | PBIP launcher → `PDC_KPI_Dashboard.Report`; `definition.pbir` byPath (relative) → SemanticModel | **PASS** | report path `PDC_KPI_Dashboard.Report`, byPath `../PDC_KPI_Dashboard.SemanticModel` |
-| All PBIR / platform JSON valid against Microsoft schemas | **PASS** | 287 pass, 0 fail |
-| All report → model references and DAX references resolve | **PASS** | 495 field refs, 176 measures |
+| All PBIR / platform JSON valid against Microsoft schemas | **PASS** | 284 pass, 0 fail |
+| All report → model references and DAX references resolve | **PASS** | 497 field refs, 177 measures |
 | DAX / M lexical integrity | **PASS** | 0 issues |
 | **No absolute path to any developer machine** (all TMDL/PBIR files) | **PASS** | blocking hits: 0; only literal = pDataRoot default `C:\PDC_HSSE\Data` |
 | `pDataRoot` is a real Power Query parameter | **PASS** | meta IsParameterQuery=true, Required |
 | Every file-system query resolves through `pDataRoot` | **PASS** | Calendar_Raw, Consultant_Master_Raw, FactData_Raw, KPI_Governance_Raw, KPI_Master_Raw, Submission_Register_Raw, table:Source_Health |
-| 58 original measures unchanged (expression + format) | **PASS** | baseline 58, current 176 |
+| 58 original measures unchanged (expression + format) | **PASS** | baseline 58, current 177 |
+| Release gate: approved Consultant page identical (60 visuals x 11 attributes, 61 files) | **PASS** | tools/qa/consultant_baseline.py verify - packaging aborts otherwise |
 | 7 pages preserved, order unchanged | **PASS** | 7 pages |
 | Drill-through binding on Project & Contractor Performance | **PASS** | pageBinding type Drillthrough |
 | No relationship removed; none bidirectional | **PASS** | 16 relationships |
 | User-specific `localSettings.json` excluded | **PASS** | Microsoft PBIP guidance |
 | Windows path length (extract to `C:\`) | **PASS** | 129 chars (limit 259) |
-| Windows path length (default Extract-All inside Downloads, 20-char user name) | **PASS** | 225 chars |
-| ZIP integrity, single top folder `PDC_HSSE`, re-extract hash-identical, launcher + portability re-checked after extract | **PASS** | CRC OK, 383 entries, hash-identical=True, portability after extract=PASS |
+| Windows path length (default Extract-All inside Downloads, 20-char user name) | **PASS** | 224 chars |
+| ZIP integrity, single top folder `PDC_HSSE`, re-extract hash-identical, launcher + portability re-checked after extract | **PASS** | CRC OK, 391 entries, hash-identical=True, portability after extract=PASS |
 
 ## 2. Source files verified
 
@@ -74,4 +75,4 @@ No source file was supplied, so **no source file could be verified**. At refresh
 
 * `cache.abf`: included (v2.1 data cache; stale until refreshed). Before the first refresh, pages may show data the previous developer loaded — this is **not** evidence that your sources work.
 * Earlier static matrix (v2.2): {'PASS': 22, 'FAIL': 0, 'NOT TESTED': 17}. Full machine-readable results: `Docs/qa/`.
-* ZIP SHA-256 is recorded next to the ZIP in the repository (`releases/PDC HSSE Control Tower V2.3 - Executive Experience Upgrade.verification.json`).
+* ZIP SHA-256 is recorded next to the ZIP in the repository (`releases/PDC HSSE Control Tower V2.4 - Executive Design Perfection.verification.json`).

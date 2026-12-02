@@ -3,11 +3,11 @@
   "name": "c4f21cce0000000000d1",
   "position": {
     "x": 520,
-    "y": 1184,
-    "z": 2300,
+    "y": 1146,
+    "z": 1710,
     "height": 240,
     "width": 748,
-    "tabOrder": 2300
+    "tabOrder": 1710
   },
   "visual": {
     "visualType": "tableEx",
@@ -288,7 +288,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Deficiencies & corrective actions (Closure status = consultant source text)'"
+                  "Value": "'Deficiencies & corrective actions (closure status = consultant source text)'"
                 }
               }
             },

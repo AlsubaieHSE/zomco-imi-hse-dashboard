@@ -3,11 +3,11 @@
   "name": "c4f21cce0000000000b1",
   "position": {
     "x": 644.0,
-    "y": 554,
-    "z": 1820,
+    "y": 516,
+    "z": 1520,
     "height": 250,
     "width": 308.0,
-    "tabOrder": 1820
+    "tabOrder": 1520
   },
   "visual": {
     "visualType": "clusteredBarChart",

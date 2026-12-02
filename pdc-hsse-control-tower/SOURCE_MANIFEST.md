@@ -1,4 +1,4 @@
-# SOURCE_MANIFEST — V2.3 Executive Experience Upgrade
+# SOURCE_MANIFEST — V2.4 Executive Design Perfection
 
 All paths are relative to **`pDataRoot`** (default `C:\PDC_HSSE\Data` = the `Data\` folder of this package).
 Path configuration lives in ONE place — the semantic model expressions `pDataRoot → DataRoot → FilePath_* / FolderPath_*`.

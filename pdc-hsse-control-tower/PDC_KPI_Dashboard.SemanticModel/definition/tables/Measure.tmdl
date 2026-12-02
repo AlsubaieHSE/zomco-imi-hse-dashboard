@@ -2142,6 +2142,30 @@ table Measure
 		displayFolder: Executive Experience\Project Profile
 		lineageTag: ddb30eb7-1cb6-4510-b4d6-361767eba42b
 
+	/// V2.4: one analytical recommendation per ExecFocusPrompt row (blank = nothing to report, row hidden). Restates measured facts; NOT recorded management decisions or approved escalation policy.
+	measure 'Focus Prompt' =
+			
+			VAR _o = SELECTEDVALUE(ExecFocusPrompt[Prompt_Order])
+			VAR _att = [Projects Requiring Attention]
+			VAR _rec = [Recurring Critical KPIs]
+			VAR _per = [Persistently Critical KPIs (3+ Weeks)]
+			VAR _det = [Projects Deteriorating]
+			VAR _miss = [Missing KPI Values]
+			RETURN
+			IF(
+			    COALESCE([Week KPI Rows], 0) = 0, BLANK(),
+			    SWITCH(_o,
+			        1, IF(_att > 0, "Review " & FORMAT(_att, "0") & " project(s) breaching the provisional attention rule (critical rate >= 60% and achievement < 85%)."),
+			        2, IF(_rec > 0, "Investigate " & FORMAT(_rec, "#,0") & " project x KPI pair(s) critical in two consecutive weeks: check whether corrective actions are effective."),
+			        3, IF(_per > 0, FORMAT(_per, "#,0") & " project x KPI pair(s) critical for 3+ consecutive weeks: candidates for escalation."),
+			        4, IF(_det > 0, FORMAT(_det, "0") & " project(s) deteriorating on a like-for-like basis versus the prior week."),
+			        5, IF(_miss > 0, "Request " & FORMAT(_miss, "#,0") & " missing KPI value(s) from consultants before local validation."),
+			        6, IF(NOT (COUNTROWS(ALL(Fact_ConsultantSubmission)) > 0), "Evidence and submission assurance cannot be confirmed: the Submission_Register source is not connected.")
+			    )
+			)
+		displayFolder: Executive Experience\Portfolio
+		lineageTag: 2feff245-eb3b-4bc3-ab8f-a7b2556d4485
+
 	column Placeholder
 		isHidden
 		lineageTag: f63544c6-f027-4679-8097-6325fea52321

@@ -3,11 +3,11 @@
   "name": "b3e7f1a2000000000t0c",
   "position": {
     "x": 12,
-    "y": 1134,
-    "z": 2500,
-    "height": 280,
+    "y": 1086,
+    "z": 2000,
+    "height": 300,
     "width": 1256,
-    "tabOrder": 2500
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",

@@ -1,12 +1,22 @@
 {
   "root": "/home/user/zomco-imi-hse-dashboard/pdc-hsse-control-tower",
   "files": 299,
-  "pass": 287,
+  "pass": 284,
   "fail": 0,
-  "warn": 12,
+  "warn": 15,
   "results": [
     {
       "file": "BUILD_QA.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "CONSULTANT_APPROVED_BASELINE.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "DESIGN_SYSTEM.json",
       "status": "WARN",
       "check": "no $schema declared"
     },
@@ -93,105 +103,98 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oaban000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oabn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oabar000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oabr0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oabar000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oabr0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oadep000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oadm0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oadom000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oadp0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalbl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalbl000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalb0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalbl000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oalb0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oamtx000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oamx0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oanav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oapv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oaprv000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oasc0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oasco000000000001/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oatrd000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/1d14f92274e72e0e1204/visuals/x23oatr0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -310,203 +313,203 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exbn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc00000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc00000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc00000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc00000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc10000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc10000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exax0000000000007/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc10000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23excov000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exc10000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23excov000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exev0000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23excov000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exev0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23excov000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exev0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exfoc000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exev0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exhdl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exfp0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlbl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exhd0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlbl000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlbl000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlb0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exnav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exlb0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exnte000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exnt0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exprv000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23expv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrec000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exrc0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exstk000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/845358614650a1624700/visuals/x23exst0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -1059,20 +1062,6 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/b3e7f1a2000000000t0a/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/b3e7f1a2000000000t0b/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
       "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/b3e7f1a2000000000t0c/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
@@ -1178,13 +1167,6 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/cpi23ma000000000l001/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
       "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/cpi23ma000000000t001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
@@ -1192,112 +1174,140 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23mabn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macmp000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magov000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23macp0000000000006/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magov000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magov000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magv0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magov000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magv0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magov000000000009/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magv0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23magv0000000000009/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malbl000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23manav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23maswk000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000004/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000005/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23malb0000000000006/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23mapv0000000000001/visual.json",
+      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+      "status": "PASS",
+      "check": "JSON schema",
+      "errors": []
+    },
+    {
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/b3e7f1a2c4d5e6f708192a/visuals/x23masw0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -1402,168 +1412,154 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prdom000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prdm0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prfoc000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prfc0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prhlt000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prhl0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prhlt000000000007/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlb0000000000006/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prlbl000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp10000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prnav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp10000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp10000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp20000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp20000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prp20000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prpro000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prprv000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000003/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000004/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrec000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/x23prrc0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -1682,126 +1678,119 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkban000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkbn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcon000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcd0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcon000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcd0000000000006/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcrd000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcd0000000000008/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcrd000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcrd000000000008/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkcn0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklbl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklbl000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklb0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklbl000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rklb0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmov000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmv0000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmov000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmov000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmv0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmov000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkmv0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rknav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkpv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rkprv000000000001/visual.json",
-      "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
-      "status": "PASS",
-      "check": "JSON schema",
-      "errors": []
-    },
-    {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rktrd000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/c4f21cceb79835b9c77e/visuals/x23rktr0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -1836,154 +1825,154 @@
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgban000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgbn0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000005/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000005/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000006/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000006/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcrd000000000007/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgcd0000000000007/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdat000000000000/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdm0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdat000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdt0000000000000/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdat000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdt0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdat000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdt0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdom000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgdt0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kghdr000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kghd0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglbl000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglb0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglbl000000000002/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglb0000000000002/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglbl000000000003/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglb0000000000003/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglbl000000000004/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kglb0000000000004/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgnat000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgnt0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgnav000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgpv0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgrdy000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgrd0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
       "errors": []
     },
     {
-      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgreg000000000001/visual.json",
+      "file": "PDC_KPI_Dashboard.Report/definition/pages/e2e87abe0a37b616f881/visuals/x23kgrg0000000000001/visual.json",
       "schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
       "status": "PASS",
       "check": "JSON schema",
@@ -2019,6 +2008,11 @@
     },
     {
       "file": "PDC_KPI_Dashboard.SemanticModel/diagramLayout.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "VISUAL_GEOMETRY_AUDIT.json",
       "status": "WARN",
       "check": "no $schema declared"
     },

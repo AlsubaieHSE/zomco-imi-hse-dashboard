@@ -9,7 +9,7 @@
 | 1 | Page folder byte-for-byte identical (SHA-256, every file) | **PASS** | 61 baseline files, 61 current; changed=none; added=none |
 | 2 | All visual X / Y / width / height / z unchanged | **PASS** | 60 visuals compared; moved/resized=none |
 | 3 | 49 measures bound by the page unchanged (expression, format, folder) | **PASS** | 49 bound measures checked |
-| 4 | No pre-existing measure changed (protects measures the bound ones call) | **PASS** | 129 pre-existing measures compared; changed=none; new measures added since baseline=47 (additive, unreferenced by the page) |
+| 4 | No pre-existing measure changed (protects measures the bound ones call) | **PASS** | 129 pre-existing measures compared; changed=none; new measures added since baseline=48 (additive, unreferenced by the page) |
 | 5 | Tables used by the page unchanged (columns, partitions, Power Query) | **PASS** | 11 tables vs be7db49: AccountabilityFramework, DimConsultant, DimKPI, DimOperationArea, DimProject, DimStatus, DimWeek, FactKPI, Fact_ConsultantSubmission, ReportConfig, ReportingWeek; modified=none |
 | 6 | Relationships unchanged | **PASS** | PDC_KPI_Dashboard.SemanticModel/definition/relationships.tmdl vs be7db49 |
 | 7 | Power Query expressions / pDataRoot unchanged | **PASS** | PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl vs be7db49 |

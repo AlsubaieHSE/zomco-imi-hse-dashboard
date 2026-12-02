@@ -3,9 +3,9 @@
   "name": "c4f21cce0000000000c4",
   "position": {
     "x": 484.5,
-    "y": 188,
+    "y": 148,
     "z": 1330,
-    "height": 76,
+    "height": 78,
     "width": 153.5,
     "tabOrder": 1330
   },
@@ -28,7 +28,7 @@
               },
               "queryRef": "Measure.Recurring Critical KPIs",
               "nativeQueryRef": "Recurring Critical KPIs",
-              "displayName": "Recurring (2+ wks)"
+              "displayName": "Recurring (2+ weeks)"
             }
           ]
         }

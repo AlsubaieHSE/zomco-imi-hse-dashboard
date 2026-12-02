@@ -3,11 +3,11 @@
   "name": "c4f21cce0000000000p1",
   "position": {
     "x": 12,
-    "y": 834,
-    "z": 2000,
+    "y": 796,
+    "z": 1600,
     "height": 320,
     "width": 1256,
-    "tabOrder": 2000
+    "tabOrder": 1600
   },
   "visual": {
     "visualType": "tableEx",
@@ -133,7 +133,7 @@
               },
               "queryRef": "Measure.Critical Streak (Weeks)",
               "nativeQueryRef": "Critical Streak (Weeks)",
-              "displayName": "Critical streak (wks)"
+              "displayName": "Critical streak (weeks)"
             },
             {
               "field": {

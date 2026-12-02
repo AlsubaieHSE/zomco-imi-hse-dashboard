@@ -1,0 +1,46 @@
+table ExecFocusPrompt
+	lineageTag: f244bba0-9bb8-4771-a927-12d5e1d00986
+
+	column Prompt_Order
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c480849b-c837-4428-a683-146f9b1cd210
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Prompt_Order]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Prompt_Topic
+		dataType: string
+		lineageTag: d3a354a8-e3e0-457a-b2c3-a7bf69cbc0dd
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Prompt_Topic]
+		sortByColumn: Prompt_Order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ExecFocusPrompt = calculated
+		mode: import
+		source =
+				
+				// V2.4: disconnected list of analytical-recommendation topics, so prompts render in a wrapping table
+				// instead of a single-line card. Text comes from [Focus Prompt]; topics with nothing to report are hidden.
+				DATATABLE(
+				"Prompt_Order", INTEGER,
+				"Prompt_Topic", STRING,
+				{
+				{1, "Management attention"},
+				{2, "Recurring critical KPIs"},
+				{3, "Persistent critical KPIs"},
+				{4, "Deterioration"},
+				{5, "Missing data"},
+				{6, "Assurance"}
+				}
+				)
+
+	annotation PBI_Id = b6826335291b407bab4c6e6d5bbeb4a7

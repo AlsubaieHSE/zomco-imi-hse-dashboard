@@ -3,11 +3,11 @@
   "name": "cpi23ma000000000t001",
   "position": {
     "x": 222,
-    "y": 138,
-    "z": 1210,
+    "y": 148,
+    "z": 1310,
     "height": 230,
     "width": 1046,
-    "tabOrder": 1210
+    "tabOrder": 1310
   },
   "visual": {
     "visualType": "tableEx",

@@ -1,6 +1,6 @@
 {
   "report": "PDC HSSE Control Tower - CPI v2.2 validation",
-  "generated_utc": "2026-12-01T11:04:42Z",
+  "generated_utc": "2026-12-02T09:16:22Z",
   "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
   "summary": {
     "PASS": 22,
@@ -30,7 +30,7 @@
       "test": "Every PBIR / platform JSON validates against its declared Microsoft JSON schema",
       "method": "static",
       "status": "PASS",
-      "evidence": "287 PASS, 0 FAIL, 12 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
+      "evidence": "284 PASS, 0 FAIL, 15 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
     },
     {
       "id": "S04",
@@ -46,7 +46,7 @@
       "test": "model.tmdl table refs <-> table files; sortByColumn and date-variation relationships resolve",
       "method": "static",
       "status": "PASS",
-      "evidence": "21 tables, 0 model/column issues"
+      "evidence": "22 tables, 0 model/column issues"
     },
     {
       "id": "S06",
@@ -78,7 +78,7 @@
       "test": "Every table / column / measure referenced by report visuals, filters and sorts exists",
       "method": "static",
       "status": "PASS",
-      "evidence": "495 field references checked, 0 unresolved"
+      "evidence": "497 field references checked, 0 unresolved"
     },
     {
       "id": "M02",
@@ -86,7 +86,7 @@
       "test": "Every DAX reference ([Measure], Table[Column]) resolves",
       "method": "static",
       "status": "PASS",
-      "evidence": "176 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
+      "evidence": "177 measures + calculated columns/tables scanned, 0 unresolved (table-constructor [Value] allowed)"
     },
     {
       "id": "M03",
@@ -134,7 +134,7 @@
       "test": "No existing measure removed or altered (expression and format)",
       "method": "static",
       "status": "PASS",
-      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=118"
+      "evidence": "baseline 58 measures: removed=0, expression changed=0, format changed=0; added=119"
     },
     {
       "id": "R02",

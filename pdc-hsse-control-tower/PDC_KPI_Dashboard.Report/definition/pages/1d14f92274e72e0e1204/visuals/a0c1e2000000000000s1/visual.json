@@ -101,7 +101,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Focus area (sections D-E)'"
+                  "Value": "'Focus area'"
                 }
               }
             },

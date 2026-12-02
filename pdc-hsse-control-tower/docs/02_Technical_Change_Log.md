@@ -1,5 +1,9 @@
 # 02 · Technical Change Log
 
+## V2.4 Executive Design Perfection
+
+See `TECHNICAL_CHANGE_LOG.md` (project root).
+
 ## V2.3 Executive Experience Upgrade (builds on v2.3 Portable, git `be7db49`)
 
 **Frozen:** Consultant Performance Intelligence, `pages/a91c7e26b53d405fb183`. All 61 files are byte-identical. See `CONSULTANT_PAGE_PROTECTION_REPORT.md`.

@@ -32,7 +32,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "COA  |  EOA  |  SOA  |  WOA - normalised comparison, trends, risk concentration and drill-down",
+                    "value": "COA, EOA, SOA, WOA - normalised comparison, trends and risk concentration  |  Release V2.4",
                     "textStyle": {
                       "fontWeight": "normal",
                       "fontSize": "10pt",

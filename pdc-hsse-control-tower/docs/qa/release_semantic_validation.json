@@ -159,7 +159,7 @@
       },
       "Measure": {
         "columns": 1,
-        "measures": 176
+        "measures": 177
       },
       "LocalDateTable_1b43e0ad-dd72-4c5b-8506-54ee3db9df25": {
         "columns": 7,
@@ -171,6 +171,10 @@
       },
       "DimKPI": {
         "columns": 26,
+        "measures": 0
+      },
+      "ExecFocusPrompt": {
+        "columns": 2,
         "measures": 0
       },
       "DateTableTemplate_cabaa1cb-ae90-438f-82c5-dd1dd261a63d": {
@@ -206,18 +210,18 @@
         "measures": 0
       }
     },
-    "measure_count": 176,
+    "measure_count": 177,
     "pages": 7,
     "visuals_per_page": {
-      "Operation Area Performance": 22,
+      "Operation Area Performance": 21,
       "Executive Overview": 44,
       "Consultant Performance Intelligence": 60,
-      "Model Assurance": 51,
-      "Project & Contractor Performance": 37,
-      "Risk & Exceptions": 33,
+      "Model Assurance": 52,
+      "Project & Contractor Performance": 35,
+      "Risk & Exceptions": 32,
       "KPI Governance & Readiness": 25
     },
-    "field_refs_checked": 495,
+    "field_refs_checked": 497,
     "bookmarks": 0
   }
 }

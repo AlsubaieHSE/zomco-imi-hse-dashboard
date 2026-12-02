@@ -1,4 +1,14 @@
-# PDC HSSE Control Tower — Power BI Project, V2.3 Executive Experience Upgrade
+# PDC HSSE Control Tower — Power BI Project, V2.4 Executive Design Perfection
+
+> **Open:** `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` from `PDC HSSE Control Tower V2.4 - Executive Design Perfection.zip`. The other pages show **"Release V2.4"** in their header subtitle.
+>
+> * **Consultant Performance Intelligence:** approved v2.2, verified unchanged; packaging is blocked if it changes (`CONSULTANT_RESTORATION_REPORT.md`).
+> * **Design system:** `DESIGN_SYSTEM.json`, `DESIGN_SYSTEM_GUIDELINES.md`.
+> * **QA:** `VISUAL_GEOMETRY_AUDIT.json`, `PAGE_BY_PAGE_VISUAL_QA.md`, `POWER_BI_DESKTOP_ACCEPTANCE_CHECKLIST.md`, `PDF_EXPORT_ACCEPTANCE_CHECKLIST.md`.
+> * **Changes:** `TECHNICAL_CHANGE_LOG.md`.
+> * Static validation only; this release has not been runtime-tested.
+
+## Previous: V2.3 Executive Experience Upgrade
 
 > **Open:** `Project\PDC KPI Dashboard.pbip` (inside the release ZIP, after extracting to `C:\`). Setup: `README_SETUP.md`. Test: `DESKTOP_ACCEPTANCE_CHECKLIST.md`.
 >

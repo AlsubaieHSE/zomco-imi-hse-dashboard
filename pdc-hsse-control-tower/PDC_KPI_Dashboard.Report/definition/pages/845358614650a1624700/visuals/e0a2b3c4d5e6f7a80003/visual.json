@@ -3,11 +3,11 @@
   "name": "e0a2b3c4d5e6f7a80003",
   "position": {
     "x": 12,
-    "y": 870,
-    "z": 2200,
-    "height": 300,
+    "y": 1006,
+    "z": 1900,
+    "height": 296,
     "width": 880,
-    "tabOrder": 2200
+    "tabOrder": 1900
   },
   "visual": {
     "visualType": "tableEx",

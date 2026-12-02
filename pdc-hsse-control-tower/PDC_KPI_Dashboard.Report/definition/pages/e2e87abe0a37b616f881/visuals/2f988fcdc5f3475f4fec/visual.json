@@ -3,11 +3,11 @@
   "name": "2f988fcdc5f3475f4fec",
   "position": {
     "x": 12,
-    "y": 624,
-    "z": 1900,
+    "y": 586,
+    "z": 1500,
     "height": 300,
     "width": 620,
-    "tabOrder": 1900
+    "tabOrder": 1500
   },
   "visual": {
     "visualType": "scatterChart",
@@ -173,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Performance map - rated KPIs only: achievement (x) vs weekly change (y); not-rated KPIs have no point'"
+                  "Value": "'Performance map - rated KPIs: achievement (x) vs weekly change (y); not-rated KPIs have no point'"
                 }
               }
             },
