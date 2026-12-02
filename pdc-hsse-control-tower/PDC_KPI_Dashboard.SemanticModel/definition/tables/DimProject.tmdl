@@ -78,31 +78,169 @@ table DimProject
 
 		annotation SummarizationSetBy = Automatic
 
+	column Department_Code
+		dataType: string
+		lineageTag: 2fca323c-2006-4e7e-a598-40c23a32edb3
+		summarizeBy: none
+		sourceColumn: Department_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Department_Short_Name
+		dataType: string
+		lineageTag: 94870b94-0ade-40e4-a038-98d800a78726
+		summarizeBy: none
+		sourceColumn: Department_Short_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Operation_Area_Name
+		dataType: string
+		lineageTag: 68b5739f-919c-4e15-a9ee-5a84136eb29d
+		summarizeBy: none
+		sourceColumn: Operation_Area_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_ID
+		dataType: string
+		lineageTag: da295f65-876e-454f-abb0-8acb8f31f18a
+		summarizeBy: none
+		sourceColumn: Contractor_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Full_Name
+		dataType: string
+		lineageTag: 4b44b088-8d73-4dd0-8077-9eac046ad756
+		summarizeBy: none
+		sourceColumn: Contractor_Full_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Short_Name
+		dataType: string
+		lineageTag: ba939f97-30cf-497b-9344-7ce9b88ac542
+		summarizeBy: none
+		sourceColumn: Contractor_Short_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Entity_Source_Type
+		dataType: string
+		isHidden
+		lineageTag: 854972b5-3214-48cd-9981-286c245d86d9
+		summarizeBy: none
+		sourceColumn: Contractor_Entity_Source_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Binding_Method
+		dataType: string
+		isHidden
+		lineageTag: ec6ba797-538c-4dac-b460-22d1c189fb73
+		summarizeBy: none
+		sourceColumn: Contractor_Binding_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Short_Name
+		dataType: string
+		lineageTag: d687f28a-937d-4c06-a047-01dfdda9af42
+		summarizeBy: none
+		sourceColumn: Project_Short_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Site_Location
+		dataType: string
+		lineageTag: 89f245bd-1996-4a29-838d-a434f44b475b
+		summarizeBy: none
+		sourceColumn: Site_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Type
+		dataType: string
+		lineageTag: 2ffd0b1b-6197-4c6d-8602-af436b9ec4c2
+		summarizeBy: none
+		sourceColumn: Project_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Voltage_Level
+		dataType: string
+		lineageTag: 5a19b9ee-27ce-4b6a-bd49-39b3dc3cf1d3
+		summarizeBy: none
+		sourceColumn: Voltage_Level
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Status
+		dataType: string
+		lineageTag: 45ba1f1f-7a3e-49f8-b319-537de1854b2d
+		summarizeBy: none
+		sourceColumn: Project_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Entity_Source_Type
+		dataType: string
+		isHidden
+		lineageTag: 1217dae6-ffc9-4a80-b4d8-ef08342afd17
+		summarizeBy: none
+		sourceColumn: Project_Entity_Source_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Binding_Method
+		dataType: string
+		isHidden
+		lineageTag: 44e081b0-d5bd-465b-8a41-6ff947f2395c
+		summarizeBy: none
+		sourceColumn: Project_Binding_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 7253adbe-6b19-443b-934b-e585492525e0
+		summarizeBy: none
+		sourceColumn: Project_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 5fce02ea-6d7b-4b0b-a85f-fbaeeebd0c51
+		summarizeBy: none
+		sourceColumn: Contractor_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimProject = m
 		mode: import
 		source =
 				let
-				    // CPI v2.2 hardening (backward compatible):
-				    // v2.1 used Table.Distinct on (Contract_No, Project_Name, Operating_Area), which
-				    // creates duplicate Contract_No keys - and a failed refresh - as soon as any
-				    // contract carries two spellings. One row per Contract_No is now guaranteed;
-				    // variants are COUNTED (Attribute_Variant_Count) for data-quality review,
-				    // never silently resolved into a new identity.
+				    // V2.4.1 ENTITY NORMALIZATION - one row per Contract_No (key unchanged). Operation Area and Department
+				    // ASSIGNMENTS are taken from the export exactly as before; only display names come from the governed master.
+				    // Project name: frozen row in projects_master.csv if present, otherwise the next free slot of
+				    // project_name_catalogue.csv for the contract's Operation Area x Department, ranked by Contract_No.
 				    Source = FactData_Raw,
-				    Selected = Table.SelectColumns(
-				        Source,
-				        {"Contract_No", "Project_Name", "Operating_Area", "Department", "Contractor_Name", "Consultant_ID"},
-				        MissingField.UseNull
-				    ),
+				    WithSourceId = if Table.HasColumns(Source, "Contractor_ID") then Table.RenameColumns(Source, {{"Contractor_ID", "Source_Contractor_ID"}}) else Table.AddColumn(Source, "Source_Contractor_ID", each null, type nullable text),
+				    Selected = Table.SelectColumns(WithSourceId, {"Contract_No", "Project_Name", "Operating_Area", "Department", "Contractor_Name", "Source_Contractor_ID", "Consultant_ID"}, MissingField.UseNull),
 				    NonBlankKey = Table.SelectRows(Selected, each [Contract_No] <> null and Text.Trim([Contract_No]) <> ""),
 				    Grouped = Table.Group(
 				        NonBlankKey,
 				        {"Contract_No"},
 				        {
-				            {"Project_Name", each List.Min(List.RemoveNulls([Project_Name])), type nullable text},
+				            {"Project_Name_Source", each List.Min(List.RemoveNulls([Project_Name])), type nullable text},
 				            {"Operating_Area", each List.Min(List.RemoveNulls([Operating_Area])), type nullable text},
-				            {"Department", each List.Min(List.RemoveNulls([Department])), type nullable text},
-				            {"Contractor_Name", each List.Min(List.RemoveNulls([Contractor_Name])), type nullable text},
+				            {"Department_Code", each List.Min(List.RemoveNulls([Department])), type nullable text},
+				            {"Contractor_Name_Source", each List.Min(List.RemoveNulls([Contractor_Name])), type nullable text},
+				            {"Source_Contractor_ID", each List.Min(List.RemoveNulls([Source_Contractor_ID])), type any},
 				            {"Primary_Consultant_ID", each List.Min(List.RemoveNulls([Consultant_ID])), type nullable text},
 				            {"Consultant_Assignment_Count", each List.Count(List.Distinct(List.RemoveNulls([Consultant_ID]))), Int64.Type},
 				            {
@@ -117,15 +255,62 @@ table DimProject
 				            }
 				        }
 				    ),
-				    // A Contract_No appearing in a consultant workbook is NOT proof of a verified contract.
-				    AddedVerification = Table.AddColumn(
-				        Grouped,
-				        "Project_Verification_Status",
-				        each "Not verified - consultant Data_Export only",
-				        type text
-				    )
+				    Contracts = Table.Buffer(Grouped),
+				    WithContractKey = Table.AddColumn(Contracts, "Contract_Key", each Text.Trim([Contract_No]), type text),
+				    WithAreaKey = Table.AddColumn(WithContractKey, "Area_Key", each Text.Upper(Text.Trim(if [Operating_Area] = null then "" else [Operating_Area])), type text),
+				    WithKeys = Table.AddColumn(WithAreaKey, "Dept_Key", each Text.Upper(Text.Trim(if [Department_Code] = null then "" else [Department_Code])), type text),
+				    // 1) frozen bindings
+				    Frozen = Entity_Projects_Raw,
+				    FrozenNames = List.Buffer(List.RemoveNulls(Frozen[Project_Name])),
+				    FrozenJoined = Table.NestedJoin(WithKeys, {"Contract_Key"}, Frozen, {"Contract_Key"}, "FrozenProject", JoinKind.LeftOuter),
+				    Flagged = Table.AddColumn(FrozenJoined, "Is_Frozen", each not Table.IsEmpty([FrozenProject]), type logical),
+				    FrozenRows = Table.ExpandTableColumn(Table.SelectRows(Flagged, each [Is_Frozen]), "FrozenProject",
+				        {"Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Entity_Source_Type"},
+				        {"Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Project_Entity_Source_Type"}),
+				    FrozenDone = Table.AddColumn(FrozenRows, "Project_Binding_Method", each "Frozen: projects_master.csv", type text),
+				    // 2) catalogue binding for every other contract (deterministic: rank by Contract_No within Operation Area x Department)
+				    Catalogue = Entity_ProjectCatalogue_Raw,
+				    CatalogueDepts = List.Buffer(List.Distinct(Catalogue[Dept_Key])),
+				    OpenRows = Table.RemoveColumns(Table.SelectRows(Flagged, each not [Is_Frozen]), {"FrozenProject"}),
+				    WithGroup = Table.AddColumn(OpenRows, "Group_Dept_Key", each if List.Contains(CatalogueDepts, [Dept_Key]) then [Dept_Key] else "*", type text),
+				    RankedGroups = Table.Group(WithGroup, {"Area_Key", "Group_Dept_Key"}, {{"Rows", each Table.AddIndexColumn(Table.Sort(_, {{"Contract_Key", Order.Ascending}}), "Slot", 1, 1, Int64.Type), type table}}),
+				    Ranked = if Table.IsEmpty(RankedGroups) then Table.AddColumn(WithGroup, "Slot", each null, Int64.Type) else Table.Combine(RankedGroups[Rows]),
+				    CatalogueFree = Table.SelectRows(Catalogue, each not List.Contains(FrozenNames, [Project_Name])),
+				    CatalogueGroups = Table.Group(CatalogueFree, {"Area_Key", "Dept_Key"}, {{"Rows", each Table.AddIndexColumn(Table.Sort(_, {{"Slot", Order.Ascending}}), "Free_Slot", 1, 1, Int64.Type), type table}}),
+				    CatalogueIndexed = if Table.IsEmpty(CatalogueGroups) then Table.AddColumn(CatalogueFree, "Free_Slot", each null, Int64.Type) else Table.Combine(CatalogueGroups[Rows]),
+				    BoundJoined = Table.NestedJoin(Ranked, {"Area_Key", "Group_Dept_Key", "Slot"}, CatalogueIndexed, {"Area_Key", "Dept_Key", "Free_Slot"}, "CatalogueProject", JoinKind.LeftOuter),
+				    BoundRows = Table.ExpandTableColumn(BoundJoined, "CatalogueProject",
+				        {"Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Entity_Source_Type"},
+				        {"Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Entity_Source_Type"}),
+				    BoundStatus = Table.AddColumn(BoundRows, "Project_Status", each null, type nullable text),
+				    BoundDone = Table.AddColumn(BoundStatus, "Project_Binding_Method", each
+				        if [Project_Name] = null then "UNBOUND - no catalogue slot for " & [Area_Key] & " / " & [Group_Dept_Key]
+				        else "Catalogue: " & [Area_Key] & " / " & [Group_Dept_Key] & " slot " & Text.From([Slot]),
+				        type text),
+				    Projects = Table.Combine({Table.RemoveColumns(FrozenDone, {"Is_Frozen"}), Table.RemoveColumns(BoundDone, {"Is_Frozen", "Group_Dept_Key", "Slot"})}),
+				    NameFinal = Table.AddColumn(Projects, "Project_Name_V", each [Project_Name] ?? ("Unbound project " & [Contract_No]), type text),
+				    ShortFinal = Table.AddColumn(NameFinal, "Project_Short_Name_V", each [Project_Short_Name] ?? [Project_Name_V], type text),
+				    StatusFinal = Table.AddColumn(ShortFinal, "Project_Status_V", each [Project_Status] ?? "Not in source", type text),
+				    Named = Table.RenameColumns(
+				        Table.RemoveColumns(StatusFinal, {"Project_Name", "Project_Short_Name", "Project_Status"}),
+				        {{"Project_Name_V", "Project_Name"}, {"Project_Short_Name_V", "Project_Short_Name"}, {"Project_Status_V", "Project_Status"}}),
+				    // 3) contractor, department and Operation Area names (governed; IDs and codes preserved)
+				    WithContractor = fnNormalizeContractors(Named),
+				    WithDepartment = fnNormalizeDepartments(WithContractor),
+				    AreaJoined = Table.NestedJoin(WithDepartment, {"Area_Key"}, Entity_OperationAreas_Raw, {"Area_Key"}, "AreaMaster", JoinKind.LeftOuter),
+				    AreaExpanded = Table.ExpandTableColumn(AreaJoined, "AreaMaster", {"Operation_Area_Name"}, {"M_Area_Name"}),
+				    AreaNamed = Table.AddColumn(AreaExpanded, "Operation_Area_Name", each if [Operating_Area] = null then null else [M_Area_Name] ?? [Operating_Area], type nullable text),
+				    Verified = Table.AddColumn(AreaNamed, "Project_Verification_Status", each "Illustrative name (entity master) - not a verified contract", type text),
+				    Final = Table.SelectColumns(Verified, {
+				        "Contract_No", "Project_Name", "Operating_Area", "Department", "Contractor_Name", "Primary_Consultant_ID",
+				        "Consultant_Assignment_Count", "Attribute_Variant_Count", "Project_Verification_Status",
+				        "Department_Code", "Department_Short_Name", "Operation_Area_Name", "Contractor_ID", "Contractor_Full_Name",
+				        "Contractor_Short_Name", "Contractor_Entity_Source_Type", "Contractor_Binding_Method", "Project_Short_Name",
+				        "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Project_Entity_Source_Type",
+				        "Project_Binding_Method", "Project_Name_Source", "Contractor_Name_Source"}),
+				    Unique = Table.Distinct(Final, {"Contract_No"})
 				in
-				    AddedVerification
+				    Unique
 
 	annotation PBI_NavigationStepName = Navigation
 

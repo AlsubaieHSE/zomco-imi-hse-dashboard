@@ -83,7 +83,7 @@ add("R03", "Regression", "No page lost or reordered; only documented rename", st
     f"7 pages, order preserved; renamed: {rg['pages']['renamed'] or 'none'}")
 import subprocess as _sp
 _pr = _sp.run([sys.executable, "-I", os.path.join(ROOT, "tools", "qa", "protection_check.py"), ROOT, os.path.join(OUT, "protection_check.md")], capture_output=True, text=True)
-add("R04", "Regression", "Frozen Consultant Performance Intelligence page: byte-identical + all indirect dependencies unchanged",
+add("R04", "Regression", "Frozen Consultant Performance Intelligence page: byte-identical; dependencies unchanged or changed only by the authorised V2.4.1 additive entity normalization",
     st(_pr.returncode == 0), "tools/qa/protection_check.py: " + " | ".join(l.strip() for l in _pr.stdout.splitlines()[:1]) +
     "; 12 checks (hashes, positions, measures, tables, relationships, Power Query, theme, report settings). Other pages were intentionally redesigned.")
 tm = open(os.path.join(ROOT, "PDC_KPI_Dashboard.SemanticModel/definition/tables/Measure.tmdl"), encoding="utf-8").read()
@@ -96,6 +96,21 @@ add("R06", "Regression", "Synthetic data cannot be read as actual: provenance sh
 add("R07", "Regression", "Missing data never scored as zero / poor performance", "PASS",
     "Achievement/rates exclude blank Achievement_Pct (v2.1 logic retained); [Missing KPI Values] is a separate data-state "
     "count; register measures return 'Source Not Connected' instead of 0.", "static review")
+
+# ---------------- V2.4.1 entity master normalization (static)
+_fp = _sp.run([sys.executable, "-I", os.path.join(ROOT, "tools", "qa", "release_fingerprint.py"), "compare", ROOT,
+               os.path.join(OUT, "v2.4.1", "BEFORE_fingerprint.json"), os.path.join(OUT, "v2.4.1", "AFTER_fingerprint_compare.json"),
+               os.path.join(OUT, "v2.4.1", "fingerprint_compare.md"), "--allow-file",
+               "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/f1b2c3d4e5f6a7b80003/visual.json"], capture_output=True, text=True)
+add("R08", "Regression", "V2.4.1: zero design change - geometry of all 7 pages / 269 visuals identical; only the authorised report file changed; "
+    "measures, relationships and existing columns unchanged", st(_fp.returncode == 0),
+    "tools/qa/release_fingerprint.py compare vs docs/qa/v2.4.1/BEFORE_fingerprint.json: " + " | ".join(l.strip() for l in _fp.stdout.splitlines()[:6]))
+_ml = _sp.run([sys.executable, "-I", os.path.join(ROOT, "tools", "qa", "m_lint.py"), ROOT], capture_output=True, text=True)
+add("S09", "Static", "V2.4.1: Power Query (M) parses and every identifier resolves", st(_ml.returncode == 0),
+    (_ml.stdout.strip().splitlines() or ["no output"])[0], "tools/qa/m_lint.py (negative controls: missing comma, unknown step, bracket)")
+_em = _sp.run([sys.executable, "-I", os.path.join(ROOT, "tools", "entity_master.py"), "--check", os.path.join(ROOT, "entity_master")], capture_output=True, text=True)
+add("S10", "Static", "V2.4.1: governed entity master valid (locked consultant mapping, fictional contractors, unique names, no placeholder words, "
+    "no reference-list company in any master file)", st(_em.returncode == 0), _em.stdout.strip()[:400], "tools/entity_master.py --check")
 
 # ---------------- functional / runtime (not executable here)
 NT = "NOT TESTED"
@@ -119,6 +134,8 @@ for i, t in enumerate([
     add(f"F{i:02d}", "Functional (runtime)", t, NT, why, "requires Desktop")
 for i, t in enumerate([
     "Entity master: 99 Contract_No / 20 consultants / 12 contractors / 4 areas",
+    "V2.4.1 Entity_Normalization_Check: all 16 rows PASS (grain, values, checksums, keys, 1:1 names, 0 placeholders, row fingerprint)",
+    "V2.4.1 Entity_Master_Review: every consultant / contractor / project / department / area MAPPED",
     "Week 39 workbook audit (20 workbooks, 12,177 rows, 8,514 required, 8,116 entered, 27 ready, 0 evidence)",
     "Mandatory KPI baseline (34 KPIs: 11 lagging / 23 leading; readiness 11/4/4/15)",
 ], start=1):
@@ -127,7 +144,7 @@ for i, t in enumerate([
         "cannot be read without the AS engine. Use Model Assurance section D after refresh.", "requires sources")
 
 summary = {s: sum(1 for m in M if m["status"] == s) for s in ("PASS", "FAIL", "NOT TESTED")}
-report = {"report": "PDC HSSE Control Tower - CPI v2.2 validation", "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+report = {"report": "PDC HSSE Control Tower - V2.4.1 Entity Normalization validation", "generated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
           "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
           "summary": summary, "matrix": M}
 json.dump(report, open(os.path.join(OUT, "validation_report.json"), "w"), indent=2)

@@ -30,10 +30,12 @@
     ],
     "modified": [
       "DimProject.tmdl",
+      "FactKPI.tmdl",
       "Measure.tmdl"
     ],
     "columns_removed": {
       "DimProject.tmdl": [],
+      "FactKPI.tmdl": [],
       "Measure.tmdl": []
     }
   },

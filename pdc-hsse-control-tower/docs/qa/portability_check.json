@@ -11,8 +11,15 @@
   "pDataRoot_is_parameter": true,
   "pDataRoot_default": "C:\\PDC_HSSE\\Data",
   "path_configuration": {
-    "FilePath_Consultant_Master": "DataRoot & \"\\source\\Master\\Consultant_Master.csv\"",
+    "FilePath_Contractor_Source_Map": "FolderPath_EntityMaster & \"\\contractor_source_map.csv\"",
+    "FilePath_Operation_Area_Master": "FolderPath_EntityMaster & \"\\operation_areas_master.csv\"",
+    "FilePath_Consultant_Master": "FolderPath_EntityMaster & \"\\consultants_master.csv\"",
+    "FilePath_Contractor_Master": "FolderPath_EntityMaster & \"\\contractors_master.csv\"",
+    "FilePath_Project_Catalogue": "FolderPath_EntityMaster & \"\\project_name_catalogue.csv\"",
+    "FilePath_Department_Master": "FolderPath_EntityMaster & \"\\departments_master.csv\"",
     "FilePath_KPI_Governance": "DataRoot & \"\\documentation\\KPI_Direction_Change_Log.xlsx\"",
+    "FolderPath_EntityMaster": "DataRoot & \"\\master\"",
+    "FilePath_Project_Master": "FolderPath_EntityMaster & \"\\projects_master.csv\"",
     "FolderPath_Consultants": "DataRoot & \"\\source\\Consultants\"",
     "FilePath_KPI_Master": "DataRoot & \"\\source\\PDC_KPI_Dashboard_DEMO.xlsx\"",
     "FilePath_Fact_Data": "DataRoot & \"\\source\\PDC_Procedure_16_PowerBI_Project_Source_DEMO.xlsx\"",
@@ -31,12 +38,78 @@
       "path_literals": []
     },
     {
-      "query": "Consultant_Master_Raw",
+      "query": "Entity_Consultants_Raw",
       "functions": [
         "File.Contents"
       ],
       "direct_refs": [
         "FilePath_Consultant_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_ContractorSourceMap_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Contractor_Source_Map"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_Contractors_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Contractor_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_Departments_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Department_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_OperationAreas_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Operation_Area_Master"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_ProjectCatalogue_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Project_Catalogue"
+      ],
+      "reaches_pDataRoot": true,
+      "path_literals": []
+    },
+    {
+      "query": "Entity_Projects_Raw",
+      "functions": [
+        "File.Contents"
+      ],
+      "direct_refs": [
+        "FilePath_Project_Master"
       ],
       "reaches_pDataRoot": true,
       "path_literals": []
@@ -95,9 +168,15 @@
       "direct_refs": [
         "DataRoot",
         "FilePath_Consultant_Master",
+        "FilePath_Contractor_Master",
+        "FilePath_Contractor_Source_Map",
+        "FilePath_Department_Master",
         "FilePath_Fact_Data",
         "FilePath_KPI_Governance",
         "FilePath_KPI_Master",
+        "FilePath_Operation_Area_Master",
+        "FilePath_Project_Catalogue",
+        "FilePath_Project_Master",
         "FolderPath_Consultants"
       ],
       "reaches_pDataRoot": true,

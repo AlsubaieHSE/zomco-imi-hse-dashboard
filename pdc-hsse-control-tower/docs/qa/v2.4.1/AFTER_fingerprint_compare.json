@@ -1,0 +1,66 @@
+{
+ "status": "PASS",
+ "checks": [
+  {
+   "check": "Visual geometry identical on ALL pages (x, y, width, height, z, tab order, type; page canvas)",
+   "status": "PASS",
+   "evidence": "7 pages, 269 visuals compared; differences: none"
+  },
+  {
+   "check": "Report files: only the documented, authorised files changed",
+   "status": "PASS",
+   "evidence": "281 files compared; changed: ['PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/f1b2c3d4e5f6a7b80003/visual.json']; unauthorised: none"
+  },
+  {
+   "check": "All existing measures unchanged (expression, format, folder)",
+   "status": "PASS",
+   "evidence": "177 measures compared; changed: none; added: none"
+  },
+  {
+   "check": "Relationships unchanged",
+   "status": "PASS",
+   "evidence": "16 compared; removed none; added none"
+  },
+  {
+   "check": "No existing column removed or retyped",
+   "status": "PASS",
+   "evidence": "removed: none; retyped: none"
+  }
+ ],
+ "geometry_differences": [],
+ "report_files_changed": [
+  "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/f1b2c3d4e5f6a7b80003/visual.json"
+ ],
+ "authorised_changes": [
+  "PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/f1b2c3d4e5f6a7b80003/visual.json"
+ ],
+ "measures_added": [],
+ "columns_added": [
+  "DimConsultant[Consultant_Display_Name]",
+  "DimConsultant[Consultant_Short_Name]",
+  "DimConsultant[Consultant_Name_Source]",
+  "DimConsultant[Entity_Source_Type]",
+  "DimProject[Department_Code]",
+  "DimProject[Department_Short_Name]",
+  "DimProject[Operation_Area_Name]",
+  "DimProject[Contractor_ID]",
+  "DimProject[Contractor_Full_Name]",
+  "DimProject[Contractor_Short_Name]",
+  "DimProject[Contractor_Entity_Source_Type]",
+  "DimProject[Contractor_Binding_Method]",
+  "DimProject[Project_Short_Name]",
+  "DimProject[Site_Location]",
+  "DimProject[Project_Type]",
+  "DimProject[Voltage_Level]",
+  "DimProject[Project_Status]",
+  "DimProject[Project_Entity_Source_Type]",
+  "DimProject[Project_Binding_Method]",
+  "DimProject[Project_Name_Source]",
+  "DimProject[Contractor_Name_Source]",
+  "FactKPI[Department_Code]",
+  "FactKPI[Contractor_ID]",
+  "FactKPI[Consultant_Name_Source]",
+  "FactKPI[Project_Name_Source]",
+  "FactKPI[Contractor_Name_Source]"
+ ]
+}

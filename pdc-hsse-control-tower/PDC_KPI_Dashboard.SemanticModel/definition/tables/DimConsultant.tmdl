@@ -60,60 +60,84 @@ table DimConsultant
 
 		annotation SummarizationSetBy = Automatic
 
+	column Consultant_Display_Name
+		dataType: string
+		lineageTag: 7c22e2e3-4c7d-4628-84e7-b969f3cb8fae
+		summarizeBy: none
+		sourceColumn: Consultant_Display_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Short_Name
+		dataType: string
+		lineageTag: 08c2fd57-a1e0-402e-8dac-e835b575b07d
+		summarizeBy: none
+		sourceColumn: Consultant_Short_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 5d45ed20-3df4-4f09-a212-bf2ab17fd5bd
+		summarizeBy: none
+		sourceColumn: Consultant_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entity_Source_Type
+		dataType: string
+		isHidden
+		lineageTag: a467a178-83d2-498e-943e-7596cd4ed4f2
+		summarizeBy: none
+		sourceColumn: Entity_Source_Type
+
+		annotation SummarizationSetBy = Automatic
+
 	partition DimConsultant = m
 		mode: import
 		source =
 				let
-				    // CPI v2.2: conformed dimension for the INDIVIDUAL consultant (a person, not a firm).
-				    // Key = Consultant_ID (stable technical key from the consultant Data_Export).
-				    // Display = Consultant_Name. Company is supplementary and is taken ONLY from
-				    // the optional governed master (or a Consultant_Company column if the export
-				    // ever carries one) - it is never inferred.
+				    // V2.4.1 ENTITY NORMALIZATION - a consultant is an INDIVIDUAL PERSON. Names come only from consultants_master.csv by
+				    // Consultant_ID (key and consultant-to-project assignments unchanged). Company only from the master (never inferred).
 				    Source = FactData_Raw,
-				    Selected = Table.SelectColumns(Source, {"Consultant_ID", "Consultant_Name", "Consultant_Company"}, MissingField.UseNull),
+				    Selected = Table.SelectColumns(Source, {"Consultant_ID", "Consultant_Name"}, MissingField.UseNull),
 				    NonBlankKey = Table.SelectRows(Selected, each [Consultant_ID] <> null and Text.Trim([Consultant_ID]) <> ""),
 				    Grouped = Table.Group(
 				        NonBlankKey,
 				        {"Consultant_ID"},
 				        {
-				            {"Consultant_Name", each List.Min(List.RemoveNulls([Consultant_Name])), type nullable text},
-				            {"Consultant_Name_Variants", each List.Count(List.Distinct(List.RemoveNulls([Consultant_Name]))), Int64.Type},
-				            {"Consultant_Company_Export", each List.Min(List.RemoveNulls([Consultant_Company])), type nullable text}
+				            {"Consultant_Name_Source", each List.Min(List.RemoveNulls([Consultant_Name])), type nullable text},
+				            {"Consultant_Name_Variants", each List.Count(List.Distinct(List.RemoveNulls([Consultant_Name]))), Int64.Type}
 				        }
 				    ),
-				    MergedMaster = Table.NestedJoin(Grouped, {"Consultant_ID"}, Consultant_Master_Raw, {"Consultant_ID"}, "Master", JoinKind.LeftOuter),
-				    ExpandedMaster = Table.ExpandTableColumn(
-				        MergedMaster,
-				        "Master",
-				        {"Consultant_Name_Master", "Consultant_Company", "Identity_Verification_Status"},
-				        {"Consultant_Name_Master", "Consultant_Company_Master", "Identity_Verification_Status_Master"}
-				    ),
-				    AddedCompany = Table.AddColumn(ExpandedMaster, "Consultant_Company", each [Consultant_Company_Master] ?? [Consultant_Company_Export], type nullable text),
-				    AddedProvenance = Table.AddColumn(
-				        AddedCompany,
-				        "Identity_Provenance",
-				        each if [Consultant_Name_Master] <> null then "Entity Master" else "Data_Export (unverified)",
-				        type text
-				    ),
-				    AddedVerification = Table.AddColumn(
-				        AddedProvenance,
-				        "Identity_Verification_Status",
-				        each [Identity_Verification_Status_Master] ?? "Not verified",
-				        type text
-				    ),
-				    AddedNameCheck = Table.AddColumn(
-				        AddedVerification,
-				        "Master_Name_Check",
-				        each
-				            if [Consultant_Name_Master] = null then "NO_MASTER_RECORD"
-				            else if Text.Lower(Text.Trim([Consultant_Name_Master])) = Text.Lower(Text.Trim([Consultant_Name] ?? "")) then "MATCH"
+				    Keyed = Table.AddColumn(Grouped, "Consultant_Key", each Text.Upper(Text.Trim([Consultant_ID])), type text),
+				    MasterJoined = Table.NestedJoin(Keyed, {"Consultant_Key"}, Entity_Consultants_Raw, {"Consultant_Key"}, "ConsultantMaster", JoinKind.LeftOuter),
+				    MasterExpanded = Table.ExpandTableColumn(MasterJoined, "ConsultantMaster",
+				        {"Consultant_Name", "Consultant_Display_Name", "Consultant_Short_Name", "Consultant_Company", "Entity_Source_Type", "Identity_Verification_Status"},
+				        {"M_Name", "M_Display", "M_Short", "M_Company", "M_Source_Type", "M_Verification"}),
+				    HasMaster = Table.AddColumn(MasterExpanded, "Has_Master", each [M_Name] <> null, type logical),
+				    Named = Table.AddColumn(HasMaster, "Consultant_Name", each [M_Name] ?? ([Consultant_ID] & " - not in entity master"), type text),
+				    Display = Table.AddColumn(Named, "Consultant_Display_Name", each [M_Display] ?? [Consultant_Name], type text),
+				    Short = Table.AddColumn(Display, "Consultant_Short_Name", each [M_Short] ?? [Consultant_Name], type text),
+				    Company = Table.AddColumn(Short, "Consultant_Company", each [M_Company], type nullable text),
+				    Provenance = Table.AddColumn(Company, "Identity_Provenance", each if [Has_Master] then "Entity master - illustrative display mapping" else "Not in entity master", type text),
+				    Verification = Table.AddColumn(Provenance, "Identity_Verification_Status", each [M_Verification] ?? "Not verified", type text),
+				    SourceType = Table.AddColumn(Verification, "Entity_Source_Type", each [M_Source_Type] ?? "Not in entity master", type text),
+				    // MISMATCH now means a REAL exported name that differs from the master; replaced placeholders are reported separately.
+				    NameCheck = Table.AddColumn(SourceType, "Master_Name_Check", each
+				        let
+				            src = Text.Lower(Text.Trim([Consultant_Name_Source] ?? "")),
+				            placeholder = List.AnyTrue(List.Transform({"demo", "test", "sample", "placeholder", "dummy"}, (w) => Text.Contains(src, w)))
+				        in
+				            if not [Has_Master] then "NO_MASTER_RECORD"
+				            else if src = "" or src = Text.Lower([M_Name]) then "MATCH"
+				            else if placeholder then "REPLACED_PLACEHOLDER"
 				            else "MISMATCH",
-				        type text
-				    ),
-				    Final = Table.SelectColumns(
-				        AddedNameCheck,
-				        {"Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Provenance", "Identity_Verification_Status", "Master_Name_Check", "Consultant_Name_Variants"}
-				    )
+				        type text),
+				    Final = Table.SelectColumns(NameCheck, {"Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Provenance",
+				        "Identity_Verification_Status", "Master_Name_Check", "Consultant_Name_Variants", "Consultant_Display_Name",
+				        "Consultant_Short_Name", "Consultant_Name_Source", "Entity_Source_Type"})
 				in
 				    Final
 

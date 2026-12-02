@@ -1,0 +1,5 @@
+Operation_Area_Code,Operation_Area_Name,Operation_Area_Short_Name,Entity_Source_Type
+COA,Central Operation Area,Central,Governed display label - technical code preserved
+EOA,Eastern Operation Area,Eastern,Governed display label - technical code preserved
+SOA,Southern Operation Area,Southern,Governed display label - technical code preserved
+WOA,Western Operation Area,Western,Governed display label - technical code preserved

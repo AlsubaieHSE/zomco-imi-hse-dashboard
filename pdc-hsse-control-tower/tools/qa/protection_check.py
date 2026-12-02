@@ -49,13 +49,48 @@ def git_show(path):
     return r.stdout if r.returncode == 0 else None
 tabs = sorted({c.split(".")[0] for c in dep["referenced_columns"]} | {"FactKPI", "DimWeek", "DimKPI", "DimStatus", "DimConsultant", "DimProject",
                                                                      "DimOperationArea", "Fact_ConsultantSubmission", "ReportConfig", "ReportingWeek"})
-mod = []
+# V2.4.1 ENTITY MASTER NORMALIZATION (owner-authorised, data level only): the names the page SHOWS now come from the governed
+# entity master. Authorised tables may change ADDITIVELY only - every pre-existing column block (name, dataType, sourceColumn,
+# formatting, lineage) must be byte-identical; every other table must be byte-identical to the approved state.
+AUTHORISED_TABLES = {"DimConsultant": "V2.4.1 consultant names from consultants_master.csv",
+                     "DimProject": "V2.4.1 project / contractor / department names from the entity master",
+                     "FactKPI": "V2.4.1 reads FactData_Normalized (display names only; grain and values unchanged)"}
+AUTHORISED_EXPRESSIONS = {"FilePath_Consultant_Master", "Consultant_Master_Raw", "FolderPath_EntityMaster", "FilePath_Contractor_Master",
+                          "FilePath_Contractor_Source_Map", "FilePath_Project_Catalogue", "FilePath_Project_Master", "FilePath_Department_Master",
+                          "FilePath_Operation_Area_Master", "Entity_Consultants_Raw", "Entity_Contractors_Raw", "Entity_ContractorSourceMap_Raw",
+                          "Entity_Departments_Raw", "Entity_OperationAreas_Raw", "Entity_ProjectCatalogue_Raw", "Entity_Projects_Raw",
+                          "fnNormalizeContractors", "fnNormalizeDepartments", "FactData_Normalized", "Entity_Project_Master",
+                          "Entity_Master_Review", "Entity_Normalization_Check"}
+def col_blocks(b):
+    t = b.decode("utf-8").replace("\r\n", "\n")
+    return {m.group(1): m.group(0).rstrip() for m in re.finditer(
+        r"\n\tcolumn ('(?:[^']|'')+'|[^\s=]+)(.*?)(?=\n\t(?:column|measure|partition|hierarchy|annotation)\b|\Z)", t, re.S)}
+def expr_blocks(b):
+    t = b.decode("utf-8").replace("\r\n", "\n")
+    return {m.group(1): m.group(0).rstrip() for m in re.finditer(r"(?m)^expression (\S+) =(.*?)(?=^expression |\Z)", t, re.S)}
+mod, additive, bad_tab = [], [], []
 for t in tabs:
     p = f"PDC_KPI_Dashboard.SemanticModel/definition/tables/{t}.tmdl"
-    if open(os.path.join(root, p), "rb").read() != git_show(p): mod.append(t)
-add("Tables used by the page unchanged (columns, partitions, Power Query)", not mod, f"{len(tabs)} tables vs {REF}: {', '.join(tabs)}; modified={mod or 'none'}")
+    now, then = open(os.path.join(root, p), "rb").read(), git_show(p)
+    if now == then: continue
+    mod.append(t)
+    if t in AUTHORISED_TABLES and then is not None:
+        cb, ca = col_blocks(then), col_blocks(now)
+        changed_cols = [c for c in cb if ca.get(c) != cb[c]]
+        if changed_cols: bad_tab.append(f"{t}: existing column(s) changed {changed_cols}")
+        else: additive.append(f"{t} (+{len(set(ca) - set(cb))} columns; {AUTHORISED_TABLES[t]})")
+    else:
+        bad_tab.append(f"{t}: not authorised to change")
+add("Tables used by the page: unchanged, or (authorised V2.4.1 entity normalization) changed additively with every existing column byte-identical",
+    not bad_tab, f"{len(tabs)} tables vs {REF}; byte-identical: {len(tabs) - len(mod)}; authorised additive: {additive or 'none'}; violations: {bad_tab or 'none'}")
+eb, ea = expr_blocks(git_show("PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl") or b""), expr_blocks(
+    open(os.path.join(root, "PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl"), "rb").read())
+e_changed = sorted(k for k in set(eb) | set(ea) if eb.get(k) != ea.get(k))
+e_bad = [k for k in e_changed if k not in AUTHORISED_EXPRESSIONS]
+add("Power Query: pDataRoot / DataRoot and every query the page relies on unchanged; differences limited to the authorised entity-master queries",
+    not e_bad and eb.get("pDataRoot") == ea.get("pDataRoot") and eb.get("DataRoot") == ea.get("DataRoot"),
+    f"{len(eb)} expressions at {REF}, {len(ea)} now; differing: {len(e_changed)} (all authorised: {not e_bad}); unauthorised: {e_bad or 'none'}; pDataRoot/DataRoot identical: {eb.get('pDataRoot') == ea.get('pDataRoot') and eb.get('DataRoot') == ea.get('DataRoot')}")
 for p, lab in [("PDC_KPI_Dashboard.SemanticModel/definition/relationships.tmdl", "Relationships unchanged"),
-               ("PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl", "Power Query expressions / pDataRoot unchanged"),
                ("PDC_KPI_Dashboard.Report/definition/report.json", "Report-level settings unchanged"),
                ("PDC_KPI_Dashboard.Report/StaticResources/SharedResources/BaseThemes/CY26SU02.json", "Theme unchanged"),
                ("PDC_KPI_Dashboard.Report/definition.pbir", "Report -> model binding unchanged")]:
@@ -68,7 +103,7 @@ add("No other page binds or retargets the frozen page", not xref, f"page.json fi
 
 L = ["# CONSULTANT_PAGE_PROTECTION_REPORT", "",
      f"**Frozen page:** Consultant Performance Intelligence, folder `pages/{PAGE}`. Approved baseline: git `{REF}` (v2.3 portable).", "",
-     f"**Result: {'PASS - the page is untouched, directly and indirectly' if ok else 'FAIL - restore from baseline before release'}**", "",
+     f"**Result: {'PASS - the page definition is untouched; its dependencies are unchanged or changed only by the authorised V2.4.1 additive entity normalization (the NAMES it shows now come from the governed entity master)' if ok else 'FAIL - restore from baseline before release'}**", "",
      "| # | Check | Result | Evidence |", "|---|---|---|---|"]
 L += [f"| {i} | {c} | **{s}** | {e} |" for i, (c, s, e) in enumerate(R, 1)]
 L += ["", "## Method", "",
@@ -76,11 +111,14 @@ L += ["", "## Method", "",
       "`docs/protection/consultant_page_dependency_baseline.json` (60 visual positions, 49 bound measures, 21 bound columns, all measure expression hashes, shared report files).",
       "* The page builder for this release (`tools/build_exec_pages.py`) refuses any write or delete whose path contains the frozen page id; "
       "the older CPI builder (`tools/build_cpi_page.py`) was imported for its factories only and never executed.",
-      "* No global theme, report setting, relationship, Power Query or existing measure was changed; new measures are additive and the frozen page does not bind them.",
+      "* No global theme, report setting, relationship or existing measure was changed; new measures are additive and the frozen page does not bind them.",
+      "* **V2.4.1 (owner-authorised, data level):** consultant / project / contractor / department NAMES now come from the governed entity master "
+      "(Power Query only). The page definition, its bindings, its measures and its geometry are unchanged; only the displayed names differ after refresh.",
       "", "## Indirect effects that a hash cannot rule out (and how they were handled)", "",
       "| Possible indirect effect | Status |", "|---|---|",
       "| Measure behaviour change | None: every pre-existing measure expression is hash-identical. |",
-      "| Filter propagation change | None: relationships and all tables used by the page are byte-identical to the approved state. |",
+      "| Filter propagation change | None: relationships and keys (Consultant_ID, Contract_No, Operating_Area, Week_Key) unchanged; authorised tables changed additively only (every existing column byte-identical). |",
+      "| Displayed names | CHANGED BY AUTHORISATION (V2.4.1): governed names replace the exported placeholders (e.g. CNS-01 shows Faisal Ahmed Al-Qahtani). Longer names were assessed by the text-fit audit; rendered fit is a Desktop check. |",
       "| Theme / visual defaults | None: theme and report.json byte-identical. |",
       "| Cross-page context | Other pages' slicers are not synced to this page (no sync groups exist). Page navigator buttons on other pages can OPEN this page; they do not alter it. |",
       "| Report opens on another page | `pages.json` activePageName now = Executive Overview (landing page). The frozen page's order position is unchanged. |",

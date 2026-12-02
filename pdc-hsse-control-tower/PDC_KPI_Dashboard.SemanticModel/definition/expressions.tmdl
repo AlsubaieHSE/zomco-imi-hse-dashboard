@@ -51,7 +51,7 @@ expression FolderPath_Consultants = DataRoot & "\source\Consultants"
 
 	annotation PBI_ResultType = Text
 
-expression FilePath_Consultant_Master = DataRoot & "\source\Master\Consultant_Master.csv"
+expression FilePath_Consultant_Master = FolderPath_EntityMaster & "\consultants_master.csv"
 	lineageTag: baf80550-eef7-4707-9b62-47a63df9bf17
 
 	annotation PBI_NavigationStepName = Navigation
@@ -225,45 +225,6 @@ expression KPI_Master_Raw =
 	annotation PBI_ResultType = Table
 
 
-expression Consultant_Master_Raw =
-		let
-		    // CPI v2.2: OPTIONAL governed entity master for individual consultants.
-		    // Contract: <pDataRoot>\source\Master\Consultant_Master.csv (UTF-8, header row)
-		    //   Consultant_ID, Consultant_Name, Consultant_Company, Identity_Verification_Status
-		    // If the file is absent or unreadable an EMPTY typed table is returned, so the
-		    // model refreshes and identities are labelled "Data_Export (unverified)".
-		    // Nothing is inferred or manufactured when the master is missing.
-		    // v2.3: path comes from the central source configuration (pDataRoot -> DataRoot).
-		    MasterPath = FilePath_Consultant_Master,
-		    Schema = type table [
-		        Consultant_ID = text,
-		        Consultant_Name_Master = nullable text,
-		        Consultant_Company = nullable text,
-		        Identity_Verification_Status = nullable text
-		    ],
-		    Empty = #table(Schema, {}),
-		    Loaded =
-		        try
-		            let
-		                Csv = Csv.Document(File.Contents(MasterPath), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
-		                Selected = Table.SelectColumns(Promoted, {"Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Verification_Status"}, MissingField.UseNull),
-		                Renamed = Table.RenameColumns(Selected, {{"Consultant_Name", "Consultant_Name_Master"}}),
-		                Typed = Table.TransformColumnTypes(Renamed, {{"Consultant_ID", type text}, {"Consultant_Name_Master", type text}, {"Consultant_Company", type text}, {"Identity_Verification_Status", type text}}),
-		                NonBlank = Table.SelectRows(Typed, each [Consultant_ID] <> null and Text.Trim([Consultant_ID]) <> ""),
-		                // One master row per Consultant_ID protects DimConsultant key uniqueness
-		                Deduped = Table.Distinct(NonBlank, {"Consultant_ID"})
-		            in
-		                Table.Buffer(Deduped)
-		        otherwise Empty
-		in
-		    Loaded
-	lineageTag: d10a63af-5472-4447-90c4-1bd08658c644
-
-	annotation PBI_NavigationStepName = Navigation
-
-	annotation PBI_ResultType = Table
-
 expression Submission_Register_Raw =
 		let
 		    // CPI v2.2: OPTIONAL governed consultant submission / input-quality / evidence register.
@@ -349,3 +310,500 @@ expression Submission_Register_Raw =
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
+
+expression FolderPath_EntityMaster = DataRoot & "\master"
+	lineageTag: 9b28dfbf-56ee-45fa-aa72-fc8f004efb13
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Contractor_Master = FolderPath_EntityMaster & "\contractors_master.csv"
+	lineageTag: e331200b-eafb-4cc7-b3f4-d3a9ed764f22
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Contractor_Source_Map = FolderPath_EntityMaster & "\contractor_source_map.csv"
+	lineageTag: 497fcdea-0d68-4178-ad43-2b08b1ecbb63
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Project_Catalogue = FolderPath_EntityMaster & "\project_name_catalogue.csv"
+	lineageTag: f9d5abd8-f427-4628-99d0-8c25b1b9e062
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Project_Master = FolderPath_EntityMaster & "\projects_master.csv"
+	lineageTag: 5476344b-70c8-4b3d-95ec-41b81f6870f6
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Department_Master = FolderPath_EntityMaster & "\departments_master.csv"
+	lineageTag: 79026fca-0dc9-45fc-9309-1cdc8bbda2c9
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression FilePath_Operation_Area_Master = FolderPath_EntityMaster & "\operation_areas_master.csv"
+	lineageTag: 244cd66b-6b15-4150-a6ec-724b7994246d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression Entity_Consultants_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - consultants (individual persons, owner-approved illustrative names)
+		    // Governed file <pDataRoot>\master\consultants_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Consultant_ID", "Consultant_Name", "Consultant_Display_Name", "Consultant_Short_Name", "Consultant_Company", "Entity_Source_Type", "Identity_Verification_Status"},
+		    Empty = #table(Cols & {"Consultant_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Consultant_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Consultant_ID] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Consultant_Key", each Text.Upper([Consultant_ID]), type text),
+		                Unique = Table.Distinct(WithKey1, {"Consultant_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: ca5db83f-b560-446b-9b8f-081e86af72c5
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Contractors_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - contractors (FICTIONAL names for the synthetic dataset)
+		    // Governed file <pDataRoot>\master\contractors_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Contractor_ID", "Contractor_Name", "Contractor_Display_Name", "Contractor_Short_Name", "Entity_Source_Type", "Fictional_Name", "Reference_Assignment"},
+		    Empty = #table(Cols & {"Contractor_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Contractor_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Contractor_ID] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Contractor_Key", each Text.Upper([Contractor_ID]), type text),
+		                Unique = Table.Distinct(WithKey1, {"Contractor_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: 2222ecf1-a1b4-401a-8980-2a69323ba7db
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_ContractorSourceMap_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - exported contractor name -> Contractor_ID
+		    // Governed file <pDataRoot>\master\contractor_source_map.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Source_Contractor_Name", "Contractor_ID"},
+		    Empty = #table(Cols & {"Source_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Contractor_Source_Map), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Source_Contractor_Name] <> null and [Contractor_ID] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Source_Key", each Text.Upper([Source_Contractor_Name]), type text),
+		                Unique = Table.Distinct(WithKey1, {"Source_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: 7b7b8637-9590-435f-8105-2b9d68fc506b
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Departments_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - department display labels (codes preserved)
+		    // Governed file <pDataRoot>\master\departments_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Department_Code", "Department_Name", "Department_Short_Name", "Entity_Source_Type"},
+		    Empty = #table(Cols & {"Department_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Department_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Department_Code] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Department_Key", each Text.Upper([Department_Code]), type text),
+		                Unique = Table.Distinct(WithKey1, {"Department_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: cb8fedb5-dc5b-4de8-9079-e5da6bd53720
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_OperationAreas_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - Operation Area names (codes preserved)
+		    // Governed file <pDataRoot>\master\operation_areas_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Operation_Area_Code", "Operation_Area_Name", "Operation_Area_Short_Name", "Entity_Source_Type"},
+		    Empty = #table(Cols & {"Area_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Operation_Area_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Operation_Area_Code] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Area_Key", each Text.Upper([Operation_Area_Code]), type text),
+		                Unique = Table.Distinct(WithKey1, {"Area_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: e56b997d-d7df-437b-a55d-1013012e5331
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_ProjectCatalogue_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - illustrative project names per Operation Area x Department x slot
+		    // Governed file <pDataRoot>\master\project_name_catalogue.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Operation_Area_Code", "Department_Code", "Slot", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Entity_Source_Type"},
+		    Empty = #table(Cols & {"Area_Key", "Dept_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Project_Catalogue), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Operation_Area_Code] <> null and [Department_Code] <> null and [Slot] <> null and [Project_Name] <> null),
+		                Typed = Table.TransformColumnTypes(Keyed, {{"Slot", Int64.Type}}),
+		                WithKey1 = Table.AddColumn(Typed, "Area_Key", each Text.Upper([Operation_Area_Code]), type text),
+		                WithKey2 = Table.AddColumn(WithKey1, "Dept_Key", each Text.Upper([Department_Code]), type text),
+		                Unique = Table.Distinct(WithKey2, {"Area_Key", "Dept_Key", "Slot"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: a6af360f-ca7c-4c52-aee1-64af2b9c4288
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Projects_Raw =
+		let
+		    // V2.4.1 ENTITY MASTER - FROZEN Contract_No -> project bindings (take precedence over the catalogue)
+		    // Governed file <pDataRoot>\master\projects_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
+		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    Cols = {"Contract_No", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Entity_Source_Type"},
+		    Empty = #table(Cols & {"Contract_Key"}, {}),
+		    Loaded =
+		        try
+		            let
+		                Csv = Csv.Document(File.Contents(FilePath_Project_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
+		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
+		                Keyed = Table.SelectRows(Cleaned, each [Contract_No] <> null and [Project_Name] <> null),
+		                WithKey1 = Table.AddColumn(Keyed, "Contract_Key", each [Contract_No], type text),
+		                Unique = Table.Distinct(WithKey1, {"Contract_Key"})
+		            in
+		                Table.Buffer(Unique)
+		        otherwise Empty
+		in
+		    Loaded
+	lineageTag: 2ef4cc3d-e6ee-42fb-899f-cf06a0a9cd0a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression fnNormalizeContractors =
+		(t as table) as table =>
+		let
+		    // V2.4.1 CONTRACTOR IDENTITY (shared by DimProject and FactData_Normalized). Input: Contractor_Name_Source, Source_Contractor_ID.
+		    // Contractor_ID precedence: 1) Contractor_ID carried by the export (preserved), 2) contractor_source_map.csv,
+		    // 3) rule on the exported placeholder suffix ("Demo Contractor A" -> CTR-01, "... 07" -> CTR-07).
+		    // Display names come ONLY from contractors_master.csv (fictional names for synthetic data); the real-company
+		    // reference list is never joined to performance data.
+		    Keyed = Table.AddColumn(t, "Contractor_Source_Key", each Text.Upper(Text.Trim(if [Contractor_Name_Source] = null then "" else Text.From([Contractor_Name_Source]))), type text),
+		    MapJoined = Table.NestedJoin(Keyed, {"Contractor_Source_Key"}, Entity_ContractorSourceMap_Raw, {"Source_Key"}, "ContractorMap", JoinKind.LeftOuter),
+		    MapExpanded = Table.ExpandTableColumn(MapJoined, "ContractorMap", {"Contractor_ID"}, {"Map_Contractor_ID"}),
+		    RuleId = Table.AddColumn(MapExpanded, "Rule_Contractor_ID", each
+		        let
+		            last = List.Last(Text.Split([Contractor_Source_Key], " ")),
+		            n = if Text.Length(last) = 1 and last >= "A" and last <= "Z" then Character.ToNumber(last) - 64
+		                else try Number.From(last) otherwise null
+		        in
+		            if n = null or n < 1 or n > 99 or Number.RoundDown(n) <> n then null else "CTR-" & Text.PadStart(Text.From(n), 2, "0"),
+		        type nullable text),
+		    WithId = Table.AddColumn(RuleId, "Contractor_ID", each
+		        if [Contractor_Source_Key] = "" then null
+		        else if [Source_Contractor_ID] <> null and Text.Trim(Text.From([Source_Contractor_ID])) <> "" then Text.Trim(Text.From([Source_Contractor_ID]))
+		        else [Map_Contractor_ID] ?? [Rule_Contractor_ID],
+		        type nullable text),
+		    Method = Table.AddColumn(WithId, "Contractor_Binding_Method", each
+		        if [Contractor_Source_Key] = "" then null
+		        else if [Source_Contractor_ID] <> null and Text.Trim(Text.From([Source_Contractor_ID])) <> "" then "Source Contractor_ID (preserved)"
+		        else if [Map_Contractor_ID] <> null then "contractor_source_map.csv"
+		        else if [Rule_Contractor_ID] <> null then "Rule: exported suffix -> CTR-nn"
+		        else "UNMAPPED",
+		        type nullable text),
+		    IdKeyed = Table.AddColumn(Method, "Contractor_Key", each Text.Upper(if [Contractor_ID] = null then "" else [Contractor_ID]), type text),
+		    MasterJoined = Table.NestedJoin(IdKeyed, {"Contractor_Key"}, Entity_Contractors_Raw, {"Contractor_Key"}, "ContractorMaster", JoinKind.LeftOuter),
+		    MasterExpanded = Table.ExpandTableColumn(MasterJoined, "ContractorMaster",
+		        {"Contractor_Name", "Contractor_Display_Name", "Contractor_Short_Name", "Entity_Source_Type"},
+		        {"Contractor_Full_Name", "M_Contractor_Display", "M_Contractor_Short", "Contractor_Entity_Source_Type"}),
+		    Display = Table.AddColumn(MasterExpanded, "Contractor_Name", each
+		        if [Contractor_Source_Key] = "" then null
+		        else if [M_Contractor_Display] <> null then [M_Contractor_Display]
+		        else if [Contractor_ID] <> null then [Contractor_ID] & " - not in entity master"
+		        else "Unmapped contractor - see Entity_Master_Review",
+		        type nullable text),
+		    Short = Table.AddColumn(Display, "Contractor_Short_Name", each [M_Contractor_Short] ?? [Contractor_Name], type nullable text),
+		    Tidy = Table.RemoveColumns(Short, {"Contractor_Source_Key", "Map_Contractor_ID", "Rule_Contractor_ID", "Contractor_Key", "M_Contractor_Display", "M_Contractor_Short", "Source_Contractor_ID"})
+		in
+		    Tidy
+	lineageTag: ea58bf03-8933-4350-9494-c9c158c8ec8a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression fnNormalizeDepartments =
+		(t as table) as table =>
+		let
+		    // V2.4.1 DEPARTMENT LABEL (shared by DimProject and FactData_Normalized). Input: Department_Code (preserved).
+		    // Label from departments_master.csv; a code missing from the master keeps the code as its label (reported, never invented).
+		    Keyed = Table.AddColumn(t, "Department_Key", each Text.Upper(Text.Trim(if [Department_Code] = null then "" else Text.From([Department_Code]))), type text),
+		    Joined = Table.NestedJoin(Keyed, {"Department_Key"}, Entity_Departments_Raw, {"Department_Key"}, "DepartmentMaster", JoinKind.LeftOuter),
+		    Expanded = Table.ExpandTableColumn(Joined, "DepartmentMaster", {"Department_Name", "Department_Short_Name"}, {"M_Department_Name", "M_Department_Short"}),
+		    Label = Table.AddColumn(Expanded, "Department", each if [Department_Code] = null then null else [M_Department_Name] ?? Text.From([Department_Code]), type nullable text),
+		    Short = Table.AddColumn(Label, "Department_Short_Name", each [M_Department_Short] ?? [Department], type nullable text),
+		    Tidy = Table.RemoveColumns(Short, {"Department_Key", "M_Department_Name", "M_Department_Short"})
+		in
+		    Tidy
+	lineageTag: 99737207-3d83-46bb-ac78-3ba79ae20163
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression FactData_Normalized =
+		let
+		    // V2.4.1 ENTITY NORMALIZATION of the consultant exports (used by FactKPI).
+		    // Only DISPLAY NAMES change. Grain, keys (Record_Key, Contract_No, Consultant_ID), KPI values, targets, weeks and the
+		    // Operation Area / Department / consultant / contractor ASSIGNMENTS are untouched; every lookup is a left join on a
+		    // de-duplicated key, so no row can be added or lost. The as-exported names are kept in *_Name_Source columns.
+		    Source = FactData_Raw,
+		    WithSourceId = if Table.HasColumns(Source, "Contractor_ID") then Table.RenameColumns(Source, {{"Contractor_ID", "Source_Contractor_ID"}}) else Table.AddColumn(Source, "Source_Contractor_ID", each null, type nullable text),
+		    Traced = Table.RenameColumns(WithSourceId, {{"Consultant_Name", "Consultant_Name_Source"}, {"Project_Name", "Project_Name_Source"}, {"Contractor_Name", "Contractor_Name_Source"}, {"Department", "Department_Code"}}),
+		    // consultant = individual person, by Consultant_ID
+		    ConsultantKeyed = Table.AddColumn(Traced, "Consultant_Key", each Text.Upper(Text.Trim(if [Consultant_ID] = null then "" else Text.From([Consultant_ID]))), type text),
+		    ConsultantJoined = Table.NestedJoin(ConsultantKeyed, {"Consultant_Key"}, Entity_Consultants_Raw, {"Consultant_Key"}, "ConsultantMaster", JoinKind.LeftOuter),
+		    ConsultantExpanded = Table.ExpandTableColumn(ConsultantJoined, "ConsultantMaster", {"Consultant_Name"}, {"M_Consultant_Name"}),
+		    ConsultantNamed = Table.AddColumn(ConsultantExpanded, "Consultant_Name", each if [Consultant_Key] = "" then null else [M_Consultant_Name] ?? (Text.From([Consultant_ID]) & " - not in entity master"), type nullable text),
+		    // project name = the SAME governed binding as DimProject (one name per Contract_No)
+		    ProjectJoined = Table.NestedJoin(ConsultantNamed, {"Contract_No"}, Table.SelectColumns(DimProject, {"Contract_No", "Project_Name"}), {"Contract_No"}, "ProjectMaster", JoinKind.LeftOuter),
+		    ProjectNamed = Table.ExpandTableColumn(ProjectJoined, "ProjectMaster", {"Project_Name"}, {"Project_Name"}),
+		    // contractor and department: same governed functions as DimProject
+		    WithContractor = fnNormalizeContractors(ProjectNamed),
+		    WithDepartment = fnNormalizeDepartments(WithContractor),
+		    Tidy = Table.RemoveColumns(WithDepartment, {"Consultant_Key", "M_Consultant_Name", "Department_Short_Name", "Contractor_Full_Name", "Contractor_Short_Name", "Contractor_Entity_Source_Type", "Contractor_Binding_Method"})
+		in
+		    Tidy
+	lineageTag: 10b3d720-3503-4de0-82bd-279efae3b86a
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Project_Master =
+		let
+		    // V2.4.1 FULL PROJECT MASTER as bound at refresh (diagnostic query - NOT loaded into the model).
+		    // To FREEZE the names: preview this query, copy the table and save it as <pDataRoot>\master\projects_master.csv.
+		    // Frozen rows take precedence over the catalogue on every later refresh.
+		    Base = DimProject,
+		    Selected = Table.SelectColumns(Base, {"Contract_No", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type",
+		        "Voltage_Level", "Operating_Area", "Department_Code", "Primary_Consultant_ID", "Contractor_ID", "Project_Status",
+		        "Project_Entity_Source_Type", "Project_Name_Source", "Project_Binding_Method"}),
+		    Renamed = Table.RenameColumns(Selected, {{"Operating_Area", "Operation_Area_Code"}, {"Primary_Consultant_ID", "Consultant_ID"}, {"Project_Entity_Source_Type", "Entity_Source_Type"}}),
+		    Sorted = Table.Sort(Renamed, {{"Operation_Area_Code", Order.Ascending}, {"Department_Code", Order.Ascending}, {"Contract_No", Order.Ascending}})
+		in
+		    Sorted
+	lineageTag: d9f62d4d-a34e-441c-b02f-21ca3a39459e
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Master_Review =
+		let
+		    // V2.4.1 ENTITY MASTER REVIEW (diagnostic query - NOT loaded). One row per entity: as-exported value -> governed value,
+		    // provenance, binding method and Status (MAPPED / UNMAPPED / COLLISION / PLACEHOLDER_REMAINING).
+		    IsPlaceholder = (s) => let t = Text.Lower(if s = null then "" else Text.From(s)) in List.AnyTrue(List.Transform({"demo", "test", "sample", "placeholder", "dummy"}, (w) => Text.Contains(t, w))),
+		    Projects = Table.Buffer(DimProject),
+		    Consultants = Table.Buffer(DimConsultant),
+		    C0 = Table.AddColumn(Consultants, "Entity_Type", each "Consultant", type text),
+		    C1 = Table.SelectColumns(C0, {"Entity_Type", "Consultant_ID", "Consultant_Name_Source", "Consultant_Name", "Consultant_Short_Name", "Entity_Source_Type", "Identity_Provenance"}),
+		    C = Table.RenameColumns(C1, {{"Consultant_ID", "Entity_Key"}, {"Consultant_Name_Source", "Source_Value"}, {"Consultant_Name", "Normalized_Value"}, {"Consultant_Short_Name", "Short_Value"}, {"Identity_Provenance", "Binding_Method"}}),
+		    K0 = Table.Distinct(Table.SelectColumns(Projects, {"Contractor_ID", "Contractor_Name_Source", "Contractor_Name", "Contractor_Short_Name", "Contractor_Entity_Source_Type", "Contractor_Binding_Method"})),
+		    K1 = Table.SelectRows(K0, each [Contractor_Name_Source] <> null),
+		    K2 = Table.AddColumn(K1, "Entity_Type", each "Contractor", type text),
+		    K = Table.RenameColumns(K2, {{"Contractor_ID", "Entity_Key"}, {"Contractor_Name_Source", "Source_Value"}, {"Contractor_Name", "Normalized_Value"}, {"Contractor_Short_Name", "Short_Value"}, {"Contractor_Entity_Source_Type", "Entity_Source_Type"}, {"Contractor_Binding_Method", "Binding_Method"}}),
+		    P0 = Table.AddColumn(Projects, "Entity_Type", each "Project", type text),
+		    P1 = Table.SelectColumns(P0, {"Entity_Type", "Contract_No", "Project_Name_Source", "Project_Name", "Project_Short_Name", "Project_Entity_Source_Type", "Project_Binding_Method"}),
+		    P = Table.RenameColumns(P1, {{"Contract_No", "Entity_Key"}, {"Project_Name_Source", "Source_Value"}, {"Project_Name", "Normalized_Value"}, {"Project_Short_Name", "Short_Value"}, {"Project_Entity_Source_Type", "Entity_Source_Type"}, {"Project_Binding_Method", "Binding_Method"}}),
+		    MasterDepartments = List.Buffer(Entity_Departments_Raw[Department_Key]),
+		    D0 = Table.Distinct(Table.SelectRows(Table.SelectColumns(Projects, {"Department_Code", "Department", "Department_Short_Name"}), each [Department_Code] <> null)),
+		    D1 = Table.AddColumn(D0, "Entity_Type", each "Department", type text),
+		    D2 = Table.AddColumn(D1, "Source_Value", each [Department_Code], type text),
+		    D3 = Table.AddColumn(D2, "Binding_Method", each if List.Contains(MasterDepartments, Text.Upper(Text.Trim([Department_Code]))) then "departments_master.csv by Department_Code" else "UNMAPPED - code not in departments_master.csv (label = code)", type text),
+		    D4 = Table.AddColumn(D3, "Entity_Source_Type", each "Governed display label - technical code preserved", type text),
+		    D = Table.RenameColumns(Table.SelectColumns(D4, {"Entity_Type", "Department_Code", "Source_Value", "Department", "Department_Short_Name", "Entity_Source_Type", "Binding_Method"}), {{"Department_Code", "Entity_Key"}, {"Department", "Normalized_Value"}, {"Department_Short_Name", "Short_Value"}}),
+		    MasterAreas = List.Buffer(Entity_OperationAreas_Raw[Area_Key]),
+		    A0 = Table.Distinct(Table.SelectRows(Table.SelectColumns(Projects, {"Operating_Area", "Operation_Area_Name"}), each [Operating_Area] <> null)),
+		    A1 = Table.AddColumn(A0, "Entity_Type", each "Operation Area", type text),
+		    A2 = Table.AddColumn(A1, "Source_Value", each [Operating_Area], type text),
+		    A3 = Table.AddColumn(A2, "Short_Value", each [Operating_Area], type text),
+		    A4 = Table.AddColumn(A3, "Binding_Method", each if List.Contains(MasterAreas, Text.Upper(Text.Trim([Operating_Area]))) then "operation_areas_master.csv by Operation_Area_Code" else "UNMAPPED - code not in operation_areas_master.csv", type text),
+		    A5 = Table.AddColumn(A4, "Entity_Source_Type", each "Governed display label - technical code preserved", type text),
+		    A = Table.RenameColumns(A5, {{"Operating_Area", "Entity_Key"}, {"Operation_Area_Name", "Normalized_Value"}}),
+		    All = Table.Combine({C, K, P, D, A}),
+		    SourcesPerKey = Table.Group(All, {"Entity_Type", "Entity_Key"}, {{"Source_Count", each List.Count(List.Distinct(List.RemoveNulls([Source_Value]))), Int64.Type}}),
+		    Counted = Table.ExpandTableColumn(Table.NestedJoin(All, {"Entity_Type", "Entity_Key"}, SourcesPerKey, {"Entity_Type", "Entity_Key"}, "PerKey", JoinKind.LeftOuter), "PerKey", {"Source_Count"}),
+		    Status = Table.AddColumn(Counted, "Status", each
+		        let
+		            v = if [Normalized_Value] = null then "" else Text.From([Normalized_Value]),
+		            m = if [Binding_Method] = null then "" else Text.From([Binding_Method])
+		        in
+		            if v = "" then "UNMAPPED"
+		            else if IsPlaceholder(v) then "PLACEHOLDER_REMAINING"
+		            else if Text.StartsWith(m, "UNMAPPED") or Text.StartsWith(m, "UNBOUND") or Text.Contains(v, "not in entity master") or Text.StartsWith(v, "Unmapped") or Text.StartsWith(v, "Unbound") then "UNMAPPED"
+		            else if [Entity_Type] = "Contractor" and ([Source_Count] ?? 0) > 1 then "COLLISION - several exported names map to this Contractor_ID"
+		            else "MAPPED",
+		        type text),
+		    Out = Table.SelectColumns(Status, {"Entity_Type", "Entity_Key", "Source_Value", "Normalized_Value", "Short_Value", "Entity_Source_Type", "Binding_Method", "Status"}),
+		    Sorted = Table.Sort(Out, {{"Entity_Type", Order.Ascending}, {"Entity_Key", Order.Ascending}})
+		in
+		    Sorted
+	lineageTag: 6d973fbd-ef2e-4600-8eee-1022b336f737
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression Entity_Normalization_Check =
+		let
+		    // V2.4.1 DATA INTEGRITY RECONCILIATION (diagnostic query - NOT loaded). Compares the as-exported rows (FactData_Raw)
+		    // with the normalized rows that FactKPI loads (FactData_Normalized). Every row must read PASS.
+		    Before = FactData_Raw,
+		    After = FactData_Normalized,
+		    Distinct = (l as list) as number => List.Count(List.Distinct(List.RemoveNulls(l))),
+		    Num = (x) => if x = null then "n/a" else Number.ToText(Number.Round(x, 6)),
+		    Flag = (b as logical) as text => if b then "PASS" else "FAIL",
+		    // sums use a relative tolerance: a join may reorder rows and floating-point addition is order-sensitive
+		    Same = (a, b) as logical => if a = null or b = null then a = b else Number.Abs(a - b) <= 0.000001 * List.Max({1, Number.Abs(a)}),
+		    Tx = (x) as text => if x = null then "~" else Text.From(x),
+		    RowPrint = (t as table, cols as list) as list => List.Sort(List.Transform(Table.ToRows(Table.SelectColumns(t, cols)), (r) => Text.Combine(List.Transform(r, Tx), "|"))),
+		    Placeholders = (l as list) as number => List.Count(List.Select(List.Distinct(List.RemoveNulls(l)), (s) => let t = Text.Lower(Text.From(s)) in List.AnyTrue(List.Transform({"demo", "test", "sample", "placeholder", "dummy"}, (w) => Text.Contains(t, w))))),
+		    Unmapped = (l as list) as number => List.Count(List.Select(List.Distinct(List.RemoveNulls(l)), (s) => Text.Contains(Text.From(s), "not in entity master") or Text.StartsWith(Text.From(s), "Unmapped") or Text.StartsWith(Text.From(s), "Unbound"))),
+		    RowsBefore = Table.RowCount(Before),
+		    RowsAfter = Table.RowCount(After),
+		    ValuesBefore = List.RemoveNulls(Before[KPI_Value]),
+		    ValuesAfter = List.RemoveNulls(After[KPI_Value]),
+		    SumBefore = List.Sum(ValuesBefore),
+		    SumAfter = List.Sum(ValuesAfter),
+		    TargetBefore = List.Sum(List.RemoveNulls(Before[Target])),
+		    TargetAfter = List.Sum(List.RemoveNulls(After[Target])),
+		    AchievementBefore = List.Sum(List.RemoveNulls(Before[Achievement_Pct])),
+		    AchievementAfter = List.Sum(List.RemoveNulls(After[Achievement_Pct])),
+		    WeeksBefore = Table.RowCount(Table.Distinct(Table.SelectColumns(Before, {"Reporting_Year", "Week_No"}))),
+		    WeeksAfter = Table.RowCount(Table.Distinct(Table.SelectColumns(After, {"Reporting_Year", "Week_No"}))),
+		    ContractsBefore = Distinct(Before[Contract_No]),
+		    ContractsAfter = Distinct(After[Contract_No]),
+		    ConsultantIdsBefore = Distinct(Before[Consultant_ID]),
+		    ConsultantIdsAfter = Distinct(After[Consultant_ID]),
+		    AreasBefore = Distinct(Before[Operating_Area]),
+		    AreasAfter = Distinct(After[Operating_Area]),
+		    ConsultantNamesBefore = Distinct(Before[Consultant_Name]),
+		    ConsultantNamesAfter = Distinct(After[Consultant_Name]),
+		    ContractorsBefore = Distinct(Before[Contractor_Name]),
+		    ContractorsAfter = Distinct(After[Contractor_Name]),
+		    ProjectNamesAfter = Distinct(After[Project_Name]),
+		    DepartmentsBefore = Distinct(Before[Department]),
+		    DepartmentsAfter = Distinct(After[Department]),
+		    PlaceholdersBefore = Placeholders(Before[Consultant_Name]) + Placeholders(Before[Project_Name]) + Placeholders(Before[Contractor_Name]),
+		    PlaceholdersAfter = Placeholders(After[Consultant_Name]) + Placeholders(After[Project_Name]) + Placeholders(After[Contractor_Name]) + Placeholders(After[Department]),
+		    UnmappedAfter = Unmapped(After[Consultant_Name]) + Unmapped(After[Project_Name]) + Unmapped(After[Contractor_Name]),
+		    // row-level proof: every fact row keeps its keys, assignments, week, KPI, values and as-exported names (now in *_Source)
+		    PrintBefore = List.Buffer(RowPrint(Before, {"Record_Key", "Consultant_ID", "Contract_No", "Operating_Area", "Department", "KPI_Code", "Reporting_Year", "Week_No", "KPI_Value", "Target", "Achievement_Pct", "Due_Date", "Demo_Flag", "Consultant_Name", "Project_Name", "Contractor_Name"})),
+		    PrintAfter = List.Buffer(RowPrint(After, {"Record_Key", "Consultant_ID", "Contract_No", "Operating_Area", "Department_Code", "KPI_Code", "Reporting_Year", "Week_No", "KPI_Value", "Target", "Achievement_Pct", "Due_Date", "Demo_Flag", "Consultant_Name_Source", "Project_Name_Source", "Contractor_Name_Source"})),
+		    RowMismatches = List.Count(List.Select(List.Zip({PrintBefore, PrintAfter}), each _{0} <> _{1})),
+		    Rows = {
+		        {1, "Fact rows (table grain)", Text.From(RowsBefore), Text.From(RowsAfter), Flag(RowsBefore = RowsAfter), "Normalization must not add or remove rows"},
+		        {2, "KPI values entered (non-blank)", Text.From(List.Count(ValuesBefore)), Text.From(List.Count(ValuesAfter)), Flag(List.Count(ValuesBefore) = List.Count(ValuesAfter)), "Missing values stay missing - never converted to zero"},
+		        {3, "Sum of KPI_Value (checksum)", Num(SumBefore), Num(SumAfter), Flag(Same(SumBefore, SumAfter)), ""},
+		        {4, "Sum of Target (checksum)", Num(TargetBefore), Num(TargetAfter), Flag(Same(TargetBefore, TargetAfter)), ""},
+		        {5, "Sum of exported Achievement_Pct (checksum)", Num(AchievementBefore), Num(AchievementAfter), Flag(Same(AchievementBefore, AchievementAfter)), ""},
+		        {6, "Distinct reporting weeks", Text.From(WeeksBefore), Text.From(WeeksAfter), Flag(WeeksBefore = WeeksAfter), ""},
+		        {7, "Distinct Contract_No", Text.From(ContractsBefore), Text.From(ContractsAfter), Flag(ContractsBefore = ContractsAfter), "Prototype baseline: 99"},
+		        {8, "Distinct Consultant_ID", Text.From(ConsultantIdsBefore), Text.From(ConsultantIdsAfter), Flag(ConsultantIdsBefore = ConsultantIdsAfter), "Prototype baseline: 20"},
+		        {9, "Distinct Operation Areas (assignments unchanged)", Text.From(AreasBefore), Text.From(AreasAfter), Flag(AreasBefore = AreasAfter), "COA / EOA / SOA / WOA codes are not renamed"},
+		        {10, "Consultant names: exactly one per Consultant_ID", Text.From(ConsultantNamesBefore) & " exported names", Text.From(ConsultantNamesAfter) & " names / " & Text.From(ConsultantIdsAfter) & " IDs", Flag(ConsultantNamesAfter = ConsultantIdsAfter), ""},
+		        {11, "Contractor names: one-to-one mapping", Text.From(ContractorsBefore), Text.From(ContractorsAfter), Flag(ContractorsBefore = ContractorsAfter), "Prototype baseline: 12. Fewer After = two exported names mapped to one contractor"},
+		        {12, "Project names unique per Contract_No", Text.From(ContractsAfter) & " contracts", Text.From(ProjectNamesAfter) & " names", Flag(ProjectNamesAfter = ContractsAfter), ""},
+		        {13, "Department labels: one per code", Text.From(DepartmentsBefore) & " codes", Text.From(DepartmentsAfter) & " labels", Flag(DepartmentsBefore = DepartmentsAfter), ""},
+		        {14, "Placeholder entity names (Demo / Test / Sample / Placeholder / Dummy)", Text.From(PlaceholdersBefore), Text.From(PlaceholdersAfter), Flag(PlaceholdersAfter = 0), "Synthetic-data provenance (Demo_Flag) is not an entity name and is kept"},
+		        {15, "Unmapped or unbound entity names", "", Text.From(UnmappedAfter), Flag(UnmappedAfter = 0), "Details in Entity_Master_Review"},
+		        {16, "Every fact row identical apart from display names (order-independent row fingerprint)", Text.From(List.Count(PrintBefore)) & " rows", Text.From(RowMismatches) & " differing", Flag(RowMismatches = 0), "Fingerprint = Record_Key, IDs, area, department code, KPI, week, value, target, achievement, due date, Demo_Flag and the as-exported names (kept in *_Source columns)"}
+		    },
+		    Result = #table(type table [Check_Order = Int64.Type, Check = text, Before = text, After = text, Status = text, Note = text], Rows)
+		in
+		    Result
+	lineageTag: cede001d-1dca-446b-86e7-fdc8fe385e41
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

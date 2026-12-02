@@ -1,5 +1,5 @@
 # Microsoft-recommended PBIP exclusions (user-specific / binary cache).
-# The full release zip under releases/ carries cache.abf for convenience.
+# Release zips up to V2.4 carried cache.abf; from V2.4.1 it is not shipped (it held the placeholder entity names).
 **/.pbi/localSettings.json
 **/.pbi/cache.abf
 .schema-cache/

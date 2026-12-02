@@ -126,11 +126,11 @@
         "measures": 0
       },
       "FactKPI": {
-        "columns": 43,
+        "columns": 48,
         "measures": 0
       },
       "DimProject": {
-        "columns": 9,
+        "columns": 26,
         "measures": 0
       },
       "AccountabilityFramework": {
@@ -182,7 +182,7 @@
         "measures": 0
       },
       "DimConsultant": {
-        "columns": 7,
+        "columns": 11,
         "measures": 0
       },
       "LocalDateTable_338f2e76-bc9a-4642-9a1b-5e3a0be93696": {
@@ -221,7 +221,7 @@
       "Risk & Exceptions": 32,
       "KPI Governance & Readiness": 25
     },
-    "field_refs_checked": 497,
+    "field_refs_checked": 496,
     "bookmarks": 0
   }
 }

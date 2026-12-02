@@ -1,10 +1,25 @@
-# POWER_BI_DESKTOP_ACCEPTANCE_CHECKLIST: V2.4 Executive Design Perfection
+# POWER_BI_DESKTOP_ACCEPTANCE_CHECKLIST: V2.4.1 Entity Normalization (on V2.4 Executive Design Perfection)
 
-**Open only:** `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` from **PDC HSSE Control Tower V2.4 - Executive Design Perfection.zip**.
+**Open only:** `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` from **PDC_HSSE_Control_Tower_V2.4.1_Entity_Normalization.zip**.
 
-Every page except Consultant Performance Intelligence shows **"Release V2.4"** at the end of its header subtitle. If it doesn't, you have the wrong copy; archive the old `PDC_KPI_Dashboard_1` folder.
+Every page except Consultant Performance Intelligence shows **"Release V2.4"** at the end of its header subtitle - V2.4.1 deliberately changes no visual text. You have the V2.4.1 copy if `C:\PDC_HSSE\Data\master\` exists and the Power Query pane lists the `Entity_*` queries. Archive the old `PDC_KPI_Dashboard_1` folder.
 
 **Status:** static checks only. Every item below is **REQUIRES DESKTOP VALIDATION** until you tick it.
+
+## V2.4.1 Entity Normalization - check these first
+
+- [ ] **E-1** The report opens **empty** until you refresh (no saved data is shipped). Refresh succeeds.
+- [ ] **E-2** `Source_Health`: rows 6 and 9-12 (entity master) = **OK**.
+- [ ] **E-3** Query `Entity_Normalization_Check`: all **16 rows = PASS**.
+- [ ] **E-4** Query `Entity_Master_Review`: no `UNMAPPED`, `COLLISION` or `PLACEHOLDER_REMAINING`.
+- [ ] **E-5** No page shows a "Demo Consultant", "Demo Contractor" or "Demo Project" name. The DEMO / SYNTHETIC provenance wording is still shown (expected).
+- [ ] **E-6** Consultant slicer lists the 20 approved names (CNS-01 Faisal Ahmed Al-Qahtani ... CNS-20 Saleh Abdullah Al-Zahrani).
+- [ ] **E-7** Contractor names end in "(fictional)"; department names read General & New Business / Renewable Energy / Renewable Energy Interconnection / Thermal; area codes unchanged.
+- [ ] **E-8** Project & Contractor Performance opens with **all projects** in the project slicer (the stale saved selection was removed).
+- [ ] **E-9** Frozen Consultant page, profile card: does the selected consultant's name show fully or with "..."? (owner decision - `VISUAL_GEOMETRY_REGRESSION_REPORT.md`)
+- [ ] **E-10** Long project / contractor names in the 22 entity-name visuals (list in `VISUAL_GEOMETRY_REGRESSION_REPORT.md`): note any you find hard to read.
+- [ ] **E-11** Freeze the project names (`FULL_PROJECT_MASTER.md`); after the next refresh every row of `Entity_Project_Master` reads `Frozen: projects_master.csv`.
+- [ ] **E-12** KPI values unchanged: the Executive Overview headline figures equal those you saw in V2.4 for the same week.
 
 ## 0. Setup (README_SETUP.md)
 

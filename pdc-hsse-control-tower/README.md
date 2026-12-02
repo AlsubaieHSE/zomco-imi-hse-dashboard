@@ -1,4 +1,13 @@
-# PDC HSSE Control Tower — Power BI Project, V2.4 Executive Design Perfection
+# PDC HSSE Control Tower — Power BI Project, V2.4.1 Entity Master Normalization
+
+> **Open:** `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` from `PDC_HSSE_Control_Tower_V2.4.1_Entity_Normalization.zip`. **Refresh is mandatory** (no saved data is shipped).
+>
+> * **One objective:** every entity name now comes from the governed entity master `Data\master\` (Power Query only). Consultants: the owner-approved person names (CNS-01 … CNS-20). Contractors: fictional names, marked "(fictional)". Projects: illustrative power-sector names bound to the 99 Contract_No at refresh. Departments: full labels. Area codes are unchanged.
+> * **Zero design change:** before/after fingerprint of all 7 pages and 269 visuals is identical; the only report-file change removes a stale saved slicer selection on a placeholder project (`VISUAL_GEOMETRY_REGRESSION_REPORT.md`). Measures, relationships and existing columns are unchanged.
+> * **Deliverables:** `ENTITY_MAPPING_BEFORE_AFTER.md`, `FULL_PROJECT_MASTER.md`, `DATA_INTEGRITY_RECONCILIATION_REPORT.md`, `SOURCE_CONFIGURATION_GUIDE.md`, `TECHNICAL_CHANGE_LOG.md`; masters in `entity_master/` (repository) = `Data\master\` (release).
+> * Static validation only. Refresh and the built-in reconciliation (`Entity_Normalization_Check`) are **NOT TESTED** until run in Power BI Desktop.
+
+## Previous: V2.4 Executive Design Perfection
 
 > **Open:** `C:\PDC_HSSE\Project\PDC KPI Dashboard.pbip` from `PDC HSSE Control Tower V2.4 - Executive Design Perfection.zip`. The other pages show **"Release V2.4"** in their header subtitle.
 >

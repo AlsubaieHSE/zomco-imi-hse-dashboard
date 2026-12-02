@@ -1,11 +1,11 @@
 {
-  "report": "PDC HSSE Control Tower - CPI v2.2 validation",
-  "generated_utc": "2026-12-02T09:16:22Z",
+  "report": "PDC HSSE Control Tower - V2.4.1 Entity Normalization validation",
+  "generated_utc": "2026-12-02T10:38:19Z",
   "validation_scope": "STATIC validation only (schema, reference, lexical, layout, regression). No Power BI Desktop runtime validation was performed.",
   "summary": {
-    "PASS": 22,
+    "PASS": 25,
     "FAIL": 0,
-    "NOT TESTED": 17
+    "NOT TESTED": 19
   },
   "matrix": [
     {
@@ -30,7 +30,7 @@
       "test": "Every PBIR / platform JSON validates against its declared Microsoft JSON schema",
       "method": "static",
       "status": "PASS",
-      "evidence": "284 PASS, 0 FAIL, 15 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
+      "evidence": "284 PASS, 0 FAIL, 19 WARN (no $schema: BUILD_QA.json, diagramLayout.json). Baseline: 117 PASS / 0 FAIL."
     },
     {
       "id": "S04",
@@ -78,7 +78,7 @@
       "test": "Every table / column / measure referenced by report visuals, filters and sorts exists",
       "method": "static",
       "status": "PASS",
-      "evidence": "497 field references checked, 0 unresolved"
+      "evidence": "496 field references checked, 0 unresolved"
     },
     {
       "id": "M02",
@@ -155,7 +155,7 @@
     {
       "id": "R04",
       "category": "Regression",
-      "test": "Frozen Consultant Performance Intelligence page: byte-identical + all indirect dependencies unchanged",
+      "test": "Frozen Consultant Performance Intelligence page: byte-identical; dependencies unchanged or changed only by the authorised V2.4.1 additive entity normalization",
       "method": "static",
       "status": "PASS",
       "evidence": "tools/qa/protection_check.py: PROTECTION PASS; 12 checks (hashes, positions, measures, tables, relationships, Power Query, theme, report settings). Other pages were intentionally redesigned."
@@ -183,6 +183,30 @@
       "method": "static review",
       "status": "PASS",
       "evidence": "Achievement/rates exclude blank Achievement_Pct (v2.1 logic retained); [Missing KPI Values] is a separate data-state count; register measures return 'Source Not Connected' instead of 0."
+    },
+    {
+      "id": "R08",
+      "category": "Regression",
+      "test": "V2.4.1: zero design change - geometry of all 7 pages / 269 visuals identical; only the authorised report file changed; measures, relationships and existing columns unchanged",
+      "method": "static",
+      "status": "PASS",
+      "evidence": "tools/qa/release_fingerprint.py compare vs docs/qa/v2.4.1/BEFORE_fingerprint.json: FINGERPRINT PASS | PASS  Visual geometry identical on ALL pages (x, y, width, height, z, tab order, type; page canvas) | PASS  Report files: only the documented, authorised files changed | PASS  All existing measures unchanged (expression, format, folder) | PASS  Relationships unchanged | PASS  No existing column removed or retyped"
+    },
+    {
+      "id": "S09",
+      "category": "Static",
+      "test": "V2.4.1: Power Query (M) parses and every identifier resolves",
+      "method": "tools/qa/m_lint.py (negative controls: missing comma, unknown step, bracket)",
+      "status": "PASS",
+      "evidence": "M lint: 41 M queries/partitions parsed, 0 finding(s) -> PASS"
+    },
+    {
+      "id": "S10",
+      "category": "Static",
+      "test": "V2.4.1: governed entity master valid (locked consultant mapping, fictional contractors, unique names, no placeholder words, no reference-list company in any master file)",
+      "method": "tools/entity_master.py --check",
+      "status": "PASS",
+      "evidence": "ENTITY MASTER CHECK PASS - 20 consultants (locked mapping), 12 fictional contractors, 12 source-map rows, 4 departments, 4 areas, 1980 catalogue slots in 20 groups, 0 frozen project bindings"
     },
     {
       "id": "F01",
@@ -307,13 +331,29 @@
     {
       "id": "D02",
       "category": "Data reconciliation",
-      "test": "Week 39 workbook audit (20 workbooks, 12,177 rows, 8,514 required, 8,116 entered, 27 ready, 0 evidence)",
+      "test": "V2.4.1 Entity_Normalization_Check: all 16 rows PASS (grain, values, checksums, keys, 1:1 names, 0 placeholders, row fingerprint)",
       "method": "requires sources",
       "status": "NOT TESTED",
       "evidence": "Source files not in the supplied package (only the PBIP was supplied); model cache.abf is XPress9-compressed and cannot be read without the AS engine. Use Model Assurance section D after refresh."
     },
     {
       "id": "D03",
+      "category": "Data reconciliation",
+      "test": "V2.4.1 Entity_Master_Review: every consultant / contractor / project / department / area MAPPED",
+      "method": "requires sources",
+      "status": "NOT TESTED",
+      "evidence": "Source files not in the supplied package (only the PBIP was supplied); model cache.abf is XPress9-compressed and cannot be read without the AS engine. Use Model Assurance section D after refresh."
+    },
+    {
+      "id": "D04",
+      "category": "Data reconciliation",
+      "test": "Week 39 workbook audit (20 workbooks, 12,177 rows, 8,514 required, 8,116 entered, 27 ready, 0 evidence)",
+      "method": "requires sources",
+      "status": "NOT TESTED",
+      "evidence": "Source files not in the supplied package (only the PBIP was supplied); model cache.abf is XPress9-compressed and cannot be read without the AS engine. Use Model Assurance section D after refresh."
+    },
+    {
+      "id": "D05",
       "category": "Data reconciliation",
       "test": "Mandatory KPI baseline (34 KPIs: 11 lagging / 23 leading; readiness 11/4/4/15)",
       "method": "requires sources",

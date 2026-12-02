@@ -39,6 +39,25 @@ WORST = {
 }
 NUMERIC_WORST = 7          # e.g. "100.0%", "-12.3", "12,177"
 
+# V2.4.1: entity-name measures are assessed against the LONGEST governed name in the entity master (or the earlier, longer
+# assumption if that is longer) - so a longer name in the master can never slip past the text-fit gate.
+ENTITY_WORST_SOURCE = {"Consultant Display Name": ("consultants_master.csv", "Consultant_Name"),
+                       "Project Consultant Display": ("consultants_master.csv", "Consultant_Name"),
+                       "Project Contractor Display": ("contractors_master.csv", "Contractor_Display_Name"),
+                       "Project Department Display": ("departments_master.csv", "Department_Name"),
+                       "Project Display": ("project_name_catalogue.csv", "Project_Name")}
+def _longest_in_master(fn, col):
+    import csv
+    try:
+        with open(os.path.join(root, "entity_master", fn), encoding="utf-8") as f:
+            return max((r[col] for r in csv.DictReader(f) if r.get(col)), key=len, default="")
+    except OSError:
+        return ""
+ENTITY_WORST = {}
+for _m, (_fn, _col) in ENTITY_WORST_SOURCE.items():
+    _v = _longest_in_master(_fn, _col); ENTITY_WORST[_m] = {"master_longest": _v, "file": _fn, "previous_assumption": WORST.get(_m, "")}
+    if len(_v) > len(WORST.get(_m, "")): WORST[_m] = _v
+
 def px(text, pt): return len(text) * pt * PT * GLYPH
 def lit(o, default=None):
     try: return o["expr"]["Literal"]["Value"]

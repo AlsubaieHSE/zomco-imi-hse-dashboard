@@ -12,13 +12,18 @@ import argparse, csv, datetime, glob, hashlib, json, os, re, shutil, subprocess,
 HERE = os.path.dirname(os.path.abspath(__file__))
 PROJ = os.path.dirname(HERE)                       # pdc-hsse-control-tower
 REPO = os.path.dirname(PROJ)
-VERSION, DATE = "V2.4 Executive Design Perfection", "2026-12-02"
-NAME = "PDC HSSE Control Tower V2.4 - Executive Design Perfection"
+VERSION, DATE = "V2.4.1 Entity Normalization", "2026-12-02"
+NAME = "PDC_HSSE_Control_Tower_V2.4.1_Entity_Normalization"
 TOP = "PDC_HSSE"
 BASELINE_COMMIT = "154140b"                        # v2.1 as received
-PREV_ZIP = os.path.join(REPO, "releases", "PDC_PowerBI_V2_2_Consultant_Performance_2026-12-01.zip")
-CACHE_MEMBER = "PDC_KPI_Dashboard.SemanticModel/.pbi/cache.abf"
 PY = [sys.executable, "-I"]
+# V2.4.1: the only report file this release may change (stale saved slicer selection on a placeholder project name)
+AUTHORISED_REPORT_FILES = ["PDC_KPI_Dashboard.Report/definition/pages/c162e60030ed50058770/visuals/f1b2c3d4e5f6a7b80003/visual.json"]
+BEFORE_FINGERPRINT = os.path.join(PROJ, "docs", "qa", "v2.4.1", "BEFORE_fingerprint.json")
+ENTITY_DIR = os.path.join(PROJ, "entity_master")
+# governed entity master -> Data\master (the model reads the first seven; the consolidated export is informational)
+MASTER_FILES = ["consultants_master.csv", "contractors_master.csv", "project_name_catalogue.csv", "departments_master.csv",
+                "operation_areas_master.csv", "projects_master.csv", "contractor_source_map.csv", "entity_master.csv", "entity_master.json"]
 
 ap = argparse.ArgumentParser(); ap.add_argument("--data"); ap.add_argument("--schema-cache", default=os.path.join(PROJ, ".schema-cache"))
 args = ap.parse_args([] if __name__ != "__main__" else None)
@@ -36,9 +41,27 @@ SOURCES = [
     {"id": "SRC-03", "rel": r"source\Consultants\<consultant>\Data_Export.csv", "req": "Required (one per consultant; baseline 20)", "kind": "csvset",
      "glob": "Data_Export.csv", "cols": spec["FactData_Raw"]["cols"],
      "queries": "FilePath_Fact_Data (folder) → FactData_Raw", "feeds": "FactKPI, DimProject, DimConsultant"},
-    {"id": "SRC-04", "rel": r"source\Master\Consultant_Master.csv", "req": "Optional", "kind": "csv",
-     "cols": ["Consultant_ID", "Consultant_Name", "Consultant_Company", "Identity_Verification_Status"],
-     "queries": "FilePath_Consultant_Master → Consultant_Master_Raw", "feeds": "DimConsultant (company, verification)"},
+    {"id": "SRC-04", "rel": r"master\consultants_master.csv", "req": "Required (governed entity master - packaged)", "kind": "master",
+     "cols": ["Consultant_ID", "Consultant_Name", "Consultant_Display_Name", "Consultant_Short_Name", "Consultant_Company", "Entity_Source_Type"],
+     "queries": "FilePath_Consultant_Master → Entity_Consultants_Raw", "feeds": "DimConsultant, FactKPI[Consultant_Name]"},
+    {"id": "SRC-07", "rel": r"master\contractors_master.csv", "req": "Required (governed entity master - packaged)", "kind": "master",
+     "cols": ["Contractor_ID", "Contractor_Name", "Contractor_Display_Name", "Contractor_Short_Name", "Entity_Source_Type"],
+     "queries": "FilePath_Contractor_Master → Entity_Contractors_Raw", "feeds": "fnNormalizeContractors → DimProject, FactKPI"},
+    {"id": "SRC-08", "rel": r"master\project_name_catalogue.csv", "req": "Required (governed entity master - packaged)", "kind": "master",
+     "cols": ["Operation_Area_Code", "Department_Code", "Slot", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Entity_Source_Type"],
+     "queries": "FilePath_Project_Catalogue → Entity_ProjectCatalogue_Raw", "feeds": "DimProject (catalogue binding) → FactKPI[Project_Name]"},
+    {"id": "SRC-09", "rel": r"master\departments_master.csv", "req": "Required (governed entity master - packaged)", "kind": "master",
+     "cols": ["Department_Code", "Department_Name", "Department_Short_Name", "Entity_Source_Type"],
+     "queries": "FilePath_Department_Master → Entity_Departments_Raw", "feeds": "fnNormalizeDepartments → DimProject, FactKPI"},
+    {"id": "SRC-10", "rel": r"master\operation_areas_master.csv", "req": "Required (governed entity master - packaged)", "kind": "master",
+     "cols": ["Operation_Area_Code", "Operation_Area_Name", "Operation_Area_Short_Name", "Entity_Source_Type"],
+     "queries": "FilePath_Operation_Area_Master → Entity_OperationAreas_Raw", "feeds": "DimProject[Operation_Area_Name]"},
+    {"id": "SRC-11", "rel": r"master\projects_master.csv", "req": "Optional (frozen bindings; header-only = catalogue binding)", "kind": "master",
+     "cols": ["Contract_No", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Entity_Source_Type"],
+     "queries": "FilePath_Project_Master → Entity_Projects_Raw", "feeds": "DimProject (frozen names take precedence)"},
+    {"id": "SRC-12", "rel": r"master\contractor_source_map.csv", "req": "Optional (exported name → Contractor_ID)", "kind": "master",
+     "cols": ["Source_Contractor_Name", "Contractor_ID"],
+     "queries": "FilePath_Contractor_Source_Map → Entity_ContractorSourceMap_Raw", "feeds": "fnNormalizeContractors"},
     {"id": "SRC-05", "rel": r"source\Consultants\<consultant>\Submission_Register.csv", "req": "Optional", "kind": "csvset",
      "glob": "Submission_Register.csv", "cols": [],
      "queries": "FolderPath_Consultants → Submission_Register_Raw", "feeds": "Fact_ConsultantSubmission"},
@@ -58,7 +81,7 @@ def verify_sources(data_root):
     out = []
     for s in SOURCES:
         r = {"id": s["id"], "expected": s["rel"], "requirement": s["req"], "queries": s["queries"], "feeds": s["feeds"]}
-        if s["kind"] in ("xlsx", "csv", "anchor"):
+        if s["kind"] in ("xlsx", "csv", "anchor", "master"):
             p = os.path.join(data_root, *s["rel"].split("\\"))
             r["included"] = os.path.isfile(p)
             if not r["included"]:
@@ -76,10 +99,12 @@ def verify_sources(data_root):
                     miss = [c for c in cols if c not in hdr]
                     if miss: problems.append(f"'{sheet}' missing columns {miss}")
                 r["verification"] = "VERIFIED — sheets and required columns present" if not problems else "SCHEMA_ERROR — " + "; ".join(problems)
-            elif s["kind"] == "csv":
-                hdr = next(csv.reader(open(p, encoding="utf-8-sig")), [])
+            elif s["kind"] in ("csv", "master"):
+                rows = list(csv.reader(open(p, encoding="utf-8-sig")))
+                hdr = rows[0] if rows else []
                 miss = [c for c in s["cols"] if c not in hdr]
-                r["verification"] = "VERIFIED" if not miss else f"SCHEMA_ERROR — missing {miss}"
+                r["rows"] = max(0, len(rows) - 1)
+                r["verification"] = (f"VERIFIED — {r['rows']} row(s), required columns present" if not miss else f"SCHEMA_ERROR — missing {miss}")
             else:
                 r["verification"] = "present (not read by the model)"
         else:
@@ -105,20 +130,17 @@ def stage(tmp):
     ign = shutil.ignore_patterns("localSettings.json", "cache.abf", "__pycache__")
     for d in ("PDC_KPI_Dashboard.Report", "PDC_KPI_Dashboard.SemanticModel"):
         shutil.copytree(os.path.join(PROJ, d), os.path.join(proj, d), ignore=ign)
-    # cache.abf: carried from the previous release so pages render before the first refresh (see QA_REPORT)
-    cache_note = "not included"
-    if os.path.exists(PREV_ZIP):
-        with zipfile.ZipFile(PREV_ZIP) as z:
-            if CACHE_MEMBER in z.namelist():
-                os.makedirs(os.path.join(proj, "PDC_KPI_Dashboard.SemanticModel", ".pbi"), exist_ok=True)
-                with z.open(CACHE_MEMBER) as src, open(os.path.join(proj, *CACHE_MEMBER.split("/")), "wb") as dst:
-                    shutil.copyfileobj(src, dst)
-                cache_note = "included (v2.1 data cache; stale until refreshed)"
+    # cache.abf: DELIBERATELY NOT INCLUDED from V2.4.1 - the earlier data cache holds the placeholder entity names
+    # ("Demo Consultant 01", "Demo Contractor A", ...). The first refresh loads the governed names.
+    cache_note = ("not included (deliberate, V2.4.1): the previous cache held the placeholder entity names; "
+                  "the report opens without data until the first refresh")
     # Data (= pDataRoot)
     data = os.path.join(root, "Data")
-    for d in (r"source\Consultants", r"source\Master", "documentation"):
+    for d in (r"source\Consultants", "master", "documentation"):
         os.makedirs(os.path.join(data, *d.split("\\")), exist_ok=True)
     shutil.copy2(os.path.join(PROJ, "release_templates", "README_DATA.md"), data)
+    for f in MASTER_FILES:                                     # governed entity master (not source data)
+        shutil.copy2(os.path.join(ENTITY_DIR, f), os.path.join(data, "master", f))
     copied = []
     if args.data:   # only files named in the manifest are packaged
         for s in SOURCES:
@@ -136,7 +158,10 @@ def stage(tmp):
     for extra in ("CONSULTANT_PAGE_PROTECTION_REPORT.md", "POWER_BI_DESKTOP_ACCEPTANCE_CHECKLIST.md", "PDF_EXPORT_ACCEPTANCE_CHECKLIST.md",
                   "DESIGN_SYSTEM.json", "DESIGN_SYSTEM_GUIDELINES.md", "CONSULTANT_APPROVED_BASELINE.json", "CONSULTANT_RESTORATION_REPORT.md",
                   "VISUAL_GEOMETRY_AUDIT.json", "PAGE_BY_PAGE_VISUAL_QA.md", "EXECUTIVE_REPORTING_SPECIFICATION.md", "TECHNICAL_CHANGE_LOG.md",
-                  "PRESENTATION_NOTES_AR.md"):
+                  "PRESENTATION_NOTES_AR.md",
+                  # V2.4.1 deliverables
+                  "ENTITY_MAPPING_BEFORE_AFTER.md", "ENTITY_MAPPING_BEFORE_AFTER.csv", "FULL_PROJECT_MASTER.md",
+                  "VISUAL_GEOMETRY_REGRESSION_REPORT.md", "DATA_INTEGRITY_RECONCILIATION_REPORT.md", "SOURCE_CONFIGURATION_GUIDE.md"):
         if os.path.exists(os.path.join(PROJ, extra)): shutil.copy2(os.path.join(PROJ, extra), root)
     return root, cache_note, copied
 
@@ -154,6 +179,14 @@ def run_checks(root, work):
     sh(PY + [os.path.join(q, "layout_check.py"), proj, os.path.join(work, "layout.json")])
     for k in ("schema", "semantic", "portability", "regression", "layout"):
         R[k] = json.load(open(os.path.join(work, k + ".json")))
+    # V2.4.1: Power Query lint, before/after fingerprint and entity master check - on the STAGED copy
+    ml = subprocess.run(PY + [os.path.join(q, "m_lint.py"), proj], capture_output=True, text=True)
+    R["m_lint"] = {"status": "PASS" if ml.returncode == 0 else "FAIL", "summary": (ml.stdout.strip().splitlines() or [ml.stderr[-300:]])[0]}
+    subprocess.run(PY + [os.path.join(q, "release_fingerprint.py"), "compare", proj, BEFORE_FINGERPRINT, os.path.join(work, "fingerprint.json"),
+                         os.path.join(work, "fingerprint.md")] + [a for f in AUTHORISED_REPORT_FILES for a in ("--allow-file", f)], capture_output=True, text=True)
+    R["fingerprint"] = json.load(open(os.path.join(work, "fingerprint.json")))
+    em = subprocess.run(PY + [os.path.join(HERE, "entity_master.py"), "--check", os.path.join(root, "Data", "master")], capture_output=True, text=True)
+    R["entity_master"] = {"status": "PASS" if em.returncode == 0 else "FAIL", "summary": em.stdout.strip()}
     lex = sh(PY + [os.path.join(q, "semantic_check.py"), proj, os.path.join(work, "semantic2.json")])
     R["lexical_issues"] = int(re.search(r"lexical balance issues: (\d+)", lex).group(1))
     # structure: pbip -> artifacts -> pbir -> semantic model
@@ -216,10 +249,13 @@ def verify_zip(zpath, staged_root, work):
     v["pbip_launcher_resolves_after_extract"] = os.path.isfile(os.path.join(os.path.normpath(os.path.join(proj, rep, pbir["datasetReference"]["byPath"]["path"])), "definition.pbism"))
     out = sh(PY + [os.path.join(HERE, "qa", "portability_check.py"), proj, os.path.join(work, "portability_extracted.json")])
     v["portability_after_extract"] = json.loads(out.splitlines()[0])["status"]
-    v["data_folders_present"] = all(os.path.isdir(os.path.join(exroot, "Data", *p.split("/"))) for p in ("source/Consultants", "source/Master", "documentation"))
+    v["data_folders_present"] = all(os.path.isdir(os.path.join(exroot, "Data", *p.split("/"))) for p in ("source/Consultants", "master", "documentation"))
+    v["entity_master_files_present"] = all(os.path.isfile(os.path.join(exroot, "Data", "master", f)) for f in MASTER_FILES)
+    v["cache_abf_absent"] = not glob.glob(os.path.join(exroot, "**", "cache.abf"), recursive=True)
     v["status"] = "PASS" if all([v["crc_test"] == "OK", v["single_top_folder"], v["no_backslash_or_absolute_entries"],
                                  v["extracted_files_hash_identical_to_staging"], v["pbip_launcher_resolves_after_extract"],
-                                 v["portability_after_extract"] == "PASS", v["data_folders_present"]]) else "FAIL"
+                                 v["portability_after_extract"] == "PASS", v["data_folders_present"],
+                                 v["entity_master_files_present"], v["cache_abf_absent"]]) else "FAIL"
     return v
 
 # ------------------------------------------------------------------ reports
@@ -243,6 +279,9 @@ def manifest_md(srcs, copied):
           ("Source files packaged in this release: " + ", ".join(copied)) if copied else
           "**No source files were supplied to the build, so none are packaged.** Nothing synthetic was created. "
           "Copy your files into `Data\\` or point `pDataRoot` at your existing folder (README_SETUP step 3).",
+          "", "The governed **entity master** (`Data\\master\\`, SRC-04 and SRC-07 to SRC-12) IS packaged: it holds display names only "
+          "(owner-approved illustrative consultant names, fictional contractor names, illustrative project names, department and area labels) - "
+          "no performance data. If `pDataRoot` points elsewhere, copy the `master` folder there too (SOURCE_CONFIGURATION_GUIDE.md).",
           "", "Data credentials / privacy levels are stored per machine by Power BI Desktop and are never part of a PBIP."]
     return "\n".join(L) + "\n"
 
@@ -268,6 +307,12 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
          row("58 original measures unchanged (expression + format)", not mm["removed"] and not mm["expression_changed"] and not mm["format_changed"],
              f"baseline {mm['baseline']}, current {mm['current']}"),
          row("Release gate: approved Consultant page identical (60 visuals x 11 attributes, 61 files)", True, "tools/qa/consultant_baseline.py verify - packaging aborts otherwise"),
+         row("**V2.4.1 zero-design-change proof:** geometry identical on ALL pages; only the authorised report file changed; measures, relationships and existing columns unchanged",
+             R["fingerprint"]["status"] == "PASS",
+             "; ".join(f"{c['status']} {c['check'].split(' (')[0]}" for c in R["fingerprint"]["checks"]) + f"; report files changed: {R['fingerprint']['report_files_changed']}"),
+         row("Power Query (M) lint: every query parses and every identifier resolves", R["m_lint"]["status"] == "PASS", R["m_lint"]["summary"]),
+         row("Governed entity master valid (locked consultant mapping, fictional contractors, no placeholder words, no real company names)",
+             R["entity_master"]["status"] == "PASS", R["entity_master"]["summary"].replace("|", "/")[:400]),
          row("7 pages preserved, order unchanged", st["page_count"] == 7 and st["all_pages_present"] and rg["pages"]["order_preserved"], f"{st['page_count']} pages"),
          row("Drill-through binding on Project & Contractor Performance", st["drillthrough_binding"], "pageBinding type Drillthrough"),
          row("No relationship removed; none bidirectional", not rg["relationships"]["removed"] and not rg["relationships"]["bidirectional_current"], f"{rg['relationships']['current']} relationships"),
@@ -286,39 +331,64 @@ def qa_md(R, srcs, budget, zipv, cache_note, prev_matrix):
             "All 7 pages render; Consultant Performance Intelligence renders", "Consultant / Area / Department / Contractor / Week slicers propagate",
             "Drill-through project → Project & Contractor Performance; Back button returns", "Model Assurance section 1 lists Source_Health",
             "Consultant Performance Intelligence identical to the approved state (frozen page)",
-            "Page navigator, matrix drill-down and 100% stacked visuals render on the upgraded pages"]
+            "Page navigator, matrix drill-down and 100% stacked visuals render on the upgraded pages",
+            "V2.4.1: consultants show the approved names (e.g. CNS-01 = Faisal Ahmed Al-Qahtani); no 'Demo' entity name on any page",
+            "V2.4.1: contractors show fictional names marked '(fictional)'; departments show full labels; Project & Contractor Performance project slicer opens on all projects",
+            "V2.4.1: long names (projects up to 60 characters) - check truncation in the 22 entity-name visuals listed in VISUAL_GEOMETRY_REGRESSION_REPORT.md, first the frozen Consultant page profile card (owner decision in that report)"]
     for i, t in enumerate(desk, 1): L.append(f"| DT-{i:02d} | {t} | NOT TESTED |")
     L += ["", "## 4. Refresh tests pending", "", "| ID | Test | Status |", "|---|---|---|"]
     ref = ["`Source_Health` preview: every Required row = OK", "Full refresh succeeds with optional sources absent",
            "No `DataSource.NotFound` referencing `C:\\Users\\af240` or any other previous path", "Privacy-level prompt handled (Organizational)",
-           "`Required Sources Not OK` = 0 after refresh", "Refresh succeeds after moving `PDC_HSSE` to a different folder and only changing `pDataRoot`"]
+           "`Required Sources Not OK` = 0 after refresh", "Refresh succeeds after moving `PDC_HSSE` to a different folder and only changing `pDataRoot`",
+           "V2.4.1: `Source_Health` entity-master rows (consultants, contractors, project catalogue, departments, operation areas) = OK"]
     for i, t in enumerate(ref, 1): L.append(f"| RT-{i:02d} | {t} | NOT TESTED |")
     L += ["", "## 5. Data reconciliation pending", "", "| ID | Check | Status |", "|---|---|---|",
           "| DR-01 | 99 Contract_No / 20 consultants / 12 contractors / 4 areas (Model Assurance D) | NOT TESTED — sources not supplied |",
           "| DR-02 | Week 39 audit: 12,177 rows, 8,514 required, 8,116 entered, 27 ready, 0 evidence | NOT TESTED — workbooks not supplied |",
           "| DR-03 | Mandatory KPI baseline 34 (11 lagging / 23 leading; readiness 11/4/4/15) | NOT TESTED — KPI master not supplied |",
           "| DR-04 | Cross-page equality: CPI Achievement (KPI-weighted) = Executive Overview Current Week Achievement | NOT TESTED — needs refresh |",
+          "| DR-05 | V2.4.1 `Entity_Normalization_Check`: all 16 rows PASS (rows, values, checksums, weeks, keys, 1:1 names, 0 placeholders, row fingerprint) | NOT TESTED — needs refresh |",
+          "| DR-06 | V2.4.1 `Entity_Master_Review`: no UNMAPPED / COLLISION / PLACEHOLDER_REMAINING row | NOT TESTED — needs refresh |",
+          "| DR-07 | V2.4.1 freeze `Entity_Project_Master` (99 rows) as `Data\\master\\projects_master.csv`; next refresh: every binding method = Frozen | NOT TESTED — needs refresh |",
           "", "## Notes", "",
-          f"* `cache.abf`: {cache_note}. Before the first refresh, pages may show data the previous developer loaded — this is **not** evidence that your sources work.",
+          f"* `cache.abf`: {cache_note}. **Refresh is mandatory**: until then the pages are empty. The model has no saved data, so nothing on screen predates your own refresh.",
           f"* Earlier static matrix (v2.2): {prev_matrix}. Full machine-readable results: `Docs/qa/`.",
           f"* ZIP SHA-256 is recorded next to the ZIP in the repository (`releases/{NAME}.verification.json`)."]
     return "\n".join(l for l in L if l is not None) + "\n"
 
 # ------------------------------------------------------------------ main
 def release_gate():
-    """V2.4 RELEASE GATE: packaging is refused if the approved Consultant page changed in ANY attribute."""
+    """RELEASE GATE. V2.4: refused if the approved Consultant page changed in ANY attribute.
+    V2.4.1 adds: zero geometry change on ALL pages and no unauthorised report-file / measure / relationship / column change
+    (before/after fingerprint), a clean Power Query lint, the frozen-page dependency check and the entity master check."""
     r = subprocess.run(PY + [os.path.join(HERE, "qa", "consultant_baseline.py"), "verify", PROJ,
                              os.path.join(PROJ, "CONSULTANT_APPROVED_BASELINE.json"), os.path.join(PROJ, "docs", "qa", "consultant_gate.md")],
                        capture_output=True, text=True)
     print(r.stdout.strip())
     if r.returncode != 0:
         sys.exit("RELEASE BLOCKED: Consultant Performance Intelligence differs from CONSULTANT_APPROVED_BASELINE.json")
+    q = os.path.join(HERE, "qa")
+    fp = subprocess.run(PY + [os.path.join(q, "release_fingerprint.py"), "compare", PROJ, BEFORE_FINGERPRINT,
+                              os.path.join(PROJ, "docs", "qa", "v2.4.1", "AFTER_fingerprint_compare.json"),
+                              os.path.join(PROJ, "docs", "qa", "v2.4.1", "fingerprint_compare.md")]
+                        + [a for f in AUTHORISED_REPORT_FILES for a in ("--allow-file", f)], capture_output=True, text=True)
+    print(fp.stdout.strip())
+    if fp.returncode != 0:
+        sys.exit("RELEASE BLOCKED: before/after fingerprint FAILED (geometry, report file, measure, relationship or column change)")
+    for label, cmd in [("Power Query lint", [os.path.join(q, "m_lint.py"), PROJ]),
+                       ("frozen-page dependency check", [os.path.join(q, "protection_check.py"), PROJ, os.path.join(PROJ, "docs", "qa", "protection_check.md")]),
+                       ("entity master check", [os.path.join(HERE, "entity_master.py"), "--check", ENTITY_DIR])]:
+        x = subprocess.run(PY + cmd, capture_output=True, text=True)
+        print((x.stdout.strip().splitlines() or [""])[0])
+        if x.returncode != 0:
+            sys.exit(f"RELEASE BLOCKED: {label} FAILED\n{x.stdout[-1500:]}")
     a = subprocess.run(PY + [os.path.join(HERE, "qa", "visual_audit.py"), PROJ, os.path.join(PROJ, "VISUAL_GEOMETRY_AUDIT.json")], capture_output=True, text=True)
     audit = json.load(open(os.path.join(PROJ, "VISUAL_GEOMETRY_AUDIT.json")))
     bad = [p["displayName"] for k, p in audit["pages"].items() if p["geometry_status"] != "PASS" or (not p["frozen"] and p["text_fit_predicted_truncations"])]
     if bad:
         sys.exit(f"RELEASE BLOCKED: geometry/text-fit failures on {bad}")
-    print("RELEASE GATE PASS: frozen page identical; geometry PASS on all pages; 0 predicted truncations on editable pages")
+    print("RELEASE GATE PASS: frozen page identical; zero geometry change and no unauthorised change (fingerprint); "
+          "M lint clean; entity master valid; geometry PASS on all pages; 0 predicted truncations on editable pages")
 
 def main():
     release_gate()
@@ -344,7 +414,9 @@ def main():
         res = {"release": NAME, "version": VERSION, "zip_verification": v2, "path_budget": budget, "sources": srcs,
                "static": {"schema_fail": R["schema"]["fail"], "semantic_fail": R["semantic"]["summary"]["fail"], "lexical": R["lexical_issues"],
                           "portability": R["portability"]["status"], "structure": R["structure"],
-                          "measures": R["regression"]["measures"], "relationships_removed": R["regression"]["relationships"]["removed"]},
+                          "measures": R["regression"]["measures"], "relationships_removed": R["regression"]["relationships"]["removed"],
+                          "m_lint": R["m_lint"], "fingerprint": {"status": R["fingerprint"]["status"], "report_files_changed": R["fingerprint"]["report_files_changed"],
+                                                                 "checks": R["fingerprint"]["checks"]}, "entity_master": R["entity_master"]},
                "operationally_validated": False}
         json.dump(res, open(os.path.join(REPO, "releases", NAME + ".verification.json"), "w"), indent=2)
         print(json.dumps({"zip": zpath, "status": v2["status"], "sha256": v2["sha256"], "entries": v2["entries"],

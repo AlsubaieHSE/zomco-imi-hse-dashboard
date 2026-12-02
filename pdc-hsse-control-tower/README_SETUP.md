@@ -1,4 +1,4 @@
-# README_SETUP — PDC HSSE Control Tower (portable release)
+# README_SETUP — PDC HSSE Control Tower (portable release, V2.4.1 Entity Normalization)
 
 **Goal:** Download → transfer via Teams → extract → open the PBIP → set one parameter (`pDataRoot`) → refresh → use the dashboard.
 
@@ -19,6 +19,7 @@ PDC_HSSE\
 │   └─ PDC_KPI_Dashboard.SemanticModel\
 ├─ Data\                    ← = pDataRoot (default C:\PDC_HSSE\Data)
 │   ├─ README_DATA.md
+│   ├─ master\              ← governed ENTITY MASTER (display names) - included, read by the model
 │   ├─ source\              ← KPI master workbook; Consultants\ with each consultant's Data_Export.csv
 │   └─ documentation\       ← KPI governance change log
 ├─ Docs\                    ← technical, executive and Arabic documentation
@@ -55,6 +56,9 @@ The source files are **not included** in this release (see `SOURCE_MANIFEST.md`)
   Your existing project folder (`…\PDC_KPI_Project_Step1\`) already has exactly this layout. Copy its `source` and `documentation` folders into `Data\`.
 
 * **Option B — point at your existing folder.** Leave the files where they are and set `pDataRoot` to the folder that **contains** `source` and `documentation` (for example `C:\Users\<you>\Downloads\PDC_KPI_Project_Step1`).
+  **Also copy the `master` folder** from `C:\PDC_HSSE\Data\master` into that folder, next to `source` and `documentation`. The model reads every entity display name (consultants, contractors, projects, departments, areas) from `<pDataRoot>\master\` (see `SOURCE_CONFIGURATION_GUIDE.md`).
+
+The `Data\master` folder is **already in place** for Option A. It holds display names only, no performance data.
 
 ## 4. Open the project and set `pDataRoot`
 
@@ -81,9 +85,13 @@ The source files are **not included** in this release (see `SOURCE_MANIFEST.md`)
 | `SCHEMA_ERROR` | File found, but a sheet or column that refresh needs is missing (named in *Detail*) | Use the correct workbook version; do not rename sheets or columns |
 | `NOT PROVIDED` (Optional) | Optional governed source is absent | Nothing to do. The page shows "Source Not Connected" |
 
+The five **Entity master** rows (consultants, contractors, project name catalogue, departments, operation areas) are **Required**: if they show `MISSING`, the `master` folder is not under `pDataRoot` (step 3).
+
 4. **Close & Apply.**
 
-## 6. Refresh
+## 6. Refresh (mandatory - the release ships without saved data)
+
+The release does **not** include the old data cache (it held the placeholder names), so every page is **empty until you refresh**.
 
 1. **Home → Refresh**.
 2. If Desktop asks *"Information is required about data privacy"*:
@@ -98,6 +106,8 @@ The source files are **not included** in this release (see `SOURCE_MANIFEST.md`)
 3. Section **D** shows the entity counts: consultants, projects, contractors and conflicts.
 4. Open **Consultant Performance Intelligence**, pick a consultant, then right-click a project → **Drill through → Project & Contractor Performance**.
 5. Follow the acceptance script in `Docs\04_QA_Report.md` if you want a full test.
+6. **V2.4.1 entity check:** Home → Transform data → in the Queries pane open **Entity_Normalization_Check** (every row must read `PASS`) and **Entity_Master_Review** (no `UNMAPPED`, `COLLISION` or `PLACEHOLDER_REMAINING`). Details: `DATA_INTEGRITY_RECONCILIATION_REPORT.md`.
+7. **Freeze the project names (recommended, once):** open **Entity_Project_Master**, copy the table and save it as `<pDataRoot>\master\projects_master.csv` (steps in `FULL_PROJECT_MASTER.md`).
 
 ## 8. If something fails, send these back to Claude Code
 
@@ -115,7 +125,8 @@ The source files are **not included** in this release (see `SOURCE_MANIFEST.md`)
 | `Expression.Error: The column 'X' of the table wasn't found` | A workbook or CSV column was renamed or removed | Source_Health → *Detail* names the column |
 | `Formula.Firewall: … rebuild this data combination` | Privacy levels are not set on this machine | Step 6.2 |
 | Path too long / file not found while opening the PBIP | Extracted too deep | Re-extract to `C:\` (step 2) |
-| Pages show data before you refreshed | `cache.abf` holds the last data the previous developer loaded. It is **not** your data | Refresh (step 6) |
+| Pages are empty after opening | Expected: V2.4.1 ships without saved data | Refresh (step 6) |
+| Names read `CNS-01 - not in entity master`, `Unbound project …` or `Unmapped contractor …` | The entity master files are not under `<pDataRoot>\master\` | Step 3 (Option B: copy the `master` folder); check Source_Health |
 
 ## Limitation: why one parameter is still needed
 

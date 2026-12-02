@@ -422,11 +422,54 @@ table FactKPI
 
 		annotation SummarizationSetBy = Automatic
 
+	column Department_Code
+		dataType: string
+		lineageTag: 1e787de7-8916-4ed9-b48e-868d00f75ff9
+		summarizeBy: none
+		sourceColumn: Department_Code
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_ID
+		dataType: string
+		lineageTag: 563e8ae5-2550-4192-a943-deddf95b10a5
+		summarizeBy: none
+		sourceColumn: Contractor_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Consultant_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 67328cf4-cadb-4073-adc4-c894c975b41b
+		summarizeBy: none
+		sourceColumn: Consultant_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Project_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 3714cd5a-16bc-49d2-9aa9-fa849dbe1b12
+		summarizeBy: none
+		sourceColumn: Project_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contractor_Name_Source
+		dataType: string
+		isHidden
+		lineageTag: 4fd1281e-5ce9-4311-84b4-804a483ae8cc
+		summarizeBy: none
+		sourceColumn: Contractor_Name_Source
+
+		annotation SummarizationSetBy = Automatic
+
 	partition FactKPI = m
 		mode: import
 		source =
 				let
-				   Source = FactData_Raw,
+				   Source = FactData_Normalized,
 				   // Remove source-calculated Status_Key because FactKPI recalculates
 				   // the governed status centrally
 				   RemovedSourceStatusKey =

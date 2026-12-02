@@ -1,9 +1,9 @@
 {
   "root": "/home/user/zomco-imi-hse-dashboard/pdc-hsse-control-tower",
-  "files": 299,
+  "files": 303,
   "pass": 284,
   "fail": 0,
-  "warn": 15,
+  "warn": 19,
   "results": [
     {
       "file": "BUILD_QA.json",
@@ -2057,7 +2057,27 @@
       "check": "no $schema declared"
     },
     {
+      "file": "docs/qa/v2.4.1/AFTER_fingerprint_compare.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "docs/qa/v2.4.1/BEFORE_fingerprint.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "docs/qa/v2.4.1/ENTITY_DISPLAY_IMPACT.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
       "file": "docs/qa/validation_report.json",
+      "status": "WARN",
+      "check": "no $schema declared"
+    },
+    {
+      "file": "entity_master/entity_master.json",
       "status": "WARN",
       "check": "no $schema declared"
     },
