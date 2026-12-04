@@ -47,3 +47,24 @@ Tool: `pdc_recovery` (06_Workbook_Generator/pdc_recovery). Every output field is
 * The two recovered `entity_master.json` versions (they differ in `Entity_Source_Type`) and `entity_master.csv`: the
   V2.4.1 governed master is the one dictionary; the recovered ones are superseded and their previous contractor and
   company labels are not shown anywhere (the mapping file cites their original cell instead).
+
+## 5. V3.2 - weeks 1-38 (`pdc_recovery.history`)
+
+Source: `data.json` weeks 1-38 (`SYNTHETIC_HISTORICAL_PROTOTYPE`). Baseline: the accepted V3.1 release ZIP, whose data root is
+copied byte-identical; the history is written to `source/Consultants/History_W01-W38/<Consultant_ID>/Data_Export.csv`.
+Field table: `11_Historical_Integration/FIELD_PROVENANCE_History.csv`.
+
+| Rule | Detail |
+|---|---|
+| Grain | one row per data.json project x KPI x week 1-38: 99 x 123 x 38 = 462,726, unique together with week 39 |
+| KPI_Value | COPIED: uint16 / `meta.scale[k]`; null code 65535 -> blank (5,845 blanks) |
+| Target | COPIED: `kpis[].target` - KPI-level (no weekly target exists in any source); equal to the KPI master for all 123 |
+| Achievement_Pct, Status_Key, RAG_Status | DERIVED with the V3.1 rule (KPI master direction); the model recomputes its own |
+| IDs, area, department, contractor | COPIED from data.json and checked against the frozen week-39 record (run refused on any difference) |
+| Names | GOVERNED: taken from the frozen week-39 record (V2.4.1 consultant, project and fictional contractor names) |
+| Performance_Profile, Source_ID, KPI_Name | CARRIED from the frozen week-39 record / KPI master (not week-dependent) |
+| Week_Label, Record_Key | DERIVED: `Week<n>`; `{C}|{P}|{K}|{Y}|{W2}` |
+| Deficiency, Corrective_Action, Action_Owner, Due_Date, Closure_Status | NOT IN SOURCE - blank |
+| Source_File | `data.json - SYNTHETIC_HISTORICAL_PROTOTYPE` |
+| Demo_Flag | `DEMO` |
+| Not created | submission register rows, evidence rows, receipts, accountability scores, weeks 40-52 |

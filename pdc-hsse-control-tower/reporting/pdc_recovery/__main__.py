@@ -274,9 +274,20 @@ def main():
     r.add_argument("--audit", help="W39_INTEGRATION_AUDIT.md (optional; per-consultant reference figures)")
     r.add_argument("--master", required=True, help="the V2.4.1 governed entity master folder")
     r.add_argument("--out", required=True)
+    h = sp.add_parser("history", help="V3.2: add data.json weeks 1-38 to the accepted V3.1 data root (week 39 frozen)")
+    h.add_argument("--datajson", required=True)
+    h.add_argument("--baseline-zip", required=True, help="the accepted V3.1 release ZIP (its week-39 data root and workbooks)")
+    h.add_argument("--out", required=True)
     a = ap.parse_args()
     if os.path.exists(a.out) and os.listdir(a.out):
         sys.exit(f"refused: output folder is not empty: {a.out}")
+    if a.cmd == "history":
+        from . import history
+        s = history.integrate(a.datajson, a.baseline_zip, a.out)
+        print(json.dumps({k: s[k] for k in ("result", "rows", "dims")}, indent=1))
+        for g in s["gates"]:
+            print(f"  {g['status']:<5} {g['id']} {g['check']}: {g['detail'][:150]}")
+        return 0 if s["result"] == "PASS" else 1
     return run(a)
 
 

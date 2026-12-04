@@ -1,0 +1,128 @@
+{
+  "release": "PDC_HSSE_Integrated_Reporting_Package_V3.2",
+  "status": "INTEGRATED W01-W39 DEMONSTRATION - all build gates PASS",
+  "zip_verification": {
+    "zip": "PDC_HSSE_Integrated_Reporting_Package_V3.2.zip",
+    "size_bytes": 21362242,
+    "sha256": "428ba9c112bc5fc3773122f3ed2df7fd3faa9c01aade005f2faa407682b5d7ac",
+    "crc_test": "OK",
+    "entries": 305,
+    "single_top_folder": true,
+    "no_backslash_or_absolute_entries": true,
+    "extracted_files_hash_identical_to_staging": true,
+    "mismatches": [],
+    "portability_after_extract": "PASS",
+    "status": "PASS"
+  },
+  "gates": [
+    {
+      "gate": "History integration H01-H12",
+      "status": "PASS",
+      "evidence": "H01 PASS; H02 PASS; H03 PASS; H04 PASS; H05 PASS; H06 PASS; H07 PASS; H08 PASS; H09 PASS; H10 PASS; H11 PASS; H12 PASS"
+    },
+    {
+      "gate": "Week 39 workbooks unchanged (SHA-256 = V3.1)",
+      "status": "PASS",
+      "evidence": "20/20 consultant workbooks identical; template carried"
+    },
+    {
+      "gate": "Week 39 records immutable (record level)",
+      "status": "PASS",
+      "evidence": "12,177 records; value 0, target 0, entity 0, key 0 differences; V3.1 files changed 0"
+    },
+    {
+      "gate": "LibreOffice recalculation of every workbook",
+      "status": "PASS",
+      "evidence": "505366 cells, 0 differences"
+    },
+    {
+      "gate": "Power BI regression (static, vs V2.4.1)",
+      "status": "PASS",
+      "evidence": "22 PASS of 23 static checks; R18 DEFERRED; Desktop checks NOT TESTED"
+    },
+    {
+      "gate": "Generator self-test (TEST FIXTURE)",
+      "status": "PASS",
+      "evidence": "PASS (25/25)"
+    },
+    {
+      "gate": "Portability scan of every packaged file",
+      "status": "PASS",
+      "evidence": "no absolute or machine-specific path; allow-listed: 1 regression record(s) quoting the unchanged PBIP pDataRoot default value"
+    }
+  ],
+  "history_gates": [
+    {
+      "id": "H01",
+      "check": "Historical record coverage: every project x KPI x week 1-38 of data.json present",
+      "status": "PASS",
+      "detail": "462,726 rows (expected 99 x 123 x 38 = 462,726); populated 456,881, blank 5,845"
+    },
+    {
+      "id": "H02",
+      "check": "Unique Consultant x Contract x KPI x Year x Week grain (weeks 1-39)",
+      "status": "PASS",
+      "detail": "474,903 rows, 474,903 distinct grains (expected 474,903); duplicates 0"
+    },
+    {
+      "id": "H03",
+      "check": "Duplicate records / Record_Key",
+      "status": "PASS",
+      "detail": "0 duplicate Record_Key values"
+    },
+    {
+      "id": "H04",
+      "check": "Missing periods: every project x KPI has weeks 1-39, no week outside 1-39 (no week 40-52 created)",
+      "status": "PASS",
+      "detail": "12,177 project x KPI pairs; with gaps 0; weeks present 1-39 (39)"
+    },
+    {
+      "id": "H05",
+      "check": "Entity master integrity: frozen projects_master and governed masters unchanged; every row matches them",
+      "status": "PASS",
+      "detail": "masters byte-identical to V3.1: True; row failures 0"
+    },
+    {
+      "id": "H06",
+      "check": "KPI master integrity: 123 KPIs; every row's KPI, Source_ID and target = KPI master",
+      "status": "PASS",
+      "detail": "123 KPIs in master; row failures 0"
+    },
+    {
+      "id": "H07",
+      "check": "Week 39 immutability (record level, all columns, + every V3.1 file byte-identical)",
+      "status": "PASS",
+      "detail": "12,177 baseline records; missing 0, added 0, field differences 0; V3.1 files changed 0, removed 0"
+    },
+    {
+      "id": "H08",
+      "check": "Historical-to-source reconciliation (independent decoder; values, nulls, achievement, status)",
+      "status": "PASS",
+      "detail": "data.json 474,903 cells = 99 x 123 x 39; history rows differing 0; populated 456,881 = data.json 456,881; week 39 data.json vs baseline differences 0"
+    },
+    {
+      "id": "H09",
+      "check": "Achievement calculation compatibility: the generator's method verification over weeks 1-39",
+      "status": "PASS",
+      "detail": "rows with inputs 468,502; direction exact 468,502; status match 468,502/468,502; key template {C}|{P}|{K}|{Y}|{W2}"
+    },
+    {
+      "id": "H10",
+      "check": "Synthetic-data provenance: every row Demo_Flag = DEMO; history rows labelled SYNTHETIC_HISTORICAL_PROTOTYPE",
+      "status": "PASS",
+      "detail": "462,726 history rows Source_File 'data.json - SYNTHETIC_HISTORICAL_PROTOTYPE'; 12,177 week-39 rows unchanged; exceptions 0"
+    },
+    {
+      "id": "H11",
+      "check": "Separation of performance and submission assurance: no history submission, evidence, action or closure record",
+      "status": "PASS",
+      "detail": "registers ['source/Consultants/Submission_Register.csv']; register weeks ['39'] (99 rows, unchanged); history action/closure fields filled 0"
+    },
+    {
+      "id": "H12",
+      "check": "Baseline was week 39 only and no week 40-52 row exists",
+      "status": "PASS",
+      "detail": "V3.1 weeks {'39': 12177}; integrated max week 39"
+    }
+  ]
+}

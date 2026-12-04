@@ -112,3 +112,38 @@ Without LibreOffice, S08 and S09 are NOT TESTED and the result reads 23/25 PASS 
 | R4 | Routing and evidence requirement are recovered V2 states pending P&TS approval; change-log history not recovered |
 | R5 | All recovered data is demonstration data (Demo_Flag = DEMO) |
 | R6 | Power BI Desktop refresh (D01-D08) and Microsoft Excel NOT TESTED; formulas verified with LibreOffice |
+
+---
+
+# V3.2 - historical intelligence restoration (baseline: V3.1 `7c7fbc0`)
+
+**Power BI project: no change** (regression R01-R23 re-run: byte-identical to V2.4.1; 177 measures, 16 relationships,
+7 pages, 269 visual geometries, frozen Consultant Performance Intelligence page, drill-through unchanged). No semantic model
+change was needed, so no owner authorization was requested.
+
+## Added
+
+| Path | Purpose |
+|---|---|
+| `reporting/pdc_recovery/history.py` | data.json weeks 1-38 -> ingestion contract beside the frozen V3.1 data root; independent second decoder; gates H01-H12; immutability, coverage, KPI compatibility, analytical readiness and provenance reports |
+| `reporting/pdc_recovery/__main__.py` | `python -m pdc_recovery history` |
+| `tools/build_v32_package.py` | V3.2 packager: carries the V3.1 release, swaps in the integrated data root, re-runs the gates, folder `11_Historical_Integration` |
+| `reporting/docs/14_*`, `15_*` | Refresh instructions; Arabic executive walkthrough on the 39-week series |
+
+## Verified
+
+* 462,726 history rows = 99 x 123 x 38 (456,881 values, 5,845 blank = data.json); 474,903 unique grains with week 39.
+* Week 39: 12,177 records, 0 value / target / entity / key differences; all 31 V3.1 data-root files and 20 workbooks byte-identical.
+* Every history value equals an independent decode of data.json; achievement and status re-derive exactly (468,502 rows with inputs).
+* Targets 123/123 equal to the KPI master; directions 123/123 consistent.
+* Submission register: week 39 only, unchanged; no history action / closure / evidence field filled.
+
+## Known limitations (V3.2)
+
+| # | Limitation |
+|---|---|
+| H1 | Weeks 1-38 are prototype trend values (SYNTHETIC_HISTORICAL_PROTOTYPE), not the native Power BI history (633,204 records, still not recovered) |
+| H2 | Targets are KPI-level for every week (no weekly target in any source) |
+| H3 | History rows use Demo_Flag DEMO; the class is in Source_File (the banner measure was not lengthened on unverified visuals) |
+| H4 | Submission timeliness, evidence and closure trends need operational sources; weeks 40-52 and week dates have no source |
+| H5 | Power BI Desktop refresh with about 475,000 rows NOT TESTED |
