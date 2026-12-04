@@ -1,0 +1,50 @@
+{
+  "release": "PDC_Consultant_Reporting_Package_W39_V3.0_GENERATOR_READY",
+  "version": "3.0.0",
+  "status": "GENERATOR_READY - contract-level sources not supplied; no populated or reconciled record included",
+  "zip_verification": {
+    "zip": "PDC_Consultant_Reporting_Package_W39_V3.0_GENERATOR_READY.zip",
+    "size_bytes": 1034256,
+    "sha256": "d3eb9823481b5eaac7ee5f8947a2e68f8eb3f7c77af108b92f93e2eb173ff2b9",
+    "crc_test": "OK",
+    "entries": 193,
+    "single_top_folder": true,
+    "no_backslash_or_absolute_entries": true,
+    "extracted_files_hash_identical_to_staging": true,
+    "mismatches": [],
+    "portability_after_extract": "PASS",
+    "status": "PASS"
+  },
+  "gates": [
+    {
+      "gate": "Power BI regression (static, vs V2.4.1)",
+      "status": "PASS",
+      "evidence": "22 PASS of 23 static checks; R18 DEFERRED; Desktop checks NOT TESTED"
+    },
+    {
+      "gate": "Generator self-test (TEST FIXTURE)",
+      "status": "PASS",
+      "evidence": "PASS (25/25)"
+    },
+    {
+      "gate": "Governed entity master check",
+      "status": "PENDING SOURCES",
+      "evidence": "result PENDING: governed dictionaries checked; the contract-level freeze needs the consultant exports"
+    },
+    {
+      "gate": "Source inventory (empty data root)",
+      "status": "PENDING SOURCES",
+      "evidence": "blocking inputs: ['Consultant exports', 'KPI master', 'Submission calendar', 'KPI direction change log']"
+    },
+    {
+      "gate": "Template QA",
+      "status": "PASS",
+      "evidence": "14/14 PASS"
+    },
+    {
+      "gate": "Portability scan of every packaged file",
+      "status": "PASS",
+      "evidence": "no absolute or machine-specific path; allow-listed: 1 regression record(s) quoting the unchanged PBIP pDataRoot default value"
+    }
+  ]
+}

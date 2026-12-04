@@ -11,7 +11,7 @@ cd 06_Workbook_Generator
 python -m pip install -r requirements.txt
 python -m pdc_reporting selftest --out run/selftest
 ```
-Expected: `self-test: PASS (25/25)` (24/25 + S08/S09 NOT TESTED if LibreOffice is not installed).
+Expected: `self-test: PASS (25/25)`. Without LibreOffice: `self-test: PASS WITH NOT TESTED (23/25)` - S08 and S09 are NOT TESTED, never counted as PASS.
 
 ## 1. Check the inputs
 

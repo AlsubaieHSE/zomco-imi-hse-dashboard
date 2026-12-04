@@ -11,6 +11,11 @@ relative to the data root - the folder the Power BI parameter `pDataRoot` points
 | A2 | `source/PDC_KPI_Dashboard_DEMO.xlsx` | Sheet `01 KPI Master` (column names in row 5) and sheet `03 Submission Calendar` (column names in row 5) | KPI names, definitions, directions, targets; the week calendar (week labels, start/end, submission deadline) |
 | A3 | `documentation/KPI_Direction_Change_Log.xlsx` | Sheet `Change Log` (column names in row 4) | Approved directions and which KPIs are rated |
 
+What A1 must cover, exactly: the **99 contracts** the V2.4.1 dashboard counts ("of 99 projects"), each with its
+Contract_No and its consultant in week 39, for the **20 consultants** of `master/consultants_master.csv` (one
+`Data_Export.csv` per consultant), with the week-39 KPI values. `projects_master.csv` is frozen from these rows; none of
+the 99 contract records, assignments or values is created by the generator.
+
 These are the same files the Power BI refresh already requires (V2.4.1 `SOURCE_MANIFEST.md`). The governed master
 (`master/*.csv`) is already included in this package.
 

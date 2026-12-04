@@ -131,7 +131,8 @@ def run(out, contract=None, libreoffice=True):
     T = []
 
     def rec(tid, name, expectation, observed, ok):
-        T.append({"id": tid, "test": name, "expectation": expectation, "observed": observed, "status": "PASS" if ok else "FAIL"})
+        T.append({"id": tid, "test": name, "expectation": expectation, "observed": observed,
+                  "status": ok if isinstance(ok, str) else ("PASS" if ok else "FAIL")})
 
     def p(*parts):
         return os.path.join(ws, *parts)
@@ -341,7 +342,7 @@ def run(out, contract=None, libreoffice=True):
     bs = chr(92)                                    # built at run time: the source code itself holds no machine path
     textio.write_text(os.path.join(pdir, "planted.txt"), "data root: C:" + bs + bs.join(["Users", "someone", "PDC", "Data"]) + "\n")
     hits = pipeline.portability_scan(pdir)
-    rec("N15", "Machine-specific path in an output", "portability scan reports it", f"{hits[:2]}", any("planted.txt" in h for h in hits))
+    rec("N15", "Machine-specific path in an output", "portability scan reports it", f"{len(hits)} hit(s) in: {sorted({h.split(chr(58))[0] for h in hits})}", any("planted.txt" in h for h in hits))
 
     # S08/S09 - LibreOffice recalculation (independent formula engine)
     if libreoffice:
@@ -367,13 +368,16 @@ def run(out, contract=None, libreoffice=True):
             got is not None and abs(float(got) - float(true_value)) < 1e-9)
         lo_detail = lo
     else:
-        rec("S08", "Stored values = values recalculated by LibreOffice", "LibreOffice check", "NOT TESTED (disabled)", False)
+        rec("S08", "Stored values = values recalculated by LibreOffice", "LibreOffice check", "LibreOffice disabled or not installed", "NOT TESTED")
+        rec("S09", "LibreOffice really recalculates (planted wrong stored value)", "LibreOffice check", "LibreOffice disabled or not installed",
+            "NOT TESTED")
         lo_detail = {"status": "NOT TESTED"}
 
     T.sort(key=lambda t: (t["id"][0] != "S", t["id"]))
     env = {"generator_version": VERSION, "python": platform.python_version(), "openpyxl": openpyxl.__version__,
            "xlsxwriter": xlsxwriter.__version__, "libreoffice": lo_detail.get("engine", "not used")}
-    result = {"result": "PASS" if all(t["status"] == "PASS" for t in T) else "FAIL", "tests": T, "environment": env,
+    statuses = {t["status"] for t in T}
+    result = {"result": "FAIL" if "FAIL" in statuses else ("PASS" if statuses == {"PASS"} else "PASS WITH NOT TESTED"), "tests": T, "environment": env,
               "fixture": fx, "libreoffice": lo_detail}
     textio.write_json(os.path.join(out, "selftest_results.json"), result)
     textio.write_text(os.path.join(out, "SELFTEST_REPORT.md"), report_md(result))

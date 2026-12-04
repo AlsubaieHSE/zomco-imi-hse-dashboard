@@ -1,5 +1,5 @@
 {
-  "root": "/home/user/zomco-imi-hse-dashboard/pdc-hsse-control-tower",
+  "root": "<project>",
   "summary": {
     "fail": 0,
     "warn": 0

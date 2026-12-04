@@ -277,6 +277,14 @@ def main():
           "`m_lint.json`, `portability_check.json`, `release_schema_validation.json`, `release_semantic_validation.json`, "
           "`regression_check_vs_V2.4.1.json`, `format_property_check.txt`, `VISUAL_GEOMETRY_AUDIT_V3.0.json`, `layout_check.json`."]
     open(os.path.join(out, "POWERBI_REGRESSION_REPORT_V3.0.md"), "w", encoding="utf-8").write("\n".join(L) + "\n")
+    # the QA tools record the folders they ran on; replace this machine's absolute folders by labels (portable records)
+    for fn in sorted(os.listdir(out)):
+        fp = os.path.join(out, fn)
+        if os.path.isfile(fp) and fn.endswith((".json", ".md", ".txt")):
+            t = open(fp, encoding="utf-8").read()
+            u = t.replace(base, "<baseline V2.4.1>").replace(PROJ, "<project>")
+            if u != t:
+                open(fp, "w", encoding="utf-8").write(u)
     print(f"V3.0 POWER BI REGRESSION (static): {result}")
     for c in static:
         print(f"  {c['status']:<10} {c['id']} {c['check']}")

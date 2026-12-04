@@ -87,7 +87,7 @@ def main(argv=None):
             _p(f"week {a.week}: consolidated {len(res['consolidated'])}, rejected {len(res['rejected'])}; result {res['result']}")
             for r in res["rejected"]:
                 _p(f"  rejected {r['file']}: {'; '.join(r['errors'])[:300]}")
-            return 0 if res["result"] == "PASS" else 1
+            return 0 if res["result"] != "FAIL" else 1
         if a.cmd == "template":
             kcat = cal = None
             if a.data_root:
@@ -115,7 +115,7 @@ def main(argv=None):
             for t in res["tests"]:
                 if t["status"] != "PASS":
                     _p(f"  {t['id']} {t['test']}: {t['observed'][:300]}")
-            return 0 if res["result"] == "PASS" else 1
+            return 0 if res["result"] != "FAIL" else 1
     except pipeline.BuildError as e:
         _p(f"refused: {e}")
         return 2
