@@ -195,6 +195,9 @@ class Context:
             k = self.kpi.get(code) or {}
             if route == "PENDING" or route is None:
                 ev_req = "Pending"
+            elif (k.get("Evidence_Required") is None and k.get("Route_Source")
+                  and self.kpi.is_required_input(code, p.get("Operating_Area"), p.get("Department_Code"))):
+                ev_req = "Pending"          # routed, but the evidence requirement itself is not decided
             else:
                 ev_req = "Y" if self.kpi.evidence_required(code, p.get("Operating_Area"), p.get("Department_Code")) else "N"
             loaded = None

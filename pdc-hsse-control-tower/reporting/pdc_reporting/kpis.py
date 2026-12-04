@@ -29,6 +29,10 @@ ROUTING_FILE = "kpi_input_routing.csv"
 ROUTING_COLUMNS = ["KPI_Code", "Input_Route", "Source_Owner", "Applies_To_Operation_Area", "Applies_To_Department",
                    "Evidence_Required", "Mandatory_Framework", "Approval_Status", "Approval_Reference", "Notes"]
 APPROVED = "approved"
+# A route recovered from the original V2 demonstration workbooks: it was the routing in force when the W39 package was
+# filled in, but it was never formally approved. It is accepted as a distinct state - never relabelled "Approved".
+RECOVERED = "recovered v2 - in force for w39"
+RECOVERED_SOURCE = "Recovered V2 route - in force for the W39 package; formal P&TS approval pending"
 
 
 def normalise_route(text):
@@ -103,8 +107,8 @@ class KpiCatalogue:
             if route is None:
                 self.routing_rejected.append((code, f"unknown Input_Route '{r.get('Input_Route')}'"))
                 continue
-            if (r.get("Approval_Status") or "").strip().lower() != APPROVED:
-                self.routing_rejected.append((code, "Approval_Status is not 'Approved' - row ignored"))
+            if (r.get("Approval_Status") or "").strip().lower() not in (APPROVED, RECOVERED):
+                self.routing_rejected.append((code, "Approval_Status is not 'Approved' (or 'Recovered V2 - in force for W39') - row ignored"))
                 continue
             if code in approved:
                 self.routing_rejected.append((code, "duplicate routing row - first kept"))
@@ -113,11 +117,14 @@ class KpiCatalogue:
         for code, k in self.kpis.items():
             r = approved.get(code)
             if r is not None:
-                k.update(Route=normalise_route(r.get("Input_Route")), Route_Source="Approved routing table (kpi_input_routing.csv)",
+                recovered = (r.get("Approval_Status") or "").strip().lower() == RECOVERED
+                k.update(Route=normalise_route(r.get("Input_Route")),
+                         Route_Source=RECOVERED_SOURCE if recovered else "Approved routing table (kpi_input_routing.csv)",
                          Source_Owner=(r.get("Source_Owner") or "").strip() or k["Data_Owner"],
                          Applies_Area=(r.get("Applies_To_Operation_Area") or "").strip(),
                          Applies_Department=(r.get("Applies_To_Department") or "").strip(),
-                         Evidence_Required=_yes(r.get("Evidence_Required")),
+                         Evidence_Required=None if str(r.get("Evidence_Required") or "").strip().upper() == "PENDING"
+                         else _yes(r.get("Evidence_Required")),
                          Mandatory_Framework=_yes(r.get("Mandatory_Framework")),
                          Approval_Reference=(r.get("Approval_Reference") or "").strip() or None)
             else:
@@ -131,7 +138,7 @@ class KpiCatalogue:
 
     @property
     def routing_approved(self):
-        return any(k["Route_Source"].startswith("Approved") for k in self.kpis.values())
+        return any(k["Route_Source"].startswith(("Approved", "Recovered")) for k in self.kpis.values())
 
     def get(self, code):
         return self.kpis.get((code or "").strip())

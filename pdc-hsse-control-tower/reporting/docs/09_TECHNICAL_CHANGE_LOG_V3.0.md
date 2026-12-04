@@ -63,3 +63,52 @@ Without LibreOffice, S08 and S09 are NOT TESTED and the result reads 23/25 PASS 
 | L6 | Consultant Performance Intelligence text-fit findings are deferred (frozen page, per the brief) |
 | L7 | Power BI Desktop refresh and rendering (D01-D08) and Microsoft Excel behaviour are NOT TESTED in the build environment; formulas were verified with LibreOffice |
 | L8 | KPI input routing and the submission cut-off await P&TS approval; until then completeness is reported "not assessable" |
+
+---
+
+# V3.1 - source recovery, integration and full data reconciliation (baseline: V3.0 `56894ad`)
+
+**Power BI project: no change** (regression R01-R23 re-run: byte-identical to V2.4.1).
+
+## Added
+
+| Path | Purpose |
+|---|---|
+| `reporting/pdc_recovery/sources.py` | Readers for the recovered V2 consultant workbooks (input cells, routes by master-row reference, cached Data_Export and Portfolio Summary) and the HTML prototype `data.json` (uint16, project-major, null code, per-KPI scale) |
+| `reporting/pdc_recovery/transform.py` | Recovered sources -> V3.0 data root (27-column exports + Contractor_ID, KPI master + calendar workbook, governance log, recovered routing, frozen projects master, recovered W39 register) with field-level provenance |
+| `reporting/pdc_recovery/chain.py` | Five-stage record-level reconciliation and historical coverage |
+| `reporting/pdc_recovery/__main__.py` | `python -m pdc_recovery run`: inventory, baseline verification, dataset comparison, transform, V3.0 build, register promotion, reconciliation |
+| `reporting/docs/12_*`, `13_*` | Setup / refresh guide and transformation specification |
+
+## Changed (generator, additive)
+
+* `kpis.py`: a routing row may carry `Approval_Status = Recovered V2 - in force for W39`. It is accepted as a distinct
+  state, shown as Route_Source "Recovered V2 route - in force for the W39 package; formal P&TS approval pending"; it is never
+  relabelled "Approved". `Evidence_Required = PENDING` keeps the evidence requirement undecided.
+* `model.py`: a routed consultant KPI whose evidence requirement is undecided shows "Pending" (not "N").
+* `workbook.py`: Overview label "Required inputs (routing in force)" (was "(approved routing)"). Overview week start / end
+  formulas return blank when the calendar date is blank (before, `INDEX` of an empty cell returned 0, which Excel and
+  LibreOffice display as 1899-12-30; found by the LibreOffice recalculation of the recovered workbooks, 40 cells).
+* `tools/build_v30_package.py`: template determinism check (T12) regenerates the populated template from the same data
+  root (it carries the KPI reference and calendar).
+* `tools/build_v30_package.py`: `--release`, `--recovery-dir`; populated-mode reconciliation read as a per-check dict;
+  recovery tools and records packaged (folder 10).
+
+## Verified
+
+* All 12 reference figures of the previous W39 audit and all 20 per-consultant rows reproduce exactly from the raw cells.
+* data.json week 39 = workbooks for all 12,177 records; KPI definitions and project attributes identical.
+* Original -> data.json -> compatibility export -> generated workbook -> consolidated export: 12,177 records at every
+  stage, 0 missing, 0 value or target differences, 0 entity failures.
+* V3.0 build on the recovered sources: QA PASS, freeze PASS (99 projects), all reconciliation checks PASS; self-test 25/25.
+
+## Known limitations (V3.1)
+
+| # | Limitation |
+|---|---|
+| R1 | Native Power BI history (52 weeks, 633,204 records) not recovered; the data root holds week 39 only |
+| R2 | data.json weeks 1-38 are prototype trend values, not native history; kept out of the Power BI sources |
+| R3 | Week dates and submission cut-off not in the recovered sources (blank / "Not Defined") |
+| R4 | Routing and evidence requirement are recovered V2 states pending P&TS approval; change-log history not recovered |
+| R5 | All recovered data is demonstration data (Demo_Flag = DEMO) |
+| R6 | Power BI Desktop refresh (D01-D08) and Microsoft Excel NOT TESTED; formulas verified with LibreOffice |

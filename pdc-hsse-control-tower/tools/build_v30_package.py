@@ -45,6 +45,7 @@ SHEETS = ["Overview", "Portfolio", "KPI_Input", "Evidence_Register", "Validation
 D = {"wb": "01_Consultant_Workbooks", "master": "02_Governed_Entity_Master", "sub": "03_Submission_and_Evidence",
      "exp": "04_Consolidated_Exports", "val": "05_Validation_and_Reconciliation", "gen": "06_Workbook_Generator",
      "doc": "07_Documentation", "pbi": "08_PowerBI_Integration", "fix": "09_TEST_FIXTURE_SYNTHETIC_NOT_OPERATIONAL"}
+REC_DIR = "10_Source_Recovery"   # V3.1: recovered-source records (only with --recovery-dir)
 # The only absolute path allowed in the package: the PBIP's own pDataRoot DEFAULT value, quoted by the regression records that
 # prove it is unchanged. It is allowed only inside 08_PowerBI_Integration/regression and only as this exact literal.
 PBIP_DEFAULT_LITERALS = ["C:" + chr(92) * 2 + "PDC_HSSE" + chr(92) * 2 + "Data", "C:" + chr(92) + "PDC_HSSE" + chr(92) + "Data"]
@@ -76,7 +77,7 @@ def copytree(src, dst):
 
 
 # ------------------------------------------------------------------------------------------------ template QA
-def template_qa(path, contract, workdir, libreoffice):
+def template_qa(path, contract, workdir, libreoffice, data_root=None):
     checks = []
 
     def add(cid, name, ok, detail, status=None):
@@ -117,7 +118,12 @@ def template_qa(path, contract, workdir, libreoffice):
         WB.NO_CUTOFF in texts, f"Overview cut-off value: {WB.NO_CUTOFF if WB.NO_CUTOFF in texts else 'other'}")
     again = os.path.join(workdir, "again")
     os.makedirs(again, exist_ok=True)
-    WB.write(model.template_spec(contract, None, None, None), os.path.join(again, os.path.basename(path)))
+    if data_root:  # populated: the template carries the KPI reference and calendar of the data root it was built from
+        ctx = model.Context(data_root, contract)
+        spec = model.template_spec(contract, ctx.master, ctx.kpi, ctx.calendar, ctx.method)
+    else:
+        spec = model.template_spec(contract, None, None, None)
+    WB.write(spec, os.path.join(again, os.path.basename(path)))
     add("T12", "Deterministic: a second generation is byte-identical", sha(path) == sha(os.path.join(again, os.path.basename(path))),
         f"sha256 {sha(path)[:16]}...")
     hits = pipeline.portability_scan(os.path.dirname(path))
@@ -355,8 +361,15 @@ def verify_zip(zpath, root, work):
 
 
 # ------------------------------------------------------------------------------------------------ main
+def _all_pass(v):
+    return v == "PASS" or (isinstance(v, dict) and bool(v) and all(x == "PASS" for x in v.values()))
+
+
 def main():
+    global BASE
     ap = argparse.ArgumentParser()
+    ap.add_argument("--release", default="V3.0", help="release tag in the package name (V3.0, V3.1)")
+    ap.add_argument("--recovery-dir", help="V3.1: output of 'python -m pdc_recovery run' (its reports and records are packaged)")
     ap.add_argument("--build-dir")
     ap.add_argument("--out-dir", default=os.path.join(REPO, "releases"))
     ap.add_argument("--no-libreoffice", action="store_true")
@@ -365,6 +378,12 @@ def main():
     contract = C.load()
     lo = not a.no_libreoffice
     mode = "populated" if a.build_dir else "generator_ready"
+    BASE = "PDC_Consultant_Reporting_Package_W39_" + a.release
+    if a.recovery_dir:
+        D["rec"] = REC_DIR
+        rs = json.load(open(os.path.join(a.recovery_dir, "reports", "recovery_summary.json"), encoding="utf-8"))
+        if rs.get("result") != "PASS":
+            sys.exit("refused: the source recovery run is not PASS")
     st = {"r": {}}
     fixture = False
     if a.build_dir:
@@ -377,10 +396,11 @@ def main():
             sys.exit("refused: the build was made from the TEST FIXTURE - it can never become a release package")
         problems = [k for k, ok in (("week_key 202639", br.get("week_key") == WEEK_KEY), ("mode reconstruct", br.get("mode") == "reconstruct"),
                                     ("qa_result PASS", br.get("qa_result") == "PASS"), ("freeze PASS", br.get("freeze") == "PASS"),
-                                    ("reconciliation PASS", br.get("reconciliation") == "PASS")) if not ok]
+                                    ("reconciliation PASS", _all_pass(br.get("reconciliation")))) if not ok]
         if problems:
             sys.exit(f"refused: the build does not meet: {problems}")
-        st.update(n_wb=len(br["workbooks"]), build_qa=br["qa_result"], freeze=br["freeze"], reconciliation=br["reconciliation"], qa=br["qa"])
+        st.update(n_wb=len(br["workbooks"]), build_qa=br["qa_result"], freeze=br["freeze"],
+                  reconciliation="PASS" if _all_pass(br["reconciliation"]) else "FAIL", qa=br["qa"])
     name = BASE + ("_GENERATOR_READY" if mode == "generator_ready" else ("_TEST_FIXTURE" if fixture else ""))
     st["status"] = ("GENERATOR_READY - contract-level sources not supplied; no populated or reconciled record included"
                     if mode == "generator_ready" else ("TEST FIXTURE - not a release" if fixture else "POPULATED W39 - all build gates PASS"))
@@ -474,7 +494,8 @@ def main():
                  f"blocking inputs: {inv['blocking']}")
 
         # 4. template QA (+ every workbook in populated mode)
-        tq = template_qa(os.path.join(d["wb"], pipeline.TEMPLATE_FILE), contract, os.path.join(tmp, "tq"), lo)
+        tq = template_qa(os.path.join(d["wb"], pipeline.TEMPLATE_FILE), contract, os.path.join(tmp, "tq"), lo,
+                         os.path.join(d["exp"], "Data") if mode == "populated" else None)
         st["template_qa"] = tq["result"]
         textio.write_json(os.path.join(d["val"], "template_qa.json"), tq)
         textio.write_text(os.path.join(d["val"], "TEMPLATE_QA_REPORT.md"), "\n".join([
@@ -493,8 +514,18 @@ def main():
             else:
                 gate("LibreOffice recalculation of every workbook", "NOT TESTED", "LibreOffice not run")
 
-        # 5. generator (06)
+        # 5. generator (06) + source recovery tools
         copytree(os.path.join(REPORTING, "pdc_reporting"), os.path.join(d["gen"], "pdc_reporting"))
+        copytree(os.path.join(REPORTING, "pdc_recovery"), os.path.join(d["gen"], "pdc_recovery"))
+        if a.recovery_dir:
+            for sub, dst in (("reports", ""), (os.path.join("compat", "records"), "")):
+                src = os.path.join(a.recovery_dir, sub)
+                for fn in sorted(os.listdir(src)):
+                    shutil.copyfile(os.path.join(src, fn), os.path.join(d["rec"], dst, fn))
+            gate("Source recovery: baseline verification, five-stage record reconciliation", rs["result"],
+                 f"baseline {rs['baseline_verification']}; end-to-end {rs['end_to_end_reconciliation']}; "
+                 f"{rs['transform']['export_rows']} records, {rs['transform']['projects_frozen']} projects frozen; history: "
+                 f"{rs['history']['recovered_weeks']} of {rs['history']['native_weeks']} weeks recovered (W1-38 prototype only, not packaged)")
         for fn in ("README.md", "requirements.txt"):
             shutil.copyfile(os.path.join(REPORTING, fn), os.path.join(d["gen"], fn))
 
@@ -521,6 +552,22 @@ def main():
         for folder, lines in readme_folders(mode, st.get("n_wb", 0), preview_n).items():
             if lines:
                 textio.write_text(os.path.join(root, folder, "README.md"), "\n".join(lines))
+        if a.recovery_dir:
+            textio.write_text(os.path.join(d["rec"], "README.md"), "\n".join([
+                "# 10 Source Recovery (V3.1)", "",
+                "Records of the recovery of the original demonstration sources. The original workbooks and data.json are not "
+                "redistributed (they carry the previous contractor and company labels); their SHA-256 is listed in the inventory.", "",
+                "* `RECOVERED_SOURCE_INVENTORY.md` - the 20 workbooks: consultant, contracts, KPI rows, export rows, formulas, errors.",
+                "* `BASELINE_VERIFICATION.md` - every figure of the previous W39 audit re-measured from the raw cells (+ per consultant).",
+                "* `DATASET_COMPARISON.md` - workbooks vs HTML dataset vs native Power BI dataset: schemas, coverage, KPI definitions, periods.",
+                "* `W39_END_TO_END_RECONCILIATION.md` - record level: original -> data.json -> compatibility export -> generated workbook "
+                "-> consolidated Power BI export; every missing or unmatched record listed.",
+                "* `HISTORICAL_COVERAGE_RECONCILIATION.md` - week-by-week coverage; native weeks not recovered.",
+                "* `ORIGINAL_TO_NORMALIZED_MAPPING.csv` - each contract: source labels -> governed names and IDs. The "
+                "prototype's organization labels are real company names attached to synthetic data and are withheld; each is replaced "
+                "by its original workbook cell (D5 contractor, H6 consultant company).",
+                "* `FIELD_PROVENANCE_Data_Export.csv` - COPIED / GOVERNED / DERIVED / NOT IN SOURCE for every export column.",
+                "* `*.json` - the same results, machine-readable.", ""]))
         textio.write_text(os.path.join(d["doc"], "10_ACCEPTANCE_GATES_V3.0.md"), "\n".join(acceptance(mode, st)))
         textio.write_text(os.path.join(root, "00_DELIVERABLES_REGISTER.md"), "\n".join(deliverables(mode, st)))
         first = ["# README FIRST - PDC Consultant Reporting Package V3.0", "", f"**Status: {st['status']}**", ""]
@@ -538,6 +585,19 @@ def main():
                       "operational data and never a reconciliation of PDC records.", "",
                       "To finish: supply the inputs listed in `07_Documentation/02_MISSING_INPUTS_REQUEST.md`, then run the commands in "
                       "`07_Documentation/03_EXECUTION_COMMANDS.md`.", ""]
+        elif a.recovery_dir:
+            first += ["This is the **populated week-39 package built from the RECOVERED DEMONSTRATION SOURCES** (the 20 original "
+                      "consultant workbooks of the W39 package and the HTML prototype dataset). Every recovered sheet is marked "
+                      "'PROTOTYPE / SYNTHETIC'; all values are demonstration data (Demo_Flag = DEMO), not actual PDC performance.", "",
+                      "* `01` - twenty consultant workbooks (V3.0 layout, live formulas) + the master template;",
+                      "* `02` - the governed V2.4.1 entity master with the **frozen** 99-contract `projects_master.csv`;",
+                      "* `04_Consolidated_Exports/Data` - the portable Power BI data root (set `pDataRoot` to it) - **week 39 only**;",
+                      "* `05` - workbook QA, W39 reconciliation, LibreOffice recalculation of every workbook, self-test;",
+                      "* `10_Source_Recovery` - baseline verification of the previous audit, dataset comparison, five-stage record "
+                      "reconciliation, historical coverage, original-to-normalized mapping, field provenance.", "",
+                      "Not recovered: the native Power BI history (52 weeks), week dates and the submission cut-off - see "
+                      "`10_Source_Recovery/HISTORICAL_COVERAGE_RECONCILIATION.md`. Setup and refresh: "
+                      "`07_Documentation/12_V3.1_SOURCE_RECOVERY_AND_SETUP.md`. Power BI Desktop refresh: NOT TESTED.", ""]
         first += ["Start with `00_DELIVERABLES_REGISTER.md`, then `07_Documentation/00_DOCUMENT_INDEX.md`.", "",
                   "Opening the workbooks needs Excel only; refreshing the dashboard needs Power BI Desktop only. Python is needed only on the "
                   "machine that generates or consolidates workbooks (P&TS), never on the laptop that opens or refreshes the release.", ""]

@@ -84,7 +84,7 @@ def inventory(data_root, contract, master_folder=None, routing_path=None):
     rp = routing_path or (sources.find_ci(mf, K.ROUTING_FILE) if mf else None)
     add(source="Approved KPI input routing", path="master/" + K.ROUTING_FILE, requirement="Optional (needed for completeness %)",
         status="OK" if rp and os.path.isfile(rp) else "NOT SUPPLIED",
-        detail="approved routes per KPI" if rp and os.path.isfile(rp) else "no approved routing - every KPI shows 'Pending classification'",
+        detail="routes per KPI (approved or recovered-in-force rows only)" if rp and os.path.isfile(rp) else "no approved routing - every KPI shows 'Pending classification'",
         columns=K.ROUTING_COLUMNS, dependency="generator: Input_Route, Required_Inputs, Evidence_Required")
     return {"data_root_present": root_ok, "items": items,
             "blocking": [i["source"] for i in items if i["requirement"] == "Required" and i["status"] in ("MISSING", "SCHEMA_ERROR")]}

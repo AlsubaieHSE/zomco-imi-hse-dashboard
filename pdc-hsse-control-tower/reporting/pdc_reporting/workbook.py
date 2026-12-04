@@ -595,9 +595,9 @@ def write(spec, path):
     _formula(w, 15, 2, 'IF(Reporting_Week_Key="","",MOD(Reporting_Week_Key,100))', st.value_plain, ov["Week_No"])
     name("Week_No", "Overview!$C$16")
     w.write_string(16, 1, "Week start", st.label)
-    _formula(w, 16, 2, 'IFERROR(INDEX(Calendar_Start,MATCH(Reporting_Week_Key,Calendar_Keys,0)),"")', st.value_date, ov["Week_Start"] or "")
+    _formula(w, 16, 2, 'IFERROR(IF(INDEX(Calendar_Start,MATCH(Reporting_Week_Key,Calendar_Keys,0))="","",INDEX(Calendar_Start,MATCH(Reporting_Week_Key,Calendar_Keys,0))),"")', st.value_date, ov["Week_Start"] or "")
     w.write_string(17, 1, "Week end", st.label)
-    _formula(w, 17, 2, 'IFERROR(INDEX(Calendar_End,MATCH(Reporting_Week_Key,Calendar_Keys,0)),"")', st.value_date, ov["Week_End"] or "")
+    _formula(w, 17, 2, 'IFERROR(IF(INDEX(Calendar_End,MATCH(Reporting_Week_Key,Calendar_Keys,0))="","",INDEX(Calendar_End,MATCH(Reporting_Week_Key,Calendar_Keys,0))),"")', st.value_date, ov["Week_End"] or "")
     w.write_string(18, 1, "Submission cut-off", st.label)
     _formula(w, 18, 2, f'IFERROR(IF(INDEX(Calendar_Deadline,MATCH(Reporting_Week_Key,Calendar_Keys,0))="","{NO_CUTOFF}",'
                        f'INDEX(Calendar_Deadline,MATCH(Reporting_Week_Key,Calendar_Keys,0))),"{NO_CUTOFF}")', st.value_dt, ov["Cutoff"])
@@ -609,7 +609,7 @@ def write(spec, path):
         ("KPI rows in this workbook", f'COUNTA({kr("Row_ID")})', st.value_int, ov["KPI_Rows"]),
         ("KPI values entered (all rows)", f'COUNTIF({kr("Input_Status")},"Entered")', st.value_int, ov["Entered"]),
         ("KPI value completion (entered / rows)", 'IF(C23=0,"",C24/C23)', st.value_pct, ov["Value_Completion"]),
-        ("Required consultant inputs (approved routing)", f'COUNTIF({kr("Input_Route")},"Consultant-entered")', st.value_int, ov["Required"]),
+        ("Required inputs (routing in force)", f'COUNTIF({kr("Input_Route")},"Consultant-entered")', st.value_int, ov["Required"]),
         ("Completed required inputs", f'COUNTIFS({kr("Input_Route")},"Consultant-entered",{kr("Input_Status")},"Entered")', st.value_int, ov["Completed"]),
         ("Reporting completion (required inputs)", 'IF(C26=0,"Not available - input routing pending P&TS approval",C27/C26)', st.value_pct, ov["Reporting_Completion"]),
         ("Evidence required", f'COUNTIF({kr("Evidence_Required")},"Y")', st.value_int, ov["Ev_Required"]),
