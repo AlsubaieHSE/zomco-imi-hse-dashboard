@@ -1,0 +1,3373 @@
+{
+ "title": "VISUAL_GEOMETRY_AUDIT",
+ "method": "Static analysis of PBIR visual.json. Geometry results are decisive. Text-fit uses Segoe UI average glyph width (0.55 x pt x 1.333 px): a predicted overflow is FAIL; a predicted fit is REQUIRES DESKTOP VALIDATION - rendered text, ellipses and dynamic values can only be confirmed in Power BI Desktop.",
+ "pages": {
+  "845358614650a1624700": {
+   "displayName": "Executive Overview",
+   "frozen": false,
+   "canvas": "1280x1558 FitToWidth",
+   "visuals": 44,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12.0, right=1268.0"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "13 rows consistent"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "5 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 72,
+   "text_fit": [
+    {
+     "visual": "2af2721ea869ffebdfc3",
+     "element": "card value [YTD Average Achievement] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "2af2721ea869ffebdfc3",
+     "element": "card label 9pt (wraps)",
+     "text": "Year-to-date achievement",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "5fba03cd4c71911b4e36",
+     "element": "slicer header 10pt (single line)",
+     "text": "Operation Area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 132 px"
+    },
+    {
+     "visual": "8af12ebd41d80228c716",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 136 px"
+    },
+    {
+     "visual": "9d56cd1650182a3ca097",
+     "element": "card value [Week Critical Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "9d56cd1650182a3ca097",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "ab1aa4cc99330882c8ce",
+     "element": "card value [Week On Target Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "ab1aa4cc99330882c8ce",
+     "element": "card label 9pt (wraps)",
+     "text": "On target rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "b6c7d8e9f0a1b2c3d4ff",
+     "element": "card value [Week KPI Exception Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "b6c7d8e9f0a1b2c3d4ff",
+     "element": "card label 9pt (wraps)",
+     "text": "Exception rate (at risk + critical)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "bad4763dce1746a1b25d",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Portfolio trend up to the selected week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "d8e9f0a1b2c3d4e5f6bb",
+     "element": "card value [Projects Requiring Attention] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "d8e9f0a1b2c3d4e5f6bb",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects requiring attention",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "dbdb78b40920e57a3c60",
+     "element": "card value [Rated Coverage %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "dbdb78b40920e57a3c60",
+     "element": "card label 9pt (wraps)",
+     "text": "Rated coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "e0a2b3c4d5e6f7a80002",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Share of critical exposure by area (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 2 line(s)"
+    },
+    {
+     "visual": "e0a2b3c4d5e6f7a80003",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Priority projects - sorted by critical rate (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "e0a2b3c4d5e6f7a80004",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Area scorecard - normalised rates (areas differ in project count)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "ef0aa266aaac2ab0baa3",
+     "element": "card value [Current Week Achievement] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "ef0aa266aaac2ab0baa3",
+     "element": "card label 9pt (wraps)",
+     "text": "Achievement (KPI-weighted)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f4a5b6c7d8e9f0a1b2dd",
+     "element": "card value [Like-for-Like Achievement Change (pp)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "f4a5b6c7d8e9f0a1b2dd",
+     "element": "card label 9pt (wraps)",
+     "text": "Weekly change, like-for-like (pp)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f573837c974492b12565",
+     "element": "textbox (wraps)",
+     "text": "Executive Command Center / HSSE portfolio performance, direction, regional drivers, exposu",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "x23exbn0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Portfolio view of HSSE KPI performance for the selected week. Rates use rated assessments ",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~31 px of 46 px"
+    },
+    {
+     "visual": "x23exc00000000000000",
+     "element": "card value [Ctx Achievement] 9pt",
+     "text": "Prior week 100.0%  |  KPI-weighted",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~224 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc00000000000000",
+     "element": "card label 7pt (wraps)",
+     "text": "Compared with",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc00000000000001",
+     "element": "card value [Ctx Change] 9pt",
+     "text": "Raw +12.3 pp  |  coverage 100%",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~197 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc00000000000001",
+     "element": "card label 7pt (wraps)",
+     "text": "Comparability",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc00000000000002",
+     "element": "card value [Ctx YTD] 9pt",
+     "text": "Weeks 1-52 of 2026  |  KPI-weighted",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~230 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc00000000000002",
+     "element": "card label 7pt (wraps)",
+     "text": "Period",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc00000000000003",
+     "element": "card value [Ctx On Target] 9pt",
+     "text": "12,177 of 12,177 rated assessments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~224 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc00000000000003",
+     "element": "card label 7pt (wraps)",
+     "text": "Basis",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc10000000000000",
+     "element": "card value [Ctx Critical] 9pt",
+     "text": "12,177 critical  |  +1,234 vs prior week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~263 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc10000000000000",
+     "element": "card label 7pt (wraps)",
+     "text": "Movement",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc10000000000001",
+     "element": "card value [Ctx Exceptions] 9pt",
+     "text": "12,177 at risk + critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~164 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc10000000000001",
+     "element": "card label 7pt (wraps)",
+     "text": "Count",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc10000000000002",
+     "element": "card value [Ctx Attention] 9pt",
+     "text": "of 99 projects  |  provisional rule",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~230 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc10000000000002",
+     "element": "card label 7pt (wraps)",
+     "text": "Scope",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exc10000000000003",
+     "element": "card value [Ctx Coverage] 9pt",
+     "text": "12,177 rated of 12,177 exported rows",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~237 px on ONE line, 295 px available"
+    },
+    {
+     "visual": "x23exc10000000000003",
+     "element": "card label 7pt (wraps)",
+     "text": "Evidence base",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exev0000000000000",
+     "element": "card value [Reporting Coverage %] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 244 px available"
+    },
+    {
+     "visual": "x23exev0000000000000",
+     "element": "card label 8pt (wraps)",
+     "text": "Projects reporting (of assigned)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exev0000000000001",
+     "element": "card value [Not Rated Share] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 244 px available"
+    },
+    {
+     "visual": "x23exev0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Not-rated share (governance)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exev0000000000002",
+     "element": "card value [Unassessed Share] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 244 px available"
+    },
+    {
+     "visual": "x23exev0000000000002",
+     "element": "card label 8pt (wraps)",
+     "text": "No-assessment share (missing data)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exev0000000000003",
+     "element": "card value [Required Sources Not OK] 16pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~35 px on ONE line, 244 px available"
+    },
+    {
+     "visual": "x23exev0000000000003",
+     "element": "card label 8pt (wraps)",
+     "text": "Required sources not OK",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exfp0000000000001",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Analytical recommendations - derived from measured facts; NOT recorded management decision",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23exhd0000000000001",
+     "element": "card value [Portfolio Status Headline] 10pt",
+     "text": "Week key 202639:  achievement 100.0%  (+12.3 pp like-for-like)  |  critical rate 100.0%  |",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~1070 px on ONE line, 1240 px available"
+    },
+    {
+     "visual": "x23exhd0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Executive signal (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exlb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "A  EXECUTIVE SIGNAL     What is the current HSSE performance, and is it improving?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23exlb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "B  PORTFOLIO HEALTH     How is performance distributed, where is it heading, and how compl",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23exlb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "C  OPERATION AREA INTELLIGENCE     Which areas drive the result, and where is critical exp",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23exlb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "D  EXECUTIVE ATTENTION     Which projects need attention now?  Right-click a project > Dri",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23exlb0000000000005",
+     "element": "textbox (wraps)",
+     "text": "E  DECISION SUPPORT     What should management review this week?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23exnt0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Like-for-like change compares only KPIs rated in both weeks. The attention rule and portfo",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~13 px of 40 px"
+    },
+    {
+     "visual": "x23expv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23expv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23exrc0000000000000",
+     "element": "card value [Newly Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000000",
+     "element": "card label 9pt (wraps)",
+     "text": "Newly critical KPIs",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exrc0000000000001",
+     "element": "card value [Recurring Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "Recurring critical (2+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exrc0000000000002",
+     "element": "card value [Persistently Critical KPIs (3+ Weeks)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Persistent critical (3+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exrc0000000000003",
+     "element": "card value [Resolved Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Resolved critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exrc0000000000004",
+     "element": "card value [Status Deteriorated Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000004",
+     "element": "card label 9pt (wraps)",
+     "text": "Status deteriorated",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exrc0000000000005",
+     "element": "card value [Projects Deteriorating] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 166 px available"
+    },
+    {
+     "visual": "x23exrc0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects deteriorating",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~3 available"
+    },
+    {
+     "visual": "x23exst0000000000001",
+     "element": "hundredPercentStackedBarChart title 11pt (theme titleWrap)",
+     "text": "Assessment status mix by Operation Area (100%, selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 2 line(s)"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "1d14f92274e72e0e1204": {
+   "displayName": "Operation Area Performance",
+   "frozen": false,
+   "canvas": "1280x1450 FitToWidth",
+   "visuals": 21,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12, right=1268.0"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "1 rows consistent"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "5 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 22,
+   "text_fit": [
+    {
+     "visual": "a0c1e2000000000000b1",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "On target rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "a0c1e2000000000000b2",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Exception rate (at risk + critical)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "a0c1e2000000000000h1",
+     "element": "textbox (wraps)",
+     "text": "Regional Performance Intelligence / COA, EOA, SOA, WOA - normalised comparison, trends and",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "a0c1e2000000000000p1",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Projects (drill through to project detail)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "a0c1e2000000000000s1",
+     "element": "slicer header 10pt (single line)",
+     "text": "Focus area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~73 of 132 px"
+    },
+    {
+     "visual": "a0c1e2000000000000s2",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 136 px"
+    },
+    {
+     "visual": "a0c1e2000000000000t1",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Achievement trend by area (KPI-weighted)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oabn0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Sections A-C compare all four areas and ignore the Focus-area slicer. Sections D-E analyse",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~31 px of 46 px"
+    },
+    {
+     "visual": "x23oabr0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Achievement (project-weighted, provisional)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 2 line(s)"
+    },
+    {
+     "visual": "x23oabr0000000000003",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Critical rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oadm0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "KPI groups (domains) - exceptions",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oadp0000000000001",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Departments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oalb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "A  REGIONAL PERFORMANCE PROFILE     How does each area perform on a like-for-like basis?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23oalb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "B  REGIONAL COMPARISON     Which area leads or lags on each normalised dimension?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23oalb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "C  REGIONAL TRENDS     Which areas are improving or deteriorating over time?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23oalb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "D  RISK CONCENTRATION - FOCUS AREA     Which departments, KPI groups and projects drive un",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23oalb0000000000005",
+     "element": "textbox (wraps)",
+     "text": "E  REGIONAL DRILL-DOWN     Expand Area > Department > Project > KPI with the +/- buttons",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23oamx0000000000001",
+     "element": "pivotTable title 11pt (theme titleWrap)",
+     "text": "Operation Area > Department > Project > KPI (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oapv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23oapv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23oasc0000000000001",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Area scorecard (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23oatr0000000000002",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Critical-rate trend by area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "a91c7e26b53d405fb183": {
+   "displayName": "Consultant Performance Intelligence",
+   "frozen": true,
+   "canvas": "1280x1720 FitToWidth",
+   "visuals": 60,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12, right=1268"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "9 rows consistent; documented asymmetric: ['Profile row: name > company > id (identity hierarchy) - approved design']"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "7 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 22,
+   "text_fit_items_requiring_desktop_validation": 74,
+   "text_fit": [
+    {
+     "visual": "c1b2c3d4e5f6a7b80001",
+     "element": "textbox (wraps)",
+     "text": "Consultant Performance Intelligence / Portfolio Performance  |  Reporting Assurance  |  Ac",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80002",
+     "element": "slicer header 10pt (single line)",
+     "text": "Operation Area",
+     "status": "FAIL",
+     "detail": "~102 of 102 px"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80003",
+     "element": "slicer header 10pt (single line)",
+     "text": "Consultant",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~73 of 162 px"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80004",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "FAIL",
+     "detail": "~102 of 100 px"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80021",
+     "element": "card value [Current Week Achievement] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80021",
+     "element": "card label 9pt (wraps)",
+     "text": "Achievement (KPI-weighted)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80022",
+     "element": "card value [Week On Target Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80022",
+     "element": "card label 9pt (wraps)",
+     "text": "On target rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80023",
+     "element": "card value [Week Critical Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80023",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80024",
+     "element": "card value [Projects Requiring Attention] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80024",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects requiring attention",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80025",
+     "element": "card value [Like-for-Like Achievement Change (pp)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80025",
+     "element": "card label 9pt (wraps)",
+     "text": "Weekly change, like-for-like (pp)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80030",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Weekly trend up to the selected week (DEMO history where Demo_Flag is set)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80040",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Assigned projects - selected week (sorted by critical rate)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c1b2c3d4e5f6a7b80050",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Corrective actions recorded by the consultant - selected week (Closure_Status is source te",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 2 line(s)"
+    },
+    {
+     "visual": "c8e7d4f6a2b903c1d057",
+     "element": "textbox (wraps)",
+     "text": "Sections A-E show the performance of PROJECTS assigned to the consultant - not a personal ",
+     "status": "FAIL",
+     "detail": "4 line(s) need ~58 px of 46 px"
+    },
+    {
+     "visual": "cpi22000000000000a01",
+     "element": "card value [Consultant Display Name] 13pt",
+     "text": "Abdulrahman Mohammed Al-Shehri",
+     "status": "FAIL",
+     "detail": "needs ~285 px on ONE line, 184 px available"
+    },
+    {
+     "visual": "cpi22000000000000a01",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultant",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a02",
+     "element": "card value [Consultant Company Display] 11pt",
+     "text": "Dar Al-Handasah Engineering Consultants",
+     "status": "FAIL",
+     "detail": "needs ~314 px on ONE line, 144 px available"
+    },
+    {
+     "visual": "cpi22000000000000a02",
+     "element": "card label 9pt (wraps)",
+     "text": "Company (supplementary)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a03",
+     "element": "card value [Consultant ID Display] 11pt",
+     "text": "CNS-20",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~48 px on ONE line, 74 px available"
+    },
+    {
+     "visual": "cpi22000000000000a03",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultant ID",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a04",
+     "element": "card value [Assigned Projects] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 94 px available"
+    },
+    {
+     "visual": "cpi22000000000000a04",
+     "element": "card label 9pt (wraps)",
+     "text": "Assigned projects",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a05",
+     "element": "card value [Projects Reporting] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 94 px available"
+    },
+    {
+     "visual": "cpi22000000000000a05",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects reporting",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a06",
+     "element": "card value [Operation Areas Covered] 12pt",
+     "text": "COA, EOA, SOA, WOA",
+     "status": "FAIL",
+     "detail": "needs ~158 px on ONE line, 114 px available"
+    },
+    {
+     "visual": "cpi22000000000000a06",
+     "element": "card label 9pt (wraps)",
+     "text": "Operation areas",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a07",
+     "element": "card value [Departments Covered] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 84 px available"
+    },
+    {
+     "visual": "cpi22000000000000a07",
+     "element": "card label 9pt (wraps)",
+     "text": "Departments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a08",
+     "element": "card value [Reporting Week Display] 13pt",
+     "text": "Week key 202639",
+     "status": "FAIL",
+     "detail": "needs ~142 px on ONE line, 94 px available"
+    },
+    {
+     "visual": "cpi22000000000000a08",
+     "element": "card label 9pt (wraps)",
+     "text": "Reporting week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000a09",
+     "element": "card value [Portfolio Reporting Status] 11pt",
+     "text": "All reporting; 1,234 values missing",
+     "status": "FAIL",
+     "detail": "needs ~282 px on ONE line, 198 px available"
+    },
+    {
+     "visual": "cpi22000000000000a09",
+     "element": "card label 9pt (wraps)",
+     "text": "Portfolio reporting status",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000b01",
+     "element": "card value [Data Provenance Status] 10pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~608 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "cpi22000000000000b01",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000b11",
+     "element": "card value [Portfolio Achievement (Project-Weighted)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000b11",
+     "element": "card label 9pt (wraps)",
+     "text": "Portfolio achievement (project-weighted, provisional)",
+     "status": "FAIL",
+     "detail": "needs 3 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000b14",
+     "element": "card value [Week At Risk Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000b14",
+     "element": "card label 9pt (wraps)",
+     "text": "At risk rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000b16",
+     "element": "card value [Week KPI Exception Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000b16",
+     "element": "card label 9pt (wraps)",
+     "text": "KPI exception rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000b19",
+     "element": "card value [Performance Trend] 13pt",
+     "text": "No comparable prior week",
+     "status": "FAIL",
+     "detail": "needs ~228 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000b19",
+     "element": "card label 9pt (wraps)",
+     "text": "Performance trend",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000c01",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Consultant portfolios - sorted by name, not ranked (read portfolio size and coverage befor",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "cpi22000000000000e01",
+     "element": "card value [Previous Week Achievement] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e01",
+     "element": "card label 8pt (wraps)",
+     "text": "Prior-week achievement",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e02",
+     "element": "card value [Achievement Change (pp)] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e02",
+     "element": "card label 8pt (wraps)",
+     "text": "Raw change (pp, all data)",
+     "status": "FAIL",
+     "detail": "needs 2 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e03",
+     "element": "card value [Like-for-Like Coverage %] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e03",
+     "element": "card label 8pt (wraps)",
+     "text": "Like-for-like coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e04",
+     "element": "card value [Critical Movement] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e04",
+     "element": "card label 8pt (wraps)",
+     "text": "Critical movement (count)",
+     "status": "FAIL",
+     "detail": "needs 2 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e05",
+     "element": "card value [Recurring Critical KPIs] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e05",
+     "element": "card label 8pt (wraps)",
+     "text": "Recurring critical (2 wks)",
+     "status": "FAIL",
+     "detail": "needs 2 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e06",
+     "element": "card value [Critical Assessments (Prior Week)] 16pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~70 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e06",
+     "element": "card label 8pt (wraps)",
+     "text": "Critical, prior week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e07",
+     "element": "card value [Projects Improving] 16pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~35 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e07",
+     "element": "card label 8pt (wraps)",
+     "text": "Projects improving",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000e08",
+     "element": "card value [Projects Deteriorating] 16pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~35 px on ONE line, 134 px available"
+    },
+    {
+     "visual": "cpi22000000000000e08",
+     "element": "card label 8pt (wraps)",
+     "text": "Projects deteriorating",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000f01",
+     "element": "card value [Management Focus] 11pt",
+     "text": "Review 12 project(s) breaching the provisional attention rule  |  Investigate 1,234 KPI(s)",
+     "status": "FAIL",
+     "detail": "needs ~2451 px on ONE line, 1240 px available"
+    },
+    {
+     "visual": "cpi22000000000000f01",
+     "element": "card label 8pt (wraps)",
+     "text": "Management focus - rule-based prompts restating measured facts (not an approved escalation",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "cpi22000000000000g01",
+     "element": "textbox (wraps)",
+     "text": "Consultant Accountability Framework - Governance Pending / No individual consultant score ",
+     "status": "FAIL",
+     "detail": "3 line(s) need ~46 px of 44 px"
+    },
+    {
+     "visual": "cpi22000000000000l0a",
+     "element": "textbox (wraps)",
+     "text": "A  CONSULTANT PROFILE     Who is the consultant and what do they cover?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0b",
+     "element": "textbox (wraps)",
+     "text": "B  PORTFOLIO PERFORMANCE     How are the assigned projects performing this week?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0c",
+     "element": "textbox (wraps)",
+     "text": "C  CONSULTANT COMPARISON     How do portfolios compare?  Ignores the Consultant slicer; re",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0d",
+     "element": "textbox (wraps)",
+     "text": "D  PROJECT PORTFOLIO     Which projects need attention?  Right-click a project > Drill thr",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0e",
+     "element": "textbox (wraps)",
+     "text": "E  WEEKLY PERFORMANCE INTELLIGENCE     Which indicators are deteriorating, and is the chan",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0f",
+     "element": "textbox (wraps)",
+     "text": "F  REPORTING ASSURANCE (CONSULTANT DUTY)     Is the consultant submitting complete, timely",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000l0g",
+     "element": "textbox (wraps)",
+     "text": "G  CORRECTIVE ACTIONS & ACCOUNTABILITY     Are corrective actions being followed up, and w",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "cpi22000000000000n0b",
+     "element": "textbox (wraps)",
+     "text": "Rates = assessments in status / rated assessments (On Target + At Risk + Critical) for the",
+     "status": "FAIL",
+     "detail": "3 line(s) need ~41 px of 30 px"
+    },
+    {
+     "visual": "cpi22000000000000n0f",
+     "element": "textbox (wraps)",
+     "text": "First four cards: consultant Data_Export (connected) - denominator = exported KPI rows. La",
+     "status": "FAIL",
+     "detail": "2 line(s) need ~27 px of 30 px"
+    },
+    {
+     "visual": "cpi22000000000000r01",
+     "element": "card value [Week KPI Rows] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r01",
+     "element": "card label 9pt (wraps)",
+     "text": "Exported KPI rows",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000r02",
+     "element": "card value [KPI Values Entered] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r02",
+     "element": "card label 9pt (wraps)",
+     "text": "KPI values entered",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000r03",
+     "element": "card value [Missing KPI Values] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r03",
+     "element": "card label 9pt (wraps)",
+     "text": "Missing KPI values",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000r04",
+     "element": "card value [KPI Value Completion %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r04",
+     "element": "card label 9pt (wraps)",
+     "text": "Value completion (exported rows)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22000000000000r05",
+     "element": "card value [Submission Coverage Display] 11pt",
+     "text": "No register rows for week",
+     "status": "FAIL",
+     "detail": "needs ~201 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r05",
+     "element": "card label 9pt (wraps)",
+     "text": "Submission coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "cpi22000000000000r06",
+     "element": "card value [Input Completion Display] 11pt",
+     "text": "Required inputs not stated",
+     "status": "FAIL",
+     "detail": "needs ~209 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r06",
+     "element": "card label 9pt (wraps)",
+     "text": "Input completion (required inputs)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "cpi22000000000000r07",
+     "element": "card value [Evidence Completeness Display] 11pt",
+     "text": "Evidence requirement not stated",
+     "status": "FAIL",
+     "detail": "needs ~250 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r07",
+     "element": "card label 9pt (wraps)",
+     "text": "Evidence completeness",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "cpi22000000000000r08",
+     "element": "card value [Locally Ready Display] 11pt",
+     "text": "No register rows for week",
+     "status": "FAIL",
+     "detail": "needs ~201 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r08",
+     "element": "card label 9pt (wraps)",
+     "text": "Locally validated (Ready)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~3 available"
+    },
+    {
+     "visual": "cpi22000000000000r09",
+     "element": "card value [Late Submissions Display] 10pt",
+     "text": "Not Defined - Submission Cut-off Pending",
+     "status": "FAIL",
+     "detail": "needs ~293 px on ONE line, 120 px available"
+    },
+    {
+     "visual": "cpi22000000000000r09",
+     "element": "card label 9pt (wraps)",
+     "text": "Late submissions",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~3 available"
+    },
+    {
+     "visual": "cpi22000000000000s05",
+     "element": "slicer header 10pt (single line)",
+     "text": "Department",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~73 of 112 px"
+    },
+    {
+     "visual": "cpi22000000000000s06",
+     "element": "slicer header 10pt (single line)",
+     "text": "Contractor",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~73 of 122 px"
+    },
+    {
+     "visual": "cpi22000000000000t0e",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Indicators under pressure",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "c162e60030ed50058770": {
+   "displayName": "Project & Contractor Performance",
+   "frozen": false,
+   "canvas": "1280x1510 FitToWidth",
+   "visuals": 35,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12.0, right=1268.1"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "6 rows consistent; documented asymmetric: ['Banner row: project-in-focus 620 + provenance 632 = approved banner geometry (note 620 / provenance 632)']"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "6 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 54,
+   "text_fit": [
+    {
+     "visual": "f1b2c3d4e5f6a7b80001",
+     "element": "textbox (wraps)",
+     "text": "Project Performance Intelligence / Drill-through on Contract No. - profile, health, diagno",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80002",
+     "element": "slicer header 10pt (single line)",
+     "text": "Operation Area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 172 px"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80003",
+     "element": "slicer header 10pt (single line)",
+     "text": "Project Name",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~87 of 218 px"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80004",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 166 px"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80021",
+     "element": "card value [Current Week Achievement] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80021",
+     "element": "card label 9pt (wraps)",
+     "text": "Achievement (KPI-weighted)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80022",
+     "element": "card value [Week On Target Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80022",
+     "element": "card label 9pt (wraps)",
+     "text": "On target assessments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80023",
+     "element": "card value [Week At Risk Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80023",
+     "element": "card label 9pt (wraps)",
+     "text": "At risk assessments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80024",
+     "element": "card value [Week Critical Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80024",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical assessments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80025",
+     "element": "card value [Like-for-Like Achievement Change (pp)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80025",
+     "element": "card label 9pt (wraps)",
+     "text": "Weekly change, like-for-like (pp)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80030",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Achievement and critical-rate trend (project scope)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80040",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "At-risk and critical KPIs - selected week (recurrence needs one project in focus)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "f1b2c3d4e5f6a7b80050",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Deficiencies & corrective actions - selected week (closure status is consultant source tex",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23prdm0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Exceptions by KPI group (domain), selected week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23prfc0000000000001",
+     "element": "card value [Project Display] 11pt",
+     "text": "Jubail Industrial Thermal Plant Protection & Control Upgrade",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~483 px on ONE line, 604 px available"
+    },
+    {
+     "visual": "x23prfc0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Project in focus",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23prhl0000000000005",
+     "element": "card value [Week KPI Exception Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prhl0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "Exception rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prlb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "A  PROJECT PROFILE     Who is responsible, and where does the project sit?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prlb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "B  PROJECT HEALTH     How is the project performing this week?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prlb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "C  KPI DIAGNOSTICS & RECURRENCE     Which KPI groups drive the deviation, and is it isolat",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prlb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "D  PERFORMANCE HISTORY     What is the trend up to the selected week?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prlb0000000000005",
+     "element": "textbox (wraps)",
+     "text": "E  PRIORITY KPI DEVIATIONS     Which indicators require follow-up, and for how long have t",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prlb0000000000006",
+     "element": "textbox (wraps)",
+     "text": "F  FOLLOW-UP     Which deficiencies and corrective actions are open?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23prp10000000000001",
+     "element": "card value [Project Contract Display] 11pt",
+     "text": "PDC-2026-CNT-00123",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~145 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp10000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "Contract No.",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prp10000000000002",
+     "element": "card value [Project Area Display] 11pt",
+     "text": "Not in source",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~104 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp10000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Operation Area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prp10000000000003",
+     "element": "card value [Project Department Display] 11pt",
+     "text": "Maintenance & Operations Engineering Department",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~379 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp10000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Department",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prp20000000000001",
+     "element": "card value [Project Contractor Display] 11pt",
+     "text": "Al-Fanar Construction & Maintenance Company",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~346 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp20000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "Contractor (company)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prp20000000000002",
+     "element": "card value [Project Consultant Display] 11pt",
+     "text": "Abdulrahman Mohammed Al-Shehri",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~241 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp20000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultant (person)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prp20000000000003",
+     "element": "card value [Portfolio Reporting Status] 11pt",
+     "text": "All reporting; 1,234 values missing",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~282 px on ONE line, 400 px available"
+    },
+    {
+     "visual": "x23prp20000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Reporting status (project status is not in source)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23prpv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23prpv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23prrc0000000000000",
+     "element": "card value [Newly Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000000",
+     "element": "card label 9pt (wraps)",
+     "text": "Newly critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~5 available"
+    },
+    {
+     "visual": "x23prrc0000000000001",
+     "element": "card value [Recurring Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "Recurring critical (2+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~5 available"
+    },
+    {
+     "visual": "x23prrc0000000000002",
+     "element": "card value [Persistently Critical KPIs (3+ Weeks)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Persistent critical (3+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~5 available"
+    },
+    {
+     "visual": "x23prrc0000000000003",
+     "element": "card value [Resolved Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Resolved critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~5 available"
+    },
+    {
+     "visual": "x23prrc0000000000004",
+     "element": "card value [Status Deteriorated Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000004",
+     "element": "card label 9pt (wraps)",
+     "text": "Status deteriorated",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~5 available"
+    },
+    {
+     "visual": "x23prrc0000000000005",
+     "element": "card value [Status Improved Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23prrc0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "Status improved",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~5 available"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "c4f21cceb79835b9c77e": {
+   "displayName": "Risk & Exceptions",
+   "frozen": false,
+   "canvas": "1280x1398 FitToWidth",
+   "visuals": 32,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12.0, right=1268.0"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "4 rows consistent"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "5 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 45,
+   "text_fit": [
+    {
+     "visual": "c4f21cce0000000000b1",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "By area - share of critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c4f21cce0000000000b2",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "By project - critical (ranked)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c4f21cce0000000000c1",
+     "element": "card value [Week Critical Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "c4f21cce0000000000c1",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical assessments",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c4f21cce0000000000c2",
+     "element": "card value [Week Critical Rate] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "c4f21cce0000000000c2",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical rate",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c4f21cce0000000000c3",
+     "element": "card value [Newly Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "c4f21cce0000000000c3",
+     "element": "card label 9pt (wraps)",
+     "text": "Newly critical",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c4f21cce0000000000c4",
+     "element": "card value [Recurring Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "c4f21cce0000000000c4",
+     "element": "card label 9pt (wraps)",
+     "text": "Recurring (2+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "c4f21cce0000000000c5",
+     "element": "card value [Projects Requiring Attention] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "c4f21cce0000000000c5",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects requiring attention",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "c4f21cce0000000000d1",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Deficiencies & corrective actions (closure status = consultant source text)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c4f21cce0000000000h1",
+     "element": "textbox (wraps)",
+     "text": "Risk & Exception Intelligence / Management escalation of operational KPI exceptions - recu",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "c4f21cce0000000000k1",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Indicators driving critical exposure",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c4f21cce0000000000p1",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Critical project x KPI exceptions - longest streak first (selected week)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "c4f21cce0000000000s1",
+     "element": "slicer header 10pt (single line)",
+     "text": "Consultant Name",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~109 of 154 px"
+    },
+    {
+     "visual": "c4f21cce0000000000s2",
+     "element": "slicer header 10pt (single line)",
+     "text": "Operation Area",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 172 px"
+    },
+    {
+     "visual": "c4f21cce0000000000s3",
+     "element": "slicer header 10pt (single line)",
+     "text": "Project Name",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~87 of 218 px"
+    },
+    {
+     "visual": "c4f21cce0000000000s4",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 166 px"
+    },
+    {
+     "visual": "x23rkbn0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Operational KPI EXCEPTIONS (At Risk / Critical assessments), not formally assessed enterpr",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~31 px of 46 px"
+    },
+    {
+     "visual": "x23rkcd0000000000005",
+     "element": "card value [Persistently Critical KPIs (3+ Weeks)] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "x23rkcd0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "Persistent (3+ weeks)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "x23rkcd0000000000006",
+     "element": "card value [Resolved Critical KPIs] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "x23rkcd0000000000006",
+     "element": "card label 9pt (wraps)",
+     "text": "Resolved",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23rkcd0000000000008",
+     "element": "card value [Status Deteriorated Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 137 px available"
+    },
+    {
+     "visual": "x23rkcd0000000000008",
+     "element": "card label 9pt (wraps)",
+     "text": "Status deteriorated",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23rkcn0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "By contractor (at risk + critical)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23rkcn0000000000002",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "By department",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23rklb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "A  RISK SITUATION     How large is the critical exposure, and how much of it is recurring?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23rklb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "B  TREND & RECURRENCE INTELLIGENCE     Is exposure growing, and is the change real or caus",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23rklb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "C  EXCEPTION CONCENTRATION     Which contractors, departments, areas and projects carry th",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23rklb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "D  MANAGEMENT ATTENTION QUEUE     Which critical exceptions should be escalated first?  Ri",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23rklb0000000000005",
+     "element": "textbox (wraps)",
+     "text": "E  INDICATORS & FOLLOW-UP     Which indicators drive exceptions, and what actions are reco",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23rkmv0000000000000",
+     "element": "card value [Critical Without Prior Rating] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 296 px available"
+    },
+    {
+     "visual": "x23rkmv0000000000000",
+     "element": "card label 9pt (wraps)",
+     "text": "Critical with no prior rating (new data)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~4 available"
+    },
+    {
+     "visual": "x23rkmv0000000000001",
+     "element": "card value [Status Improved Assessments] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 296 px available"
+    },
+    {
+     "visual": "x23rkmv0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "Status improved",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~4 available"
+    },
+    {
+     "visual": "x23rkmv0000000000002",
+     "element": "card value [Projects Deteriorating] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 296 px available"
+    },
+    {
+     "visual": "x23rkmv0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects deteriorating (like-for-like)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~4 available"
+    },
+    {
+     "visual": "x23rkmv0000000000003",
+     "element": "card value [Projects Improving] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 296 px available"
+    },
+    {
+     "visual": "x23rkmv0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects improving (like-for-like)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~4 available"
+    },
+    {
+     "visual": "x23rkpv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23rkpv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23rktr0000000000001",
+     "element": "lineChart title 11pt (theme titleWrap)",
+     "text": "Critical-rate and achievement trend",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "b3e7f1a2c4d5e6f708192a": {
+   "displayName": "Model Assurance",
+   "frozen": false,
+   "canvas": "1280x1398 FitToWidth",
+   "visuals": 52,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12.0, right=1268.0"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "9 rows consistent"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "6 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 91,
+   "text_fit": [
+    {
+     "visual": "b3e7f1a2000000000g01",
+     "element": "card value [Baseline Achievement Recon] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g01",
+     "element": "card label 10pt (wraps)",
+     "text": "Baseline Achievement Recon",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g02",
+     "element": "card value [Baseline RAG Recon] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g02",
+     "element": "card label 10pt (wraps)",
+     "text": "Baseline RAG Recon",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g03",
+     "element": "card value [Orphan Status_Key] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g03",
+     "element": "card label 10pt (wraps)",
+     "text": "Orphan Status Key",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g04",
+     "element": "card value [Orphan Submission_Status_Key] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g04",
+     "element": "card label 10pt (wraps)",
+     "text": "Orphan Submission Status Key",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g05",
+     "element": "card value [DimKPI Duplicate Keys] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g05",
+     "element": "card label 10pt (wraps)",
+     "text": "DimKPI Duplicate Keys",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g06",
+     "element": "card value [DimWeek Duplicate Keys] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g06",
+     "element": "card label 10pt (wraps)",
+     "text": "DimWeek Duplicate Keys",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g07",
+     "element": "card value [DQ Governance Gap] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g07",
+     "element": "card label 10pt (wraps)",
+     "text": "Governance Gap",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g08",
+     "element": "card value [DQ Unknown Submission] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g08",
+     "element": "card label 10pt (wraps)",
+     "text": "Unknown Submission",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g09",
+     "element": "card value [Target mismatch count] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 232 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000g09",
+     "element": "card label 10pt (wraps)",
+     "text": "Target Mismatch",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000h01",
+     "element": "textbox (wraps)",
+     "text": "Governance & Model Assurance Control Room / Data quality, source availability and model in",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "b3e7f1a2000000000n01",
+     "element": "card value [KPI Assessments] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n01",
+     "element": "card label 10pt (wraps)",
+     "text": "FactKPI Rows",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n02",
+     "element": "card value [] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n02",
+     "element": "card label 10pt (wraps)",
+     "text": "Projects / Contracts",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n03",
+     "element": "card value [] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n03",
+     "element": "card label 10pt (wraps)",
+     "text": "KPI Definitions",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n04",
+     "element": "card value [] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n04",
+     "element": "card label 10pt (wraps)",
+     "text": "Reporting Weeks",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n05",
+     "element": "card value [] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n05",
+     "element": "card label 10pt (wraps)",
+     "text": "Consultants",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n06",
+     "element": "card value [] 22pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~96 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "b3e7f1a2000000000n06",
+     "element": "card label 10pt (wraps)",
+     "text": "Contractors",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "b3e7f1a2000000000t0c",
+     "element": "textbox (wraps)",
+     "text": "C · Assurance & Governance Notes / •  DEMO dataset: consultant, project, contractor and KP",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "12 line(s) need ~192 px of 300 px"
+    },
+    {
+     "visual": "b3e7f1a2000000000t0s",
+     "element": "textbox (wraps)",
+     "text": "Scope / Gates are evaluated on the full model. This page has no slicers.",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "3 line(s) need ~48 px of 78 px"
+    },
+    {
+     "visual": "cpi22ma000000000c000",
+     "element": "card value [Distinct Consultant IDs] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c000",
+     "element": "card label 9pt (wraps)",
+     "text": "Distinct Consultant IDs",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c001",
+     "element": "card value [Distinct Projects] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c001",
+     "element": "card label 9pt (wraps)",
+     "text": "Distinct Projects",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c002",
+     "element": "card value [Distinct Contractors] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c002",
+     "element": "card label 9pt (wraps)",
+     "text": "Distinct Contractors",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c003",
+     "element": "card value [DimConsultant Duplicate Keys] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c003",
+     "element": "card label 9pt (wraps)",
+     "text": "DimConsultant Duplicate Keys",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c004",
+     "element": "card value [Consultant Name Conflicts] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c004",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultant Name Conflicts",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c005",
+     "element": "card value [Project Attribute Conflicts] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c005",
+     "element": "card label 9pt (wraps)",
+     "text": "Project Attribute Conflicts",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c006",
+     "element": "card value [Projects With Multiple Consultants] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c006",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects With Multiple Consultants",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c007",
+     "element": "card value [FactKPI Rows Without Consultant Key] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c007",
+     "element": "card label 9pt (wraps)",
+     "text": "FactKPI Rows Without Consultant Key",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c008",
+     "element": "card value [Consultants Without Master Record] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c008",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultants Without Master Record",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c009",
+     "element": "card value [Consultant Master Name Mismatches] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c009",
+     "element": "card label 9pt (wraps)",
+     "text": "Consultant Master Name Mismatches",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c010",
+     "element": "card value [Submission Register Duplicate Rows] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c010",
+     "element": "card label 9pt (wraps)",
+     "text": "Submission Register Duplicate Rows",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi22ma000000000c011",
+     "element": "card value [Submission Register Connected] 20pt",
+     "text": "False",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~73 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "cpi22ma000000000c011",
+     "element": "card label 9pt (wraps)",
+     "text": "Submission Register Connected",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "cpi23ma000000000c001",
+     "element": "card value [Required Sources Not OK] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 186 px available"
+    },
+    {
+     "visual": "cpi23ma000000000c001",
+     "element": "card label 9pt (wraps)",
+     "text": "Required sources not OK (must be 0)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~11 available"
+    },
+    {
+     "visual": "cpi23ma000000000t001",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Source_Health - expected location, status and schema detail",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23mabn0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Data-quality and assurance diagnostics. These are NOT operational HSSE performance results",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~31 px of 46 px"
+    },
+    {
+     "visual": "x23macp0000000000001",
+     "element": "card value [KPI Value Completion %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "KPI value completion (exported rows)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "x23macp0000000000002",
+     "element": "card value [Rated Coverage %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Rated coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23macp0000000000003",
+     "element": "card value [Reporting Coverage %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Projects reporting",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23macp0000000000004",
+     "element": "card value [Not Rated Share] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000004",
+     "element": "card label 9pt (wraps)",
+     "text": "Not-rated share",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23macp0000000000005",
+     "element": "card value [Unassessed Share] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "No-assessment share",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23macp0000000000006",
+     "element": "card value [KPI Reporting Coverage %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 190 px available"
+    },
+    {
+     "visual": "x23macp0000000000006",
+     "element": "card label 9pt (wraps)",
+     "text": "KPI reporting coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23magv0000000000001",
+     "element": "card value [KPIs Governed for Rating] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 136 px available"
+    },
+    {
+     "visual": "x23magv0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "KPIs governed for rating",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "x23magv0000000000002",
+     "element": "card value [KPIs Not Rated (Governance)] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 136 px available"
+    },
+    {
+     "visual": "x23magv0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "KPIs not rated (pending)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "x23magv0000000000003",
+     "element": "card value [KPIs Without Approved Direction] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 136 px available"
+    },
+    {
+     "visual": "x23magv0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Direction not approved",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~2 available"
+    },
+    {
+     "visual": "x23magv0000000000004",
+     "element": "card value [KPIs Without Default Target] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 136 px available"
+    },
+    {
+     "visual": "x23magv0000000000004",
+     "element": "card label 9pt (wraps)",
+     "text": "No default target",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23magv0000000000009",
+     "element": "textbox (wraps)",
+     "text": "Pending: (1) achievement cap above 100%; (2) KPI- vs project-weighted aggregation; (3) att",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "3 line(s) need ~41 px of 78 px"
+    },
+    {
+     "visual": "x23malb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "1  SOURCE AVAILABILITY     Are all required sources present with the expected schema?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23malb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "2  DATA COMPLETENESS & REPORTING COVERAGE     How complete is the evidence behind the sele",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23malb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "3  ENTITY & SEMANTIC-MODEL INTEGRITY     Do keys, identities and inventory counts reconcil",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23malb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "4  CALCULATION QA GATES     Do governed calculations reconcile with the source and baselin",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23malb0000000000005",
+     "element": "textbox (wraps)",
+     "text": "5  GOVERNANCE DECISIONS PENDING     What must be approved before results can be treated as",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23malb0000000000006",
+     "element": "textbox (wraps)",
+     "text": "6  REPORTING LIMITATIONS     What must readers know before using these results?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23mapv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23mapv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23masw0000000000001",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 136 px"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  },
+  "e2e87abe0a37b616f881": {
+   "displayName": "KPI Governance & Readiness",
+   "frozen": false,
+   "canvas": "1280x1258 FitToWidth",
+   "visuals": 25,
+   "geometry": [
+    {
+     "check": "Off-canvas elements",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Outer margins 12 px / right edge 1268",
+     "status": "PASS",
+     "detail": "left=12, right=1268.0"
+    },
+    {
+     "check": "All body visuals inside the content area",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Unintended overlaps (header-band overlays excluded)",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Slicers unobstructed",
+     "status": "PASS",
+     "detail": "none"
+    },
+    {
+     "check": "Header slicers aligned (y 8, height 56)",
+     "status": "PASS",
+     "detail": [
+      [
+       8,
+       56
+      ]
+     ]
+    },
+    {
+     "check": "Card rows: equal heights, equal widths (unless documented), equal gaps",
+     "status": "PASS",
+     "detail": "4 rows consistent"
+    },
+    {
+     "check": "Section labels start at x=12, full content width",
+     "status": "PASS",
+     "detail": "4 labels"
+    },
+    {
+     "check": "Vertical rhythm (4-12 px between blocks; content starts under each label)",
+     "status": "PASS",
+     "detail": "consistent"
+    }
+   ],
+   "geometry_status": "PASS",
+   "text_fit_predicted_truncations": 0,
+   "text_fit_items_requiring_desktop_validation": 37,
+   "text_fit": [
+    {
+     "visual": "2f988fcdc5f3475f4fec",
+     "element": "scatterChart title 11pt (theme titleWrap)",
+     "text": "Performance map - rated KPIs: achievement (x) vs weekly change (y); not-rated KPIs have no",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 2 line(s)"
+    },
+    {
+     "visual": "6b2569913c1c6f974736",
+     "element": "slicer header 10pt (single line)",
+     "text": "Reporting Week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~102 of 136 px"
+    },
+    {
+     "visual": "70f1203a4a98645a87a0",
+     "element": "slicer header 10pt (single line)",
+     "text": "KPI group (domain)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "~131 of 178 px"
+    },
+    {
+     "visual": "x23kgbn0000000000001",
+     "element": "textbox (wraps)",
+     "text": "Mandatory KPI framework (34 KPIs) NOT loaded: its source was not supplied. This page gover",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~31 px of 46 px"
+    },
+    {
+     "visual": "x23kgcd0000000000001",
+     "element": "card value [KPIs in Catalogue] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "KPIs in catalogue",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000002",
+     "element": "card value [KPIs Governed for Rating] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Governed for rating",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000003",
+     "element": "card value [KPIs Not Rated (Governance)] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Not rated (pending)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000004",
+     "element": "card value [KPIs Not in Governance Log] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000004",
+     "element": "card label 9pt (wraps)",
+     "text": "Not in governance log",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000005",
+     "element": "card value [KPIs Without Approved Direction] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000005",
+     "element": "card label 9pt (wraps)",
+     "text": "Direction not approved",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000006",
+     "element": "card value [KPIs Without Default Target] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000006",
+     "element": "card label 9pt (wraps)",
+     "text": "No default target",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgcd0000000000007",
+     "element": "card value [KPIs Without Data Owner] 20pt",
+     "text": "888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~43 px on ONE line, 160 px available"
+    },
+    {
+     "visual": "x23kgcd0000000000007",
+     "element": "card label 9pt (wraps)",
+     "text": "No data owner",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~2 available"
+    },
+    {
+     "visual": "x23kgdm0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "KPI groups: catalogue vs governed for rating",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23kgdt0000000000000",
+     "element": "card value [KPIs Reported This Week] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 192 px available"
+    },
+    {
+     "visual": "x23kgdt0000000000000",
+     "element": "card label 9pt (wraps)",
+     "text": "KPIs with values this week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~6 available"
+    },
+    {
+     "visual": "x23kgdt0000000000001",
+     "element": "card value [KPI Reporting Coverage %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 192 px available"
+    },
+    {
+     "visual": "x23kgdt0000000000001",
+     "element": "card label 9pt (wraps)",
+     "text": "KPI reporting coverage",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~6 available"
+    },
+    {
+     "visual": "x23kgdt0000000000002",
+     "element": "card value [Average Data Readiness Score] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 192 px available"
+    },
+    {
+     "visual": "x23kgdt0000000000002",
+     "element": "card label 9pt (wraps)",
+     "text": "Average data-readiness score (KPI Master scale)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~6 available"
+    },
+    {
+     "visual": "x23kgdt0000000000003",
+     "element": "card value [KPI Value Completion %] 20pt",
+     "text": "888888",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~87 px on ONE line, 192 px available"
+    },
+    {
+     "visual": "x23kgdt0000000000003",
+     "element": "card label 9pt (wraps)",
+     "text": "Value completion (exported rows)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 2 line(s), ~6 available"
+    },
+    {
+     "visual": "x23kghd0000000000001",
+     "element": "textbox (wraps)",
+     "text": "KPI Governance & Readiness / Performance, data readiness and governance readiness - kept s",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "2 line(s) need ~51 px of 72 px"
+    },
+    {
+     "visual": "x23kglb0000000000001",
+     "element": "textbox (wraps)",
+     "text": "A  GOVERNANCE READINESS     Which KPIs are approved for performance rating, and what is pe",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23kglb0000000000002",
+     "element": "textbox (wraps)",
+     "text": "B  DATA READINESS     Is each KPI measurable from an available source this week?",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23kglb0000000000003",
+     "element": "textbox (wraps)",
+     "text": "C  PERFORMANCE (GOVERNED KPIS ONLY)     How do rated KPIs perform? Values for KPIs pending",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23kglb0000000000004",
+     "element": "textbox (wraps)",
+     "text": "D  KPI GOVERNANCE REGISTER     Per KPI: governance state, data state and (only when govern",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "1 line(s) need ~17 px of 22 px"
+    },
+    {
+     "visual": "x23kgnt0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "Leading / lagging: catalogue vs governed",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23kgpv0000000000001",
+     "element": "card value [Data Provenance Status] 9pt",
+     "text": "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO) - illustrative, not verified performance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs ~547 px on ONE line, 616 px available"
+    },
+    {
+     "visual": "x23kgpv0000000000001",
+     "element": "card label 8pt (wraps)",
+     "text": "Data provenance",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "needs 1 line(s), ~1 available"
+    },
+    {
+     "visual": "x23kgrd0000000000001",
+     "element": "clusteredBarChart title 11pt (theme titleWrap)",
+     "text": "KPIs by readiness status (KPI Master)",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    },
+    {
+     "visual": "x23kgrg0000000000001",
+     "element": "tableEx title 11pt (theme titleWrap)",
+     "text": "Operational KPI catalogue - selected week",
+     "status": "REQUIRES DESKTOP VALIDATION",
+     "detail": "wraps to 1 line(s)"
+    }
+   ],
+   "rendered_text_status": "REQUIRES DESKTOP VALIDATION"
+  }
+ }
+}

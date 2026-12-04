@@ -1,0 +1,35 @@
+{
+ "status": "PASS",
+ "checks": [
+  {
+   "check": "Visual geometry identical on ALL pages (x, y, width, height, z, tab order, type; page canvas)",
+   "status": "PASS",
+   "evidence": "7 pages, 269 visuals compared; differences: none"
+  },
+  {
+   "check": "Report files: only the documented, authorised files changed",
+   "status": "PASS",
+   "evidence": "281 files compared; changed: none; unauthorised: none"
+  },
+  {
+   "check": "All existing measures unchanged (expression, format, folder)",
+   "status": "PASS",
+   "evidence": "177 measures compared; changed: none; added: none"
+  },
+  {
+   "check": "Relationships unchanged",
+   "status": "PASS",
+   "evidence": "16 compared; removed none; added none"
+  },
+  {
+   "check": "No existing column removed or retyped",
+   "status": "PASS",
+   "evidence": "removed: none; retyped: none"
+  }
+ ],
+ "geometry_differences": [],
+ "report_files_changed": [],
+ "authorised_changes": [],
+ "measures_added": [],
+ "columns_added": []
+}

@@ -1,0 +1,225 @@
+{
+ "result_static": "PASS",
+ "result_desktop": "NOT TESTED",
+ "baseline": "git 1d29145",
+ "generated_utc": "2026-12-03T13:43:32Z",
+ "checks": [
+  {
+   "id": "R01",
+   "area": "static",
+   "check": "Power BI project byte-identical to the V2.4.1 baseline (.pbip, report, semantic model)",
+   "status": "PASS",
+   "evidence": "314 baseline files vs 314 current (local-only .pbi/localSettings.json and .pbi/cache.abf excluded); changed: none; added: none; removed: none"
+  },
+  {
+   "id": "R02",
+   "area": "static",
+   "check": "Baseline inventory = 7 pages, 269 visuals, 177 measures, 16 relationships",
+   "status": "PASS",
+   "evidence": "baseline holds 7 pages, 269 visuals, 281 report files, 177 measures, 16 relationships, 22 tables"
+  },
+  {
+   "id": "R03",
+   "area": "static",
+   "check": "Visual geometry identical on ALL pages (x, y, width, height, z, tab order, type; page canvas)",
+   "status": "PASS",
+   "evidence": "7 pages, 269 visuals compared; differences: none"
+  },
+  {
+   "id": "R04",
+   "area": "static",
+   "check": "Report files: only the documented, authorised files changed",
+   "status": "PASS",
+   "evidence": "281 files compared; changed: none; unauthorised: none"
+  },
+  {
+   "id": "R05",
+   "area": "static",
+   "check": "All existing measures unchanged (expression, format, folder)",
+   "status": "PASS",
+   "evidence": "177 measures compared; changed: none; added: none"
+  },
+  {
+   "id": "R06",
+   "area": "static",
+   "check": "Relationships unchanged",
+   "status": "PASS",
+   "evidence": "16 compared; removed none; added none"
+  },
+  {
+   "id": "R07",
+   "area": "static",
+   "check": "No existing column removed or retyped",
+   "status": "PASS",
+   "evidence": "removed: none; retyped: none"
+  },
+  {
+   "id": "R08",
+   "area": "static",
+   "check": "No model object added (V3.0 makes no semantic-model change)",
+   "status": "PASS",
+   "evidence": "measures added: none; columns/tables added: none"
+  },
+  {
+   "id": "R09",
+   "area": "static",
+   "check": "Consultant Performance Intelligence = approved baseline (every visual x 11 attributes, every file)",
+   "status": "PASS",
+   "evidence": "CONSULTANT GATE PASS (0 issue(s)) - see consultant_gate.md"
+  },
+  {
+   "id": "R10",
+   "area": "static",
+   "check": "Consultant page dependency protection (measures, tables, Power Query, relationships, theme, report settings, page order)",
+   "status": "PASS",
+   "evidence": "12/12 sub-checks PASS - see protection_check.md"
+  },
+  {
+   "id": "R11",
+   "area": "static",
+   "check": "Power Query lint (syntax + unresolved identifiers, every query and partition)",
+   "status": "PASS",
+   "evidence": "M lint: 41 M queries/partitions parsed, 0 finding(s) -> PASS"
+  },
+  {
+   "id": "R12",
+   "area": "static",
+   "check": "Portability: pDataRoot is a parameter, every file source is rooted on it, no other absolute path in the project",
+   "status": "PASS",
+   "evidence": "pDataRoot parameter: True; source queries: 13, not rooted: none; blocking absolute paths: none (the pDataRoot DEFAULT value is the one allowed literal)"
+  },
+  {
+   "id": "R13",
+   "area": "static",
+   "check": "JSON schema validation (PBIR / PBIP / report definition files)",
+   "status": "PASS",
+   "evidence": "314 files: pass 284, fail 0, warn 30 (warn = JSON file that declares no $schema, e.g. QA records and the generator contract)"
+  },
+  {
+   "id": "R14",
+   "area": "static",
+   "check": "Semantic check (every visual field reference resolves; measures, relationships, DAX lexical balance)",
+   "status": "PASS",
+   "evidence": "fail 0, warn 0; 177 measures, 16 relationships, 7 pages, 496 field references; lexical issues 0"
+  },
+  {
+   "id": "R15",
+   "area": "static",
+   "check": "Structural regression vs V2.4.1 (measures, relationships, tables, pages, visuals)",
+   "status": "PASS",
+   "evidence": "measures 177 -> 177; relationships 16 -> 16; tables modified none; visuals unchanged 269, changed 0, added 0"
+  },
+  {
+   "id": "R16",
+   "area": "static",
+   "check": "No new / unconfirmed formatting property combinations vs V2.4.1",
+   "status": "PASS",
+   "evidence": "new property combinations: 0"
+  },
+  {
+   "id": "R17",
+   "area": "static",
+   "check": "Geometry audit PASS on all pages; 0 predicted truncations on editable pages",
+   "status": "PASS",
+   "evidence": "geometry failures: none; editable pages with predicted truncations: none; identical to the V2.4.1 audit record: True"
+  },
+  {
+   "id": "R18",
+   "area": "static",
+   "check": "Consultant page text-fit (known issue, deferred by instruction - not fixed in V3.0)",
+   "status": "DEFERRED",
+   "evidence": "22 predicted truncation(s) on the frozen page, unchanged from V2.4.1; the page is not edited in this release"
+  },
+  {
+   "id": "R19",
+   "area": "static",
+   "check": "Layout: no visual out of bounds, no broken interaction, no unexpected overlap",
+   "status": "PASS",
+   "evidence": "pages with layout faults: none; clipping risks (static estimate): {'Consultant Performance Intelligence': 3}"
+  },
+  {
+   "id": "R20",
+   "area": "static",
+   "check": "Governed entity master check (the files the model reads under master\\)",
+   "status": "PASS",
+   "evidence": "ENTITY MASTER CHECK PASS - 20 consultants (locked mapping), 12 fictional contractors, 12 source-map rows, 4 departments, 4 areas, 1980 catalogue slots in 20 groups, 0 frozen project bindings"
+  },
+  {
+   "id": "R21",
+   "area": "static",
+   "check": "Existing drill-through intact (page bindings and their drill fields)",
+   "status": "PASS",
+   "evidence": "baseline: [('Project & Contractor Performance', 'Drillthrough', ['Contract_No'])]; identical now: True"
+  },
+  {
+   "id": "R22",
+   "area": "static",
+   "check": "Existing technical keys unchanged (every relationship column present with the same data type)",
+   "status": "PASS",
+   "evidence": "29 key columns checked, e.g. DimActionStatus.Action_Status_Key, DimConsultant.Consultant_ID, DimKPI.KPI_Code, DimOperationArea.Operating_Area, DimProject.Contract_No, DimStatus.Status_Key, DimSubmissionStatus.Submission_Status_Key, DimWeek.Input_Open_DateTime; changed or missing: none"
+  },
+  {
+   "id": "R23",
+   "area": "static",
+   "check": "Generator ingestion contract (reporting/pdc_reporting/contract.json) = contract re-derived from the PBIP Power Query",
+   "status": "PASS",
+   "evidence": "27 Data_Export columns, 12 register columns, 7 entity-master queries; differences: none"
+  },
+  {
+   "id": "D01",
+   "area": "desktop",
+   "check": "Open the PBIP in Power BI Desktop without errors or upgrade prompts",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D02",
+   "area": "desktop",
+   "check": "Refresh with a populated W39 data root (pDataRoot) - every query loads, 0 errors",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D03",
+   "area": "desktop",
+   "check": "Source_Health page shows every required source connected after refresh",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D04",
+   "area": "desktop",
+   "check": "Consolidated W39 values reconcile to the V2.4.1 refresh (visual totals per KPI, consultant, contract)",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D05",
+   "area": "desktop",
+   "check": "Consultant Performance Intelligence renders with 'Governance Pending' - no personal score shown",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D06",
+   "area": "desktop",
+   "check": "Submission register (Fact_ConsultantSubmission) loads; blank cut-off shown as 'Not Defined - Submission Cut-off Pending'",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D07",
+   "area": "desktop",
+   "check": "All 7 pages render; rendered text fits (text-fit items marked REQUIRES DESKTOP VALIDATION)",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  },
+  {
+   "id": "D08",
+   "area": "desktop",
+   "check": "PDF export of all pages",
+   "status": "NOT TESTED",
+   "evidence": "requires Power BI Desktop on Windows and the populated contract-level sources; not available in this build environment"
+  }
+ ]
+}

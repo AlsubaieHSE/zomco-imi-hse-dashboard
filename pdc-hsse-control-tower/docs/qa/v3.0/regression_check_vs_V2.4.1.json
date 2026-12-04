@@ -1,0 +1,34 @@
+{
+  "measures": {
+    "baseline": 177,
+    "current": 177,
+    "removed": [],
+    "expression_changed": [],
+    "format_changed": [],
+    "added": 0
+  },
+  "relationships": {
+    "baseline": 16,
+    "current": 16,
+    "removed": [],
+    "added": [],
+    "bidirectional_current": []
+  },
+  "tables": {
+    "removed": [],
+    "added": [],
+    "modified": []
+  },
+  "pages": {
+    "order_preserved": true,
+    "removed": [],
+    "renamed": {},
+    "page_json_changed": []
+  },
+  "visuals": {
+    "removed": [],
+    "changed": [],
+    "added": 0,
+    "unchanged": 269
+  }
+}

@@ -1,0 +1,5 @@
+# PDC Consultant Reporting Package V3.0 - generator requirements (P&TS build machine only).
+# Not needed to open the workbooks (Excel) or to refresh the dashboard (Power BI Desktop).
+openpyxl>=3.1
+XlsxWriter>=3.1
+# Optional, for the self-test's independent recalculation check: LibreOffice (soffice on PATH).

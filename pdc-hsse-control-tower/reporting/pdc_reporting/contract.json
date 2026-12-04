@@ -1,0 +1,546 @@
+{
+ "data_export": {
+  "query": "FactData_Raw",
+  "file_name": "Data_Export.csv",
+  "folder": "source\\Consultants",
+  "folder_rule": "every file whose name is exactly 'Data_Export.csv' (case-sensitive, not hidden) at any depth below the folder",
+  "encoding": "utf-8 (65001)",
+  "delimiter": ",",
+  "quote_style": "QuoteStyle.Csv",
+  "type_culture": "none given - the refresh machine's culture is used: write ISO dates (yyyy-mm-dd) and '.' decimals",
+  "columns": [
+   {
+    "name": "Record_Key",
+    "type": "text"
+   },
+   {
+    "name": "Consultant_ID",
+    "type": "text"
+   },
+   {
+    "name": "Consultant_Name",
+    "type": "text"
+   },
+   {
+    "name": "Contract_No",
+    "type": "text"
+   },
+   {
+    "name": "Project_Name",
+    "type": "text"
+   },
+   {
+    "name": "Contractor_Name",
+    "type": "text"
+   },
+   {
+    "name": "Operating_Area",
+    "type": "text"
+   },
+   {
+    "name": "Department",
+    "type": "text"
+   },
+   {
+    "name": "Performance_Profile",
+    "type": "text"
+   },
+   {
+    "name": "KPI_Code",
+    "type": "text"
+   },
+   {
+    "name": "Source_ID",
+    "type": "int"
+   },
+   {
+    "name": "KPI_Name",
+    "type": "text"
+   },
+   {
+    "name": "Reporting_Year",
+    "type": "int"
+   },
+   {
+    "name": "Week_No",
+    "type": "int"
+   },
+   {
+    "name": "Week_Label",
+    "type": "text"
+   },
+   {
+    "name": "KPI_Value",
+    "type": "number"
+   },
+   {
+    "name": "Target",
+    "type": "number"
+   },
+   {
+    "name": "Achievement_Pct",
+    "type": "number"
+   },
+   {
+    "name": "Status_Key",
+    "type": "int"
+   },
+   {
+    "name": "RAG_Status",
+    "type": "text"
+   },
+   {
+    "name": "Deficiency",
+    "type": "text"
+   },
+   {
+    "name": "Corrective_Action",
+    "type": "text"
+   },
+   {
+    "name": "Action_Owner",
+    "type": "text"
+   },
+   {
+    "name": "Due_Date",
+    "type": "date"
+   },
+   {
+    "name": "Closure_Status",
+    "type": "text"
+   },
+   {
+    "name": "Source_File",
+    "type": "text"
+   },
+   {
+    "name": "Demo_Flag",
+    "type": "text"
+   }
+  ],
+  "additive_columns": [
+   {
+    "name": "Contractor_ID",
+    "type": "text",
+    "consumer": "V2.4.1 fnNormalizeContractors precedence 1 (Contractor_ID carried by the export is preserved)"
+   }
+  ],
+  "not_added": [
+   {
+    "name": "Submission_Status",
+    "reason": "FactKPI would start deriving Submission_Status_Key from it; the governed submission path is Submission_Register.csv"
+   }
+  ],
+  "grain": [
+   "Consultant_ID",
+   "Contract_No",
+   "KPI_Code",
+   "Reporting_Year",
+   "Week_No"
+  ],
+  "unique_key": "Record_Key",
+  "deduplication_in_model": "none - FactData_Raw appends every Data_Export.csv it finds (Table.Combine)"
+ },
+ "submission_register": {
+  "query": "Submission_Register_Raw -> Fact_ConsultantSubmission",
+  "file_name": "Submission_Register.csv",
+  "folder": "source\\Consultants",
+  "folder_rule": "every file with this exact name at any depth below the folder (optional source)",
+  "type_culture": "en-US",
+  "columns": [
+   {
+    "name": "Consultant_ID",
+    "type": "text"
+   },
+   {
+    "name": "Contract_No",
+    "type": "text"
+   },
+   {
+    "name": "Reporting_Year",
+    "type": "int"
+   },
+   {
+    "name": "Week_No",
+    "type": "int"
+   },
+   {
+    "name": "Workbook_Received",
+    "type": "text"
+   },
+   {
+    "name": "Required_Inputs",
+    "type": "int"
+   },
+   {
+    "name": "Completed_Inputs",
+    "type": "int"
+   },
+   {
+    "name": "Evidence_Required",
+    "type": "int"
+   },
+   {
+    "name": "Evidence_Referenced",
+    "type": "int"
+   },
+   {
+    "name": "Local_Validation_Status",
+    "type": "text"
+   },
+   {
+    "name": "Submitted_DateTime",
+    "type": "datetime"
+   },
+   {
+    "name": "Workbook_File",
+    "type": "text"
+   }
+  ],
+  "grain": [
+   "Consultant_ID",
+   "Contract_No",
+   "Reporting_Year",
+   "Week_No"
+  ],
+  "received_values": {
+   "Y": [
+    "Y",
+    "YES",
+    "TRUE",
+    "1",
+    "RECEIVED"
+   ],
+   "N": [
+    "N",
+    "NO",
+    "FALSE",
+    "0",
+    "NOT RECEIVED",
+    "MISSING"
+   ],
+   "other": "null (unknown) - never counted as received or missing"
+  },
+  "ready_value": "Ready",
+  "selection": "Table.SelectColumns(..., MissingField.UseNull): extra columns are ignored, missing columns become null"
+ },
+ "kpi_master": {
+  "query": "KPI_Master_Raw",
+  "file": "source\\PDC_KPI_Dashboard_DEMO.xlsx",
+  "sheet": "01 KPI Master",
+  "skip_rows": 4,
+  "header_rule": "row 5 of the sheet's used range holds the column names (Table.Skip 4 + PromoteHeaders)",
+  "columns": [
+   {
+    "name": "KPI_Code",
+    "type": "text"
+   },
+   {
+    "name": "Source_ID",
+    "type": "int"
+   },
+   {
+    "name": "Data_Sheet_KPI_Name",
+    "type": "text"
+   },
+   {
+    "name": "Definition_Sheet_KPI_Name",
+    "type": "text"
+   },
+   {
+    "name": "Description",
+    "type": "text"
+   },
+   {
+    "name": "KPI_Domain",
+    "type": "text"
+   },
+   {
+    "name": "Indicator_Nature",
+    "type": "text"
+   },
+   {
+    "name": "Business_Line",
+    "type": "text"
+   },
+   {
+    "name": "Operating_Area",
+    "type": "text"
+   },
+   {
+    "name": "Department",
+    "type": "text"
+   },
+   {
+    "name": "Mapping_Status",
+    "type": "text"
+   },
+   {
+    "name": "Frequency",
+    "type": "text"
+   },
+   {
+    "name": "Calculation_Method",
+    "type": "text"
+   },
+   {
+    "name": "Proposed_Unit_Review",
+    "type": "text"
+   },
+   {
+    "name": "Performance_Direction",
+    "type": "text"
+   },
+   {
+    "name": "Target",
+    "type": "number"
+   },
+   {
+    "name": "RAG_Thresholds",
+    "type": "text"
+   },
+   {
+    "name": "Data_Owner",
+    "type": "text"
+   },
+   {
+    "name": "Source_System",
+    "type": "text"
+   },
+   {
+    "name": "Evidence_Requirement",
+    "type": "text"
+   },
+   {
+    "name": "Data_Readiness_Score",
+    "type": "int"
+   },
+   {
+    "name": "Readiness_Status",
+    "type": "text"
+   },
+   {
+    "name": "Issue_Note",
+    "type": "text"
+   },
+   {
+    "name": "Source_File",
+    "type": "text"
+   },
+   {
+    "name": "Dashboard_KPI_List",
+    "type": "text"
+   }
+  ],
+  "ignored_columns": [
+   "Dashboard_KPI_List"
+  ]
+ },
+ "calendar": {
+  "query": "Calendar_Raw",
+  "file": "source\\PDC_KPI_Dashboard_DEMO.xlsx",
+  "sheet": "03 Submission Calendar",
+  "skip_rows": 4,
+  "header_rule": "row 5 of the sheet's used range holds the column names (Table.Skip 4 + PromoteHeaders)",
+  "columns": [
+   {
+    "name": "Week_No",
+    "type": "int"
+   },
+   {
+    "name": "Week_Label",
+    "type": "text"
+   },
+   {
+    "name": "Source_Column",
+    "type": "text"
+   },
+   {
+    "name": "Reporting_Year",
+    "type": "int"
+   },
+   {
+    "name": "Week_Start",
+    "type": "number"
+   },
+   {
+    "name": "Week_End",
+    "type": "number"
+   },
+   {
+    "name": "Input_Open_DateTime",
+    "type": "number"
+   },
+   {
+    "name": "Submission_Deadline",
+    "type": "number"
+   },
+   {
+    "name": "Calculated_Status",
+    "type": "text"
+   },
+   {
+    "name": "Original_Protection_State",
+    "type": "text"
+   },
+   {
+    "name": "Automation_Action",
+    "type": "text"
+   },
+   {
+    "name": "Notes",
+    "type": "text"
+   },
+   {
+    "name": "Column13",
+    "type": "any"
+   },
+   {
+    "name": "Dashboard_Week_List",
+    "type": "text"
+   },
+   {
+    "name": "Control_Note",
+    "type": "text"
+   },
+   {
+    "name": "Selected_Week_No",
+    "type": "int"
+   }
+  ],
+  "ignored_columns": [
+   "Column13",
+   "Dashboard_Week_List",
+   "Control_Note",
+   "Selected_Week_No"
+  ]
+ },
+ "governance": {
+  "query": "KPI_Governance_Raw",
+  "file": "documentation\\KPI_Direction_Change_Log.xlsx",
+  "sheet": "Change Log",
+  "skip_rows": 3,
+  "header_rule": "row 4 of the sheet's used range holds the column names (Table.Skip 3 + PromoteHeaders)",
+  "columns": [
+   {
+    "name": "KPI_Code",
+    "type": "text"
+   },
+   {
+    "name": "KPI_Name",
+    "type": "text"
+   },
+   {
+    "name": "KPI_Domain",
+    "type": "text"
+   },
+   {
+    "name": "Old_Direction",
+    "type": "text"
+   },
+   {
+    "name": "New_Direction",
+    "type": "text"
+   },
+   {
+    "name": "Rated_in_RAG",
+    "type": "text"
+   },
+   {
+    "name": "Action",
+    "type": "text"
+   },
+   {
+    "name": "Reason",
+    "type": "text"
+   },
+   {
+    "name": "Current_Target",
+    "type": "number"
+   }
+  ],
+  "ignored_columns": []
+ },
+ "entity_master": {
+  "Entity_Consultants_Raw": {
+   "file": "master\\consultants_master.csv",
+   "columns": [
+    "Consultant_ID",
+    "Consultant_Name",
+    "Consultant_Display_Name",
+    "Consultant_Short_Name",
+    "Consultant_Company",
+    "Entity_Source_Type",
+    "Identity_Verification_Status"
+   ]
+  },
+  "Entity_Contractors_Raw": {
+   "file": "master\\contractors_master.csv",
+   "columns": [
+    "Contractor_ID",
+    "Contractor_Name",
+    "Contractor_Display_Name",
+    "Contractor_Short_Name",
+    "Entity_Source_Type",
+    "Fictional_Name",
+    "Reference_Assignment"
+   ]
+  },
+  "Entity_ContractorSourceMap_Raw": {
+   "file": "master\\contractor_source_map.csv",
+   "columns": [
+    "Source_Contractor_Name",
+    "Contractor_ID"
+   ]
+  },
+  "Entity_Departments_Raw": {
+   "file": "master\\departments_master.csv",
+   "columns": [
+    "Department_Code",
+    "Department_Name",
+    "Department_Short_Name",
+    "Entity_Source_Type"
+   ]
+  },
+  "Entity_OperationAreas_Raw": {
+   "file": "master\\operation_areas_master.csv",
+   "columns": [
+    "Operation_Area_Code",
+    "Operation_Area_Name",
+    "Operation_Area_Short_Name",
+    "Entity_Source_Type"
+   ]
+  },
+  "Entity_ProjectCatalogue_Raw": {
+   "file": "master\\project_name_catalogue.csv",
+   "columns": [
+    "Operation_Area_Code",
+    "Department_Code",
+    "Slot",
+    "Project_Name",
+    "Project_Short_Name",
+    "Site_Location",
+    "Project_Type",
+    "Voltage_Level",
+    "Entity_Source_Type"
+   ]
+  },
+  "Entity_Projects_Raw": {
+   "file": "master\\projects_master.csv",
+   "columns": [
+    "Contract_No",
+    "Project_Name",
+    "Project_Short_Name",
+    "Site_Location",
+    "Project_Type",
+    "Voltage_Level",
+    "Project_Status",
+    "Entity_Source_Type"
+   ]
+  }
+ },
+ "parameters": {
+  "pDataRoot_is_parameter": true,
+  "Default_Reporting_Week_Key": 202639
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "Executive Overview": {
+    "visuals": 44,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
+  },
+  "Operation Area Performance": {
+    "visuals": 21,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
+  },
+  "Consultant Performance Intelligence": {
+    "visuals": 60,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [
+      {
+        "visual": "cpi22000000000000n0f",
+        "kind": "textbox overflow",
+        "need_px": 2082,
+        "width": 1256,
+        "height": 30
+      },
+      {
+        "visual": "cpi22000000000000b11",
+        "kind": "card label",
+        "chars": 53,
+        "width": 136.0
+      },
+      {
+        "visual": "cpi22000000000000n0b",
+        "kind": "textbox overflow",
+        "need_px": 2651,
+        "width": 1256,
+        "height": 30
+      }
+    ],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 5
+  },
+  "Project & Contractor Performance": {
+    "visuals": 35,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 4
+  },
+  "Risk & Exceptions": {
+    "visuals": 32,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 4
+  },
+  "Model Assurance": {
+    "visuals": 52,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 1
+  },
+  "KPI Governance & Readiness": {
+    "visuals": 25,
+    "out_of_bounds": [],
+    "broken_interactions": [],
+    "clipping_risks": [],
+    "unexpected_overlaps": [],
+    "header_band_overlaps": 2
+  }
+}
