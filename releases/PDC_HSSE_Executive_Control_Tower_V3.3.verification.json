@@ -1,0 +1,16 @@
+{
+ "zip": "PDC_HSSE_Executive_Control_Tower_V3.3.zip",
+ "size_bytes": 20933948,
+ "sha256": "87799eb6e4ff6db4ef864692b51d8b8fa28c172c8bb562d371b151131ac87d1d",
+ "crc_test": "OK",
+ "entries": 431,
+ "single_top_folder": true,
+ "no_backslash_or_absolute_entries": true,
+ "extracted_files_hash_identical_to_staging": true,
+ "mismatches": [],
+ "portability_after_extract": "PASS",
+ "status": "PASS",
+ "portability_allowed_pbip_default_literal": [
+  "08_Documentation/SETUP_AND_REFRESH_V3.3.md"
+ ]
+}

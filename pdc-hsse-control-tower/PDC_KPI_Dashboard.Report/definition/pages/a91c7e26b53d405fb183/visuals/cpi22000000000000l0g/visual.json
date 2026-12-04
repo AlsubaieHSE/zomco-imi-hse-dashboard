@@ -3,7 +3,7 @@
   "name": "cpi22000000000000l0g",
   "position": {
     "x": 12,
-    "y": 1484,
+    "y": 1908,
     "z": 7000,
     "height": 22,
     "width": 1256,
@@ -58,6 +58,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

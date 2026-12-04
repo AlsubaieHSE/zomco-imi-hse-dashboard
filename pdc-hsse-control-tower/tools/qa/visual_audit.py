@@ -17,7 +17,7 @@ ASYMMETRIC_ROWS = {(FROZEN, 148): "Profile row: name > company > id (identity hi
 
 # Worst-case text per text-returning measure (derived from the DAX string templates + long realistic entity names)
 WORST = {
-    "Consultant Display Name": "Abdulrahman Mohammed Al-Shehri", "Consultant Company Display": "Dar Al-Handasah Engineering Consultants",
+    "Consultant Display Name": "Abdulrahman Mohammed Al-Shehri", "Consultant Company Display": "Example Engineering Consultants Company",
     "Consultant ID Display": "CNS-20", "Operation Areas Covered": "COA, EOA, SOA, WOA", "Reporting Week Display": "Week key 202639",
     "Portfolio Reporting Status": "All reporting; 1,234 values missing", "Performance Trend": "No comparable prior week",
     "Submission Coverage Display": "No register rows for week", "Input Completion Display": "Required inputs not stated",
@@ -33,7 +33,7 @@ WORST = {
     "Ctx Critical": "12,177 critical  |  +1,234 vs prior week", "Ctx Exceptions": "12,177 at risk + critical",
     "Ctx Attention": "of 99 projects  |  provisional rule", "Ctx Coverage": "12,177 rated of 12,177 exported rows",
     "Project Display": "All projects in scope (99) - select or drill through to one", "Project Contract Display": "PDC-2026-CNT-00123",
-    "Project Contractor Display": "Al-Fanar Construction & Maintenance Company", "Project Consultant Display": "Abdulrahman Mohammed Al-Shehri",
+    "Project Contractor Display": "Example Construction & Maintenance Company", "Project Consultant Display": "Abdulrahman Mohammed Al-Shehri",
     "Project Area Display": "Not in source", "Project Department Display": "Maintenance & Operations Engineering Department",
     "Submission Register Connected": "False", "Attention Status": "Within thresholds",
 }

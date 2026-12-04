@@ -3,10 +3,10 @@
   "name": "cpi22000000000000a01",
   "position": {
     "x": 12,
-    "y": 148,
+    "y": 214,
     "z": 5300,
     "height": 74,
-    "width": 200,
+    "width": 620,
     "tabOrder": 5300
   },
   "visual": {
@@ -59,7 +59,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "13D"
+                  "Value": "16D"
                 }
               }
             }
@@ -174,6 +174,22 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }

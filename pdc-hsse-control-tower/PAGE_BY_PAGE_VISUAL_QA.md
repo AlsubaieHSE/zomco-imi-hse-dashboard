@@ -100,7 +100,7 @@ Predicted truncations (static estimate - inspect in Desktop):
 * `c1b2c3d4e5f6a7b80004` slicer header 10pt (single line): "Reporting Week" - ~102 of 100 px
 * `c8e7d4f6a2b903c1d057` textbox (wraps): "Sections A-E show the performance of PROJECTS assigned to the consultant - not a personal " - 4 line(s) need ~58 px of 46 px
 * `cpi22000000000000a01` card value [Consultant Display Name] 13pt: "Abdulrahman Mohammed Al-Shehri" - needs ~285 px on ONE line, 184 px available
-* `cpi22000000000000a02` card value [Consultant Company Display] 11pt: "Dar Al-Handasah Engineering Consultants" - needs ~314 px on ONE line, 144 px available
+* `cpi22000000000000a02` card value [Consultant Company Display] 11pt: "Example Engineering Consultants Company" - needs ~314 px on ONE line, 144 px available
 * `cpi22000000000000a06` card value [Operation Areas Covered] 12pt: "COA, EOA, SOA, WOA" - needs ~158 px on ONE line, 114 px available
 * `cpi22000000000000a08` card value [Reporting Week Display] 13pt: "Week key 202639" - needs ~142 px on ONE line, 94 px available
 * `cpi22000000000000a09` card value [Portfolio Reporting Status] 11pt: "All reporting; 1,234 values missing" - needs ~282 px on ONE line, 198 px available

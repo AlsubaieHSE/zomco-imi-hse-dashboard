@@ -992,7 +992,7 @@
     {
      "visual": "cpi22000000000000a02",
      "element": "card value [Consultant Company Display] 11pt",
-     "text": "Dar Al-Handasah Engineering Consultants",
+     "text": "Example Engineering Consultants Company",
      "status": "FAIL",
      "detail": "needs ~314 px on ONE line, 144 px available"
     },
@@ -1826,7 +1826,7 @@
     {
      "visual": "x23prp20000000000001",
      "element": "card value [Project Contractor Display] 11pt",
-     "text": "Al-Fanar Construction & Maintenance Company",
+     "text": "Example Construction & Maintenance Company",
      "status": "REQUIRES DESKTOP VALIDATION",
      "detail": "needs ~346 px on ONE line, 400 px available"
     },

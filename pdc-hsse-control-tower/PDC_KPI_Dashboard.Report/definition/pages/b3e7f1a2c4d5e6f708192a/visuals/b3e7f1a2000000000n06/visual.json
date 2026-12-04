@@ -3,7 +3,7 @@
   "name": "b3e7f1a2000000000n06",
   "position": {
     "x": 1062.0,
-    "y": 680,
+    "y": 700,
     "z": 1670,
     "height": 78,
     "width": 206.0,
@@ -179,6 +179,22 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "paddingUniform": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
                 }
               }
             }

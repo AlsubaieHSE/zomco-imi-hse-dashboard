@@ -1,0 +1,7 @@
+new property combos vs baseline: 5
+   ('cardVisual', 'objects', 'padding', 'paddingUniform') confirmed
+   ('tableEx', 'visualContainerObjects', 'padding', 'bottom') confirmed
+   ('tableEx', 'visualContainerObjects', 'padding', 'left') confirmed
+   ('tableEx', 'visualContainerObjects', 'padding', 'right') confirmed
+   ('tableEx', 'visualContainerObjects', 'padding', 'top') confirmed
+UNCONFIRMED: 0

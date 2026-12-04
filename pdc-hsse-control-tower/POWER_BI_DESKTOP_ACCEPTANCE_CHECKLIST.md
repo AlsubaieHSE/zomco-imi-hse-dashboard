@@ -45,7 +45,7 @@ Every page except Consultant Performance Intelligence shows **"Release V2.4"** a
 | CPI-02 | `c1b2c3d4e5f6a7b80004` | slicer header 10pt (single line) | "Reporting Week" | ☐ full ☐ truncated |
 | CPI-03 | `c8e7d4f6a2b903c1d057` | textbox (wraps) | "Sections A-E show the performance of PROJECTS assigned to the consultant - not a personal " | ☐ full ☐ truncated |
 | CPI-04 | `cpi22000000000000a01` | card value [Consultant Display Name] 13pt | "Abdulrahman Mohammed Al-Shehri" | ☐ full ☐ truncated |
-| CPI-05 | `cpi22000000000000a02` | card value [Consultant Company Display] 11pt | "Dar Al-Handasah Engineering Consultants" | ☐ full ☐ truncated |
+| CPI-05 | `cpi22000000000000a02` | card value [Consultant Company Display] 11pt | "Example Engineering Consultants Company" | ☐ full ☐ truncated |
 | CPI-06 | `cpi22000000000000a06` | card value [Operation Areas Covered] 12pt | "COA, EOA, SOA, WOA" | ☐ full ☐ truncated |
 | CPI-07 | `cpi22000000000000a08` | card value [Reporting Week Display] 13pt | "Week key 202639" | ☐ full ☐ truncated |
 | CPI-08 | `cpi22000000000000a09` | card value [Portfolio Reporting Status] 11pt | "All reporting; 1,234 values missing" | ☐ full ☐ truncated |

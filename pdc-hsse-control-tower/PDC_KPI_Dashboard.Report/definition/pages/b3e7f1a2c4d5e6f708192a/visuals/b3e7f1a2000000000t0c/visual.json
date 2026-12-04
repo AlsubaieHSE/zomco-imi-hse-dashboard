@@ -3,7 +3,7 @@
   "name": "b3e7f1a2000000000t0c",
   "position": {
     "x": 12,
-    "y": 1086,
+    "y": 1114,
     "z": 2000,
     "height": 300,
     "width": 1256,
@@ -208,28 +208,28 @@
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "4D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "4D"
                 }
               }
             },
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "2D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "2D"
                 }
               }
             }

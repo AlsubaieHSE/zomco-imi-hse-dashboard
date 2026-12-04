@@ -3,9 +3,9 @@
   "name": "x23magv0000000000009",
   "position": {
     "x": 640,
-    "y": 978,
+    "y": 998,
     "z": 1950,
-    "height": 78,
+    "height": 86,
     "width": 628,
     "tabOrder": 1950
   },
@@ -42,6 +42,40 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
                 }
               }
             }

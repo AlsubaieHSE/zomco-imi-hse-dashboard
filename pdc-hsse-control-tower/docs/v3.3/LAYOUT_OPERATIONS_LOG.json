@@ -1,0 +1,1536 @@
+[
+ {
+  "op": "governed_styles",
+  "card_padding": 6,
+  "container_padding": 4,
+  "textbox_padding": "4/4/2/2"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r01",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 12,
+   "y": 1038,
+   "width": 311,
+   "height": 78
+  },
+  "why": "F1 export family: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r02",
+  "op": "place",
+  "before": {
+   "x": 152.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 327,
+   "y": 1038,
+   "width": 311,
+   "height": 78
+  },
+  "why": "F1 export family: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r03",
+  "op": "place",
+  "before": {
+   "x": 292.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 642,
+   "y": 1038,
+   "width": 311,
+   "height": 78
+  },
+  "why": "F1 export family: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r04",
+  "op": "place",
+  "before": {
+   "x": 432.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 957,
+   "y": 1038,
+   "width": 311,
+   "height": 78
+  },
+  "why": "F1 export family: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1118,
+  "d": 82,
+  "moved": 7,
+  "stretched": 0,
+  "page_height": 1802,
+  "why": "F2 row for submission-register status cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r05",
+  "op": "place",
+  "before": {
+   "x": 572.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 12,
+   "y": 1120,
+   "width": 220,
+   "height": 78
+  },
+  "why": "F2 register status family: widths sized to the longest legitimate state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r06",
+  "op": "place",
+  "before": {
+   "x": 712.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 236,
+   "y": 1120,
+   "width": 220,
+   "height": 78
+  },
+  "why": "F2 register status family: widths sized to the longest legitimate state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r07",
+  "op": "place",
+  "before": {
+   "x": 852.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 460,
+   "y": 1120,
+   "width": 248,
+   "height": 78
+  },
+  "why": "F2 register status family: widths sized to the longest legitimate state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r08",
+  "op": "place",
+  "before": {
+   "x": 992.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 712,
+   "y": 1120,
+   "width": 220,
+   "height": 78
+  },
+  "why": "F2 register status family: widths sized to the longest legitimate state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000r09",
+  "op": "place",
+  "before": {
+   "x": 1132.0,
+   "y": 1038,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 936,
+   "y": 1120,
+   "width": 332,
+   "height": 78
+  },
+  "why": "F2 register status family: widths sized to the longest legitimate state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 414,
+  "d": 46,
+  "moved": 30,
+  "stretched": 1,
+  "page_height": 1848,
+  "why": "Management Focus wraps over several lines"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000f01",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 364,
+   "width": 1256,
+   "height": 96
+  },
+  "after": {
+   "x": 12,
+   "y": 364,
+   "width": 1256,
+   "height": 96
+  },
+  "why": "Management Focus: presentation type card -> single-cell wrapped table (same measure binding)"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000f01",
+  "op": "presentation_type_change",
+  "from": "cardVisual (role Data)",
+  "to": "tableEx (role Values)",
+  "measure": "Management Focus",
+  "why": "cardVisual has no value word-wrap; up to five prompts cannot fit one line"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000b11",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 12,
+   "y": 250,
+   "width": 248,
+   "height": 78
+  },
+  "why": "B1 portfolio performance: 5 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80021",
+  "op": "place",
+  "before": {
+   "x": 152.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 264,
+   "y": 250,
+   "width": 248,
+   "height": 78
+  },
+  "why": "B1 portfolio performance: 5 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80022",
+  "op": "place",
+  "before": {
+   "x": 292.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 516,
+   "y": 250,
+   "width": 248,
+   "height": 78
+  },
+  "why": "B1 portfolio performance: 5 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000b14",
+  "op": "place",
+  "before": {
+   "x": 432.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 768,
+   "y": 250,
+   "width": 248,
+   "height": 78
+  },
+  "why": "B1 portfolio performance: 5 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80023",
+  "op": "place",
+  "before": {
+   "x": 572.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 1020,
+   "y": 250,
+   "width": 248,
+   "height": 78
+  },
+  "why": "B1 portfolio performance: 5 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 330,
+  "d": 82,
+  "moved": 32,
+  "stretched": 0,
+  "page_height": 1930,
+  "why": "B2 row"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000b16",
+  "op": "place",
+  "before": {
+   "x": 712.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 12,
+   "y": 332,
+   "width": 311,
+   "height": 78
+  },
+  "why": "B2 portfolio performance: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80024",
+  "op": "place",
+  "before": {
+   "x": 852.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 327,
+   "y": 332,
+   "width": 311,
+   "height": 78
+  },
+  "why": "B2 portfolio performance: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80025",
+  "op": "place",
+  "before": {
+   "x": 992.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 642,
+   "y": 332,
+   "width": 311,
+   "height": 78
+  },
+  "why": "B2 portfolio performance: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000b19",
+  "op": "place",
+  "before": {
+   "x": 1132.0,
+   "y": 250,
+   "width": 136.0,
+   "height": 78
+  },
+  "after": {
+   "x": 957,
+   "y": 332,
+   "width": 311,
+   "height": 78
+  },
+  "why": "B2 portfolio performance: 4 equal cards"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 226,
+  "d": 78,
+  "moved": 42,
+  "stretched": 0,
+  "page_height": 2008,
+  "why": "A2 row: profile split into identity row and coverage row"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a01",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 148,
+   "width": 200,
+   "height": 74
+  },
+  "after": {
+   "x": 12,
+   "y": 148,
+   "width": 620,
+   "height": 74
+  },
+  "why": "consultant identity region: full name of all 20 consultants and all selection states"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a02",
+  "op": "place",
+  "before": {
+   "x": 216,
+   "y": 148,
+   "width": 160,
+   "height": 74
+  },
+  "after": {
+   "x": 636,
+   "y": 148,
+   "width": 250,
+   "height": 74
+  },
+  "why": "identity row"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a03",
+  "op": "place",
+  "before": {
+   "x": 380,
+   "y": 148,
+   "width": 90,
+   "height": 74
+  },
+  "after": {
+   "x": 890,
+   "y": 148,
+   "width": 150,
+   "height": 74
+  },
+  "why": "identity row"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a08",
+  "op": "place",
+  "before": {
+   "x": 940,
+   "y": 148,
+   "width": 110,
+   "height": 74
+  },
+  "after": {
+   "x": 1044,
+   "y": 148,
+   "width": 224,
+   "height": 74
+  },
+  "why": "identity row"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a04",
+  "op": "place",
+  "before": {
+   "x": 474,
+   "y": 148,
+   "width": 110,
+   "height": 74
+  },
+  "after": {
+   "x": 12,
+   "y": 226,
+   "width": 235,
+   "height": 74
+  },
+  "why": "A2 coverage: 4 equal cards + reporting-status card sized to its longest state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a05",
+  "op": "place",
+  "before": {
+   "x": 588,
+   "y": 148,
+   "width": 110,
+   "height": 74
+  },
+  "after": {
+   "x": 251,
+   "y": 226,
+   "width": 235,
+   "height": 74
+  },
+  "why": "A2 coverage: 4 equal cards + reporting-status card sized to its longest state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a06",
+  "op": "place",
+  "before": {
+   "x": 702,
+   "y": 148,
+   "width": 130,
+   "height": 74
+  },
+  "after": {
+   "x": 490,
+   "y": 226,
+   "width": 235,
+   "height": 74
+  },
+  "why": "A2 coverage: 4 equal cards + reporting-status card sized to its longest state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a07",
+  "op": "place",
+  "before": {
+   "x": 836,
+   "y": 148,
+   "width": 100,
+   "height": 74
+  },
+  "after": {
+   "x": 729,
+   "y": 226,
+   "width": 235,
+   "height": 74
+  },
+  "why": "A2 coverage: 4 equal cards + reporting-status card sized to its longest state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000a09",
+  "op": "place",
+  "before": {
+   "x": 1054,
+   "y": 148,
+   "width": 214,
+   "height": 74
+  },
+  "after": {
+   "x": 968,
+   "y": 226,
+   "width": 300,
+   "height": 74
+  },
+  "why": "A2 coverage: 4 equal cards + reporting-status card sized to its longest state"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80002",
+  "op": "place",
+  "before": {
+   "x": 714,
+   "y": 8,
+   "width": 130,
+   "height": 56
+  },
+  "after": {
+   "x": 946,
+   "y": 8,
+   "width": 160,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: operation area"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80004",
+  "op": "place",
+  "before": {
+   "x": 1146,
+   "y": 8,
+   "width": 128,
+   "height": 56
+  },
+  "after": {
+   "x": 1110,
+   "y": 8,
+   "width": 164,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: reporting week"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 76,
+  "d": 60,
+  "moved": 54,
+  "stretched": 0,
+  "page_height": 2068,
+  "why": "filter bar for named-entity slicers (full names readable)"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "c1b2c3d4e5f6a7b80003",
+  "op": "place",
+  "before": {
+   "x": 520,
+   "y": 8,
+   "width": 190,
+   "height": 56
+  },
+  "after": {
+   "x": 12,
+   "y": 76,
+   "width": 416,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000s05",
+  "op": "place",
+  "before": {
+   "x": 848,
+   "y": 8,
+   "width": 140,
+   "height": 56
+  },
+  "after": {
+   "x": 432,
+   "y": 76,
+   "width": 416,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "visual": "cpi22000000000000s06",
+  "op": "place",
+  "before": {
+   "x": 992,
+   "y": 8,
+   "width": 150,
+   "height": 56
+  },
+  "after": {
+   "x": 852,
+   "y": 76,
+   "width": 416,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prdm0000000000001",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 438,
+   "width": 620,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 438,
+   "width": 668,
+   "height": 250
+  },
+  "why": "KPI-domain category labels need ~197 px at 9 pt"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000000",
+  "op": "place",
+  "before": {
+   "x": 640.0,
+   "y": 438.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 684,
+   "y": 438,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000001",
+  "op": "place",
+  "before": {
+   "x": 850.7,
+   "y": 438.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 880,
+   "y": 438,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000002",
+  "op": "place",
+  "before": {
+   "x": 1061.4,
+   "y": 438.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 1076,
+   "y": 438,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000003",
+  "op": "place",
+  "before": {
+   "x": 640.0,
+   "y": 565.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 684,
+   "y": 565,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000004",
+  "op": "place",
+  "before": {
+   "x": 850.7,
+   "y": 565.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 880,
+   "y": 565,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prrc0000000000005",
+  "op": "place",
+  "before": {
+   "x": 1061.4,
+   "y": 565.0,
+   "width": 206.7,
+   "height": 123.0
+  },
+  "after": {
+   "x": 1076,
+   "y": 565,
+   "width": 192,
+   "height": 123
+  },
+  "why": "recurrence cards: 3 x 2 equal grid"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prp20000000000001",
+  "op": "place",
+  "before": {
+   "x": 12.0,
+   "y": 226,
+   "width": 416.0,
+   "height": 74
+  },
+  "after": {
+   "x": 12,
+   "y": 226,
+   "width": 380,
+   "height": 74
+  },
+  "why": "A2: consultant card holds two full consultant names (CONCATENATEX state)"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prp20000000000002",
+  "op": "place",
+  "before": {
+   "x": 432.0,
+   "y": 226,
+   "width": 416.0,
+   "height": 74
+  },
+  "after": {
+   "x": 396,
+   "y": 226,
+   "width": 492,
+   "height": 74
+  },
+  "why": "A2: consultant card holds two full consultant names (CONCATENATEX state)"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prp20000000000003",
+  "op": "place",
+  "before": {
+   "x": 852.0,
+   "y": 226,
+   "width": 416.0,
+   "height": 74
+  },
+  "after": {
+   "x": 892,
+   "y": 226,
+   "width": 376,
+   "height": 74
+  },
+  "why": "A2: consultant card holds two full consultant names (CONCATENATEX state)"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "f1b2c3d4e5f6a7b80002",
+  "op": "place",
+  "before": {
+   "x": 626,
+   "y": 8,
+   "width": 200,
+   "height": 56
+  },
+  "after": {
+   "x": 946,
+   "y": 8,
+   "width": 160,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: operation area"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "f1b2c3d4e5f6a7b80004",
+  "op": "place",
+  "before": {
+   "x": 1080,
+   "y": 8,
+   "width": 194,
+   "height": 56
+  },
+  "after": {
+   "x": 1110,
+   "y": 8,
+   "width": 164,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: reporting week"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "op": "insert_space",
+  "Y": 76,
+  "d": 60,
+  "moved": 30,
+  "stretched": 0,
+  "page_height": 1570,
+  "why": "filter bar for named-entity slicers (full names readable)"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "f1b2c3d4e5f6a7b80003",
+  "op": "place",
+  "before": {
+   "x": 830,
+   "y": 8,
+   "width": 246,
+   "height": 56
+  },
+  "after": {
+   "x": 12,
+   "y": 76,
+   "width": 620,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prfc0000000000001",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 136,
+   "width": 620,
+   "height": 46
+  },
+  "after": {
+   "x": 636,
+   "y": 76,
+   "width": 632,
+   "height": 56
+  },
+  "why": "project-in-focus identity sits beside the project slicer"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "visual": "x23prpv0000000000001",
+  "op": "place",
+  "before": {
+   "x": 636,
+   "y": 136,
+   "width": 632,
+   "height": 46
+  },
+  "after": {
+   "x": 12,
+   "y": 136,
+   "width": 1256,
+   "height": 46
+  },
+  "why": "provenance banner spans the banner row"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000b2",
+  "op": "place",
+  "before": {
+   "x": 960.0,
+   "y": 516,
+   "width": 308.0,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 516,
+   "width": 1256,
+   "height": 250
+  },
+  "why": "ranked projects: full project names (up to 56 chars)"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "op": "insert_space",
+  "Y": 770,
+  "d": 508,
+  "moved": 5,
+  "stretched": 0,
+  "page_height": 1906,
+  "why": "exception concentration: contractor row + department/area row"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "x23rkcn0000000000001",
+  "op": "place",
+  "before": {
+   "x": 12.0,
+   "y": 516,
+   "width": 308.0,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 770,
+   "width": 1256,
+   "height": 250
+  },
+  "why": "contractor display names in full"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "x23rkcn0000000000002",
+  "op": "place",
+  "before": {
+   "x": 328.0,
+   "y": 516,
+   "width": 308.0,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 1024,
+   "width": 716,
+   "height": 250
+  },
+  "why": "department names in full"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000b1",
+  "op": "place",
+  "before": {
+   "x": 644.0,
+   "y": 516,
+   "width": 308.0,
+   "height": 250
+  },
+  "after": {
+   "x": 732,
+   "y": 1024,
+   "width": 536,
+   "height": 250
+  },
+  "why": "area share (codes)"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000s2",
+  "op": "place",
+  "before": {
+   "x": 626,
+   "y": 8,
+   "width": 200,
+   "height": 56
+  },
+  "after": {
+   "x": 946,
+   "y": 8,
+   "width": 160,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: operation area"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000s4",
+  "op": "place",
+  "before": {
+   "x": 1080,
+   "y": 8,
+   "width": 194,
+   "height": 56
+  },
+  "after": {
+   "x": 1110,
+   "y": 8,
+   "width": 164,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: reporting week"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "op": "insert_space",
+  "Y": 76,
+  "d": 60,
+  "moved": 27,
+  "stretched": 0,
+  "page_height": 1966,
+  "why": "filter bar for named-entity slicers (full names readable)"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000s1",
+  "op": "place",
+  "before": {
+   "x": 440,
+   "y": 8,
+   "width": 182,
+   "height": 56
+  },
+  "after": {
+   "x": 12,
+   "y": 76,
+   "width": 620,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "visual": "c4f21cce0000000000s3",
+  "op": "place",
+  "before": {
+   "x": 830,
+   "y": 8,
+   "width": 246,
+   "height": 56
+  },
+  "after": {
+   "x": 636,
+   "y": 76,
+   "width": 632,
+   "height": 56
+  },
+  "why": "filter bar: named-entity slicer sized to its longest governed value"
+ },
+ {
+  "page": "Operation Area Performance",
+  "visual": "x23oadp0000000000001",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 858,
+   "width": 413.3,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 858,
+   "width": 620,
+   "height": 250
+  },
+  "why": "D1 departments table"
+ },
+ {
+  "page": "Operation Area Performance",
+  "visual": "a0c1e2000000000000p1",
+  "op": "place",
+  "before": {
+   "x": 854.6,
+   "y": 858,
+   "width": 413.3,
+   "height": 250
+  },
+  "after": {
+   "x": 636,
+   "y": 858,
+   "width": 632,
+   "height": 250
+  },
+  "why": "D1 projects table (drill-through source)"
+ },
+ {
+  "page": "Operation Area Performance",
+  "op": "insert_space",
+  "Y": 1112,
+  "d": 224,
+  "moved": 2,
+  "stretched": 0,
+  "page_height": 1674,
+  "why": "D2 row: KPI-domain chart wide enough for full domain names"
+ },
+ {
+  "page": "Operation Area Performance",
+  "visual": "x23oadm0000000000001",
+  "op": "place",
+  "before": {
+   "x": 433.3,
+   "y": 858,
+   "width": 413.3,
+   "height": 250
+  },
+  "after": {
+   "x": 12,
+   "y": 1112,
+   "width": 1256,
+   "height": 220
+  },
+  "why": "KPI-domain category labels in full"
+ },
+ {
+  "page": "KPI Governance & Readiness",
+  "visual": "2f988fcdc5f3475f4fec",
+  "op": "place",
+  "before": {
+   "x": 12,
+   "y": 586,
+   "width": 620,
+   "height": 300
+  },
+  "after": {
+   "x": 12,
+   "y": 586,
+   "width": 580,
+   "height": 300
+  },
+  "why": "make room for the KPI-domain bar chart"
+ },
+ {
+  "page": "KPI Governance & Readiness",
+  "visual": "x23kgdm0000000000001",
+  "op": "place",
+  "before": {
+   "x": 640,
+   "y": 586,
+   "width": 628,
+   "height": 300
+  },
+  "after": {
+   "x": 596,
+   "y": 586,
+   "width": 672,
+   "height": 300
+  },
+  "why": "KPI-domain category labels need ~197 px"
+ },
+ {
+  "page": "KPI Governance & Readiness",
+  "visual": "70f1203a4a98645a87a0",
+  "op": "place",
+  "before": {
+   "x": 900,
+   "y": 8,
+   "width": 206,
+   "height": 56
+  },
+  "after": {
+   "x": 846,
+   "y": 8,
+   "width": 260,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: KPI domain (longest value fits)"
+ },
+ {
+  "page": "KPI Governance & Readiness",
+  "visual": "6b2569913c1c6f974736",
+  "op": "place",
+  "before": {
+   "x": 1110,
+   "y": 8,
+   "width": 164,
+   "height": 56
+  },
+  "after": {
+   "x": 1110,
+   "y": 8,
+   "width": 164,
+   "height": 56
+  },
+  "why": "header short-code slicer standard: reporting week"
+ },
+ {
+  "op": "release_labels",
+  "headers": 7,
+  "label": "Release V3.3"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 122,
+  "d": 4,
+  "moved": 39,
+  "stretched": 2,
+  "page_height": 1562,
+  "why": "text-fit reflow: x23expv0000000000001 needs 3 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 198,
+  "d": 6,
+  "moved": 37,
+  "stretched": 1,
+  "page_height": 1568,
+  "why": "text-fit reflow: x23exhd0000000000001 needs 5 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 326,
+  "d": 12,
+  "moved": 29,
+  "stretched": 4,
+  "page_height": 1580,
+  "why": "text-fit reflow: x23exc00000000000000 needs 12 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 460,
+  "d": 12,
+  "moved": 21,
+  "stretched": 4,
+  "page_height": 1592,
+  "why": "text-fit reflow: x23exc10000000000000 needs 12 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 561.0,
+  "d": 2,
+  "moved": 17,
+  "stretched": 3,
+  "page_height": 1594,
+  "why": "text-fit reflow: x23exev0000000000000 needs 2 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 626.0,
+  "d": 2,
+  "moved": 16,
+  "stretched": 3,
+  "page_height": 1596,
+  "why": "text-fit reflow: x23exev0000000000001 needs 2 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 691.0,
+  "d": 2,
+  "moved": 15,
+  "stretched": 3,
+  "page_height": 1598,
+  "why": "text-fit reflow: x23exev0000000000002 needs 2 px more height"
+ },
+ {
+  "page": "Executive Overview",
+  "op": "insert_space",
+  "Y": 756.0,
+  "d": 2,
+  "moved": 14,
+  "stretched": 3,
+  "page_height": 1600,
+  "why": "text-fit reflow: x23exev0000000000003 needs 2 px more height"
+ },
+ {
+  "page": "Operation Area Performance",
+  "op": "insert_space",
+  "Y": 122,
+  "d": 4,
+  "moved": 16,
+  "stretched": 2,
+  "page_height": 1678,
+  "why": "text-fit reflow: x23oapv0000000000001 needs 3 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 182,
+  "d": 6,
+  "moved": 52,
+  "stretched": 2,
+  "page_height": 2074,
+  "why": "text-fit reflow: cpi22000000000000b01 needs 5 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 472,
+  "d": 8,
+  "moved": 36,
+  "stretched": 5,
+  "page_height": 2082,
+  "why": "text-fit reflow: cpi22000000000000b11 needs 7 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 594,
+  "d": 2,
+  "moved": 31,
+  "stretched": 1,
+  "page_height": 2084,
+  "why": "text-fit reflow: cpi22000000000000n0b needs 2 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1102,
+  "d": 4,
+  "moved": 23,
+  "stretched": 4,
+  "page_height": 2088,
+  "why": "text-fit reflow: cpi22000000000000e01 needs 3 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1106,
+  "d": 14,
+  "moved": 23,
+  "stretched": 4,
+  "page_height": 2102,
+  "why": "text-fit reflow: cpi22000000000000e02 needs 13 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1182,
+  "d": 4,
+  "moved": 21,
+  "stretched": 4,
+  "page_height": 2106,
+  "why": "text-fit reflow: cpi22000000000000e03 needs 3 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1186,
+  "d": 14,
+  "moved": 21,
+  "stretched": 4,
+  "page_height": 2120,
+  "why": "text-fit reflow: cpi22000000000000e04 needs 13 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1262,
+  "d": 18,
+  "moved": 19,
+  "stretched": 4,
+  "page_height": 2138,
+  "why": "text-fit reflow: cpi22000000000000e05 needs 17 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1342,
+  "d": 4,
+  "moved": 17,
+  "stretched": 4,
+  "page_height": 2142,
+  "why": "text-fit reflow: cpi22000000000000e07 needs 3 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1570,
+  "d": 2,
+  "moved": 6,
+  "stretched": 1,
+  "page_height": 2144,
+  "why": "text-fit reflow: cpi22000000000000n0f needs 2 px more height"
+ },
+ {
+  "page": "Consultant Performance Intelligence",
+  "op": "insert_space",
+  "Y": 1974,
+  "d": 8,
+  "moved": 1,
+  "stretched": 2,
+  "page_height": 2152,
+  "why": "text-fit reflow: cpi22000000000000g01 needs 7 px more height"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "op": "insert_space",
+  "Y": 182,
+  "d": 4,
+  "moved": 28,
+  "stretched": 1,
+  "page_height": 1574,
+  "why": "text-fit reflow: x23prpv0000000000001 needs 3 px more height"
+ },
+ {
+  "page": "Project & Contractor Performance",
+  "op": "insert_space",
+  "Y": 472,
+  "d": 8,
+  "moved": 14,
+  "stretched": 6,
+  "page_height": 1582,
+  "why": "text-fit reflow: f1b2c3d4e5f6a7b80025 needs 7 px more height"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "op": "insert_space",
+  "Y": 182,
+  "d": 4,
+  "moved": 25,
+  "stretched": 2,
+  "page_height": 1970,
+  "why": "text-fit reflow: x23rkpv0000000000001 needs 3 px more height"
+ },
+ {
+  "page": "Risk & Exceptions",
+  "op": "insert_space",
+  "Y": 290,
+  "d": 8,
+  "moved": 16,
+  "stretched": 8,
+  "page_height": 1978,
+  "why": "text-fit reflow: c4f21cce0000000000c5 needs 7 px more height"
+ },
+ {
+  "page": "Model Assurance",
+  "op": "insert_space",
+  "Y": 122,
+  "d": 4,
+  "moved": 48,
+  "stretched": 2,
+  "page_height": 1402,
+  "why": "text-fit reflow: x23mapv0000000000001 needs 3 px more height"
+ },
+ {
+  "page": "Model Assurance",
+  "op": "insert_space",
+  "Y": 490,
+  "d": 8,
+  "moved": 38,
+  "stretched": 6,
+  "page_height": 1410,
+  "why": "text-fit reflow: x23macp0000000000001 needs 7 px more height"
+ },
+ {
+  "page": "Model Assurance",
+  "op": "insert_space",
+  "Y": 688,
+  "d": 8,
+  "moved": 25,
+  "stretched": 6,
+  "page_height": 1418,
+  "why": "text-fit reflow: cpi22ma000000000c006 needs 7 px more height"
+ },
+ {
+  "page": "Model Assurance",
+  "op": "insert_space",
+  "Y": 1076,
+  "d": 8,
+  "moved": 2,
+  "stretched": 5,
+  "page_height": 1426,
+  "why": "text-fit reflow: x23magv0000000000001 needs 7 px more height"
+ },
+ {
+  "page": "KPI Governance & Readiness",
+  "op": "insert_space",
+  "Y": 122,
+  "d": 4,
+  "moved": 20,
+  "stretched": 2,
+  "page_height": 1262,
+  "why": "text-fit reflow: x23kgpv0000000000001 needs 3 px more height"
+ }
+]

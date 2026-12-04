@@ -1,0 +1,7 @@
+{
+ "visual_qa": true,
+ "protected_data": true,
+ "semantic_model": true,
+ "report": true,
+ "v32_cpi_equals_approved": true
+}

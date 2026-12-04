@@ -1,0 +1,70 @@
+{
+ "gates": {
+  "G1": [],
+  "G2": [],
+  "G3": [],
+  "G4": [],
+  "G5": [],
+  "G6": [],
+  "G7": [],
+  "G8": []
+ },
+ "negative_controls": [
+  {
+   "fault": "overlap",
+   "expected_gate": "G2",
+   "caught": true,
+   "evidence": [
+    "Consultant Performance Intelligence: cpi22000000000000a01 overlaps cpi22000000000000a02"
+   ]
+  },
+  {
+   "fault": "off-canvas",
+   "expected_gate": "G1",
+   "caught": true,
+   "evidence": [
+    "Consultant Performance Intelligence: cpi22000000000000a08 outside canvas 1280x2152"
+   ]
+  },
+  {
+   "fault": "unequal card family",
+   "expected_gate": "G4",
+   "caught": true,
+   "evidence": [
+    "Consultant Performance Intelligence: card row y=394 has unequal heights [76, 86]"
+   ]
+  },
+  {
+   "fault": "invalid binding",
+   "expected_gate": "G6",
+   "caught": true,
+   "evidence": [
+    "Consultant Performance Intelligence: unresolved reference Measure[Nonexistent Measure V33]"
+   ]
+  },
+  {
+   "fault": "insufficient text width (a01 = 200 px)",
+   "expected_gate": "G5",
+   "caught": true,
+   "evidence": [
+    "Consultant Performance Intelligence: cpi22000000000000a01 card value [Consultant Display Name] 16pt (single line, text, 22 states) need 330.0 / 180.0 px"
+   ]
+  },
+  {
+   "fault": "broken drill-through",
+   "expected_gate": "G7",
+   "caught": true,
+   "evidence": [
+    "Project & Contractor Performance: drill-through page has no parameters"
+   ]
+  },
+  {
+   "fault": "Back button removed",
+   "expected_gate": "G7",
+   "caught": true,
+   "evidence": [
+    "Project & Contractor Performance: drill-through page has no Back button"
+   ]
+  }
+ ]
+}
