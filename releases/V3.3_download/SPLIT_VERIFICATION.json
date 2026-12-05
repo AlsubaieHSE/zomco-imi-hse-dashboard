@@ -1,0 +1,96 @@
+{
+ "original_zip": "orig.zip",
+ "original_sha256": "87799eb6e4ff6db4ef864692b51d8b8fa28c172c8bb562d371b151131ac87d1d",
+ "original_files": 431,
+ "archives": [
+  {
+   "archive": "V3.3_01_PowerBI_Project.zip",
+   "files": 314,
+   "bytes": 423274,
+   "uncompressed_bytes": 2411115,
+   "sha256": "1c2c4c377b8ee1e2860b1b80d7bd13505b5bbb0f5bab04b4dc344de5b9722a50",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_02_Data_Master_and_W39.zip",
+   "files": 31,
+   "bytes": 395057,
+   "uncompressed_bytes": 4500859,
+   "sha256": "e1e31f2e1d7591ab65963bcc058e847cef34f6ac16665190e26439df25e07c67",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_03_Historical_Data_Part01.zip",
+   "files": 7,
+   "bytes": 3809180,
+   "uncompressed_bytes": 51366390,
+   "sha256": "5e4253ac3f3b50c138ad66f79993fb51f0613ae1c3e18f5caf67008067ad641e",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_04_Historical_Data_Part02.zip",
+   "files": 6,
+   "bytes": 3470798,
+   "uncompressed_bytes": 46197763,
+   "sha256": "e0354397936655a9d76c8f6ad6c830d6c2a451a1bb7244f1b098fd795fb67331",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_04_Historical_Data_Part03.zip",
+   "files": 6,
+   "bytes": 3470681,
+   "uncompressed_bytes": 47020085,
+   "sha256": "6f1ecb710bded57946eb8b6e8b331abde1d19cb785e8ff5ed414bd853a487787",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_04_Historical_Data_Part04.zip",
+   "files": 2,
+   "bytes": 688702,
+   "uncompressed_bytes": 9319881,
+   "sha256": "79893805ed6da4d9dc413455671c88f83c161df19ad1654607a87abf105d9f33",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_05_Consultant_Workbooks_Part01.zip",
+   "files": 7,
+   "bytes": 2805931,
+   "uncompressed_bytes": 3295022,
+   "sha256": "1e3cf9fbf3368b4d592623af520c2bfada0331879fb9c57e2e32861660652b3d",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_06_Consultant_Workbooks_Part02.zip",
+   "files": 7,
+   "bytes": 2951786,
+   "uncompressed_bytes": 3474342,
+   "sha256": "86a11ecaed41adc3abd704acfc72c1f9847ce2eee7446bb0c716f03748c04b15",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_06_Consultant_Workbooks_Part03.zip",
+   "files": 7,
+   "bytes": 2605083,
+   "uncompressed_bytes": 3067565,
+   "sha256": "2d4626d87e2756305db20b0b862db65cd16980373d58e91fcb0baebae58c12c3",
+   "within_4MB": true
+  },
+  {
+   "archive": "V3.3_07_Documentation_and_QA.zip",
+   "files": 44,
+   "bytes": 230337,
+   "uncompressed_bytes": 1284288,
+   "sha256": "5b1fc683dd16a7153418b2fd215dbccd2ae5490cfac04a961c4122dcc0743b12",
+   "within_4MB": true
+  }
+ ],
+ "reassembled_files": 431,
+ "missing": [],
+ "sha256_differences": [],
+ "duplicate_paths": [],
+ "unexpected_files": [],
+ "pbip_structure_preserved": true,
+ "data_root_structure_preserved": true,
+ "all_archives_within_4MB": true,
+ "status": "PASS"
+}

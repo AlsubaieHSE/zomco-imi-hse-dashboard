@@ -1,0 +1,83 @@
+﻿PDC HSSE Executive Control Tower V3.3 - START HERE
+==================================================
+Same V3.3 release (commit f4b56c1), split into 10 independent ZIP files for download. Nothing was changed:
+all 431 files are byte-identical to PDC_HSSE_Executive_Control_Tower_V3.3.zip (SHA-256 verified after reassembly).
+No extra software is needed: Windows "Extract All" is enough.
+
+---------------------------------------------------------------- ENGLISH
+1. DOWNLOAD ORDER (download all 10; order does not matter for extraction)
+   1. V3.3_01_PowerBI_Project.zip                   0.42 MB  (314 files)
+   2. V3.3_02_Data_Master_and_W39.zip               0.40 MB  (31 files)
+   3. V3.3_03_Historical_Data_Part01.zip            3.81 MB  (7 files)
+   4. V3.3_04_Historical_Data_Part02.zip            3.47 MB  (6 files)
+   5. V3.3_04_Historical_Data_Part03.zip            3.47 MB  (6 files)
+   6. V3.3_04_Historical_Data_Part04.zip            0.69 MB  (2 files)
+   7. V3.3_05_Consultant_Workbooks_Part01.zip       2.81 MB  (7 files)
+   8. V3.3_06_Consultant_Workbooks_Part02.zip       2.95 MB  (7 files)
+   9. V3.3_06_Consultant_Workbooks_Part03.zip       2.61 MB  (7 files)
+  10. V3.3_07_Documentation_and_QA.zip              0.23 MB  (44 files)
+   Total: 20.9 MB
+
+2. EXTRACT (Windows built-in tool)
+   a) Create one folder with a short path, for example:  C:\PDC
+   b) For EACH zip: right-click > Extract All... > in "Files will be extracted to this folder" type exactly
+      C:\PDC   (delete the zip name Windows adds at the end) > Extract.
+   c) Repeat for all 10 zips into the SAME folder C:\PDC. No file is in two zips, so Windows will not ask to replace files.
+      If Windows asks to replace a file, the destination folder is wrong or a zip was extracted twice - choose "Skip".
+
+3. FINAL FOLDER STRUCTURE
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\
+      00_README_FIRST.md, RELEASE_MANIFEST.json, RELEASE_MANIFEST.md
+      01_PowerBI_Project\        PDC KPI Dashboard.pbip + .Report + .SemanticModel   (zip 01)
+      02_Data_V3.2\              master\, documentation\, source\                  (zip 02)
+         source\Consultants\CNS-01..CNS-20\Data_Export.csv  (week 39)              (zip 02)
+         source\Consultants\History_W01-W38\CNS-01..CNS-20\  (weeks 1-38)          (zips 03, 04 x3)
+      02_Data_V3.2_Workbooks\    20 week-39 consultant workbooks                    (zips 05, 06 x2)
+      03_Acceptance\ ... 09_Tools\  documentation, QA evidence, design system       (zip 07)
+   Check: 431 files in total (folder Properties).
+
+4. OPEN THE REPORT
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\01_PowerBI_Project\PDC KPI Dashboard.pbip  (Power BI Desktop)
+
+5. SET pDataRoot
+   Home > Transform data > Edit parameters > pDataRoot =
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\02_Data_V3.2
+   (the folder that contains master, documentation and source; no trailing backslash). OK.
+
+6. REFRESH
+   Click "Apply changes" / Home > Refresh. About 475,000 KPI rows - allow several minutes.
+   Check: Model Assurance page shows 474,903 fact rows and 39 weeks; default week = Week39;
+   banner "DEMO / SYNTHETIC SOURCE (Demo_Flag = DEMO)" on every page.
+   Then follow 03_Acceptance\DESKTOP_ACCEPTANCE_CHECKLIST_V3.3.md.
+   Note: all data are synthetic / demonstration data. Power BI Desktop rendering of V3.3 is NOT yet tested.
+
+---------------------------------------------------------------- العربية
+النسخة نفسها V3.3 (commit f4b56c1) مقسّمة إلى 10 ملفات ZIP مستقلة لتسهيل التنزيل. لم يتغيّر أي شيء:
+جميع الملفات (431) مطابقة بايت ببايت للحزمة الأصلية (تم التحقق بـ SHA-256). لا يلزم أي برنامج إضافي.
+
+1. ترتيب التنزيل: نزّل جميع الملفات الـ 10 المذكورة أعلاه (الأحجام في القائمة الإنجليزية، كل ملف أقل من 4 MB).
+
+2. فك الضغط بأداة Windows:
+   أ) أنشئ مجلداً بمسار قصير مثل:  C:\PDC
+   ب) لكل ملف ZIP: زر الفأرة الأيمن > Extract All... > اكتب في خانة المسار:  C:\PDC
+      (احذف اسم الملف الذي يضيفه Windows في نهاية المسار) > Extract.
+   ج) كرّر ذلك لجميع الملفات في المجلد نفسه C:\PDC. لا يوجد ملف مكرر بين الحزم؛ إذا طلب Windows الاستبدال فاختر "Skip".
+
+3. الهيكل النهائي:
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\
+      01_PowerBI_Project  (مشروع Power BI)    02_Data_V3.2  (مجلد البيانات)
+      02_Data_V3.2_Workbooks  (ملفات الاستشاريين العشرين)    03 إلى 09  (التوثيق والجودة)
+   المجموع 431 ملفاً.
+
+4. فتح التقرير:
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\01_PowerBI_Project\PDC KPI Dashboard.pbip
+
+5. ضبط pDataRoot:
+   Home > Transform data > Edit parameters > pDataRoot =
+   C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\02_Data_V3.2
+
+6. التحديث:
+   اضغط Apply changes أو Refresh (حوالي 475,000 سجل - عدة دقائق).
+   تحقّق: صفحة Model Assurance تعرض 474,903 سجلاً و39 أسبوعاً، والأسبوع الافتراضي Week39،
+   وشريط "DEMO / SYNTHETIC SOURCE" ظاهر في كل صفحة. ثم اتبع قائمة الفحص في مجلد 03_Acceptance.
+   ملاحظة: جميع البيانات تجريبية، وعرض V3.3 في Power BI Desktop لم يُختبر بعد.
