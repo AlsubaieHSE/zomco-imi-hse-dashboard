@@ -100,7 +100,9 @@ expression FactData_Raw = ```
 		ConsultantsFolder = SourceRoot & "\Consultants",
 		
 		// Read all files recursively under Consultants
-		Source = Folder.Files(ConsultantsFolder),
+		// V3.3.1: list files through Folder.Files(DataRoot) - the same data source as the entity masters
+		// (fnReadEntityMaster) - and keep exactly the files below <DataRoot>\source\Consultants as before.
+		Source = Table.SelectRows(Folder.Files(DataRoot), each Text.StartsWith(Text.Lower(Text.Replace([Folder Path], "/", "\")), Text.Lower(Text.Replace(ConsultantsFolder, "/", "\") & "\"))),
 		
 		// Power BI must ingest ONLY the normalized export of each consultant
 		FilterDataExports =
@@ -360,26 +362,74 @@ expression FilePath_Operation_Area_Master = FolderPath_EntityMaster & "\operatio
 
 	annotation PBI_ResultType = Text
 
+expression fnReadEntityMaster =
+		(fileName as text, requiredColumns as list, allowEmpty as logical) as table =>
+		let
+		    // V3.3.1 ENTITY MASTER READER. Reads <pDataRoot>\master\<fileName> through Folder.Files(DataRoot): the same folder data
+		    // source as the consultant exports (FactData_Raw), so facts and masters are never combined across data sources.
+		    // NO silent fallback: a missing, unreadable, empty or malformed master stops the refresh with an explicit PDC.EntityMaster
+		    // error naming the file, instead of loading an empty table (which showed "CNS-01 - not in entity master").
+		    Norm = (p as text) as text => Text.Lower(Text.Replace(p, "/", "\")),
+		    MasterFolder = Norm(FolderPath_EntityMaster & "\"),
+		    Files = Folder.Files(DataRoot),
+		    Match = Table.SelectRows(Files, each Norm([Folder Path]) = MasterFolder and Text.Lower([Name]) = Text.Lower(fileName)),
+		    Content =
+		        if Table.RowCount(Match) = 1 then Match{0}[Content]
+		        else error Error.Record(
+		            "PDC.EntityMaster",
+		            "Entity master file not found: " & FolderPath_EntityMaster & "\" & fileName,
+		            "pDataRoot must be the folder that contains 'master', 'source' and 'documentation' (current pDataRoot: " & DataRoot & ")."),
+		    Csv = Csv.Document(Content, [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+		    Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		    Headers = Table.TransformColumnNames(Promoted, (n) => Text.Trim(Text.Replace(n, Character.FromNumber(65279), ""))),
+		    Missing = List.Difference(requiredColumns, Table.ColumnNames(Headers)),
+		    Checked =
+		        if not List.IsEmpty(Missing) then
+		            error Error.Record("PDC.EntityMaster", fileName & ": required column(s) missing: " & Text.Combine(Missing, ", "),
+		                "Columns found: " & Text.Combine(Table.ColumnNames(Headers), ", "))
+		        else if Table.IsEmpty(Headers) and not allowEmpty then
+		            error Error.Record("PDC.EntityMaster", fileName & " contains no data rows", FolderPath_EntityMaster)
+		        else Headers
+		in
+		    Checked
+	lineageTag: 06721de6-2253-5f4f-8c0e-debffd265756
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression fnRequireUniqueKeys =
+		(t as table, keyColumns as list, fileName as text) as table =>
+		let
+		    // V3.3.1: a governed master must have unique keys; duplicates stop the refresh (previously dropped silently).
+		    Dups = Table.SelectRows(Table.Group(t, keyColumns, {{"n", each Table.RowCount(_), Int64.Type}}), each [n] > 1),
+		    Result =
+		        if Table.IsEmpty(Dups) then t
+		        else error Error.Record("PDC.EntityMaster", fileName & ": duplicate key(s) " & Text.Combine(List.Transform(Table.ToRows(Table.SelectColumns(Dups, keyColumns)), (r) => Text.Combine(List.Transform(r, Text.From), "/")), ", "), "Each key must appear once.")
+		in
+		    Result
+	lineageTag: d778fd69-e295-5efc-ab63-fd34140229ea
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
 expression Entity_Consultants_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - consultants (individual persons, owner-approved illustrative names)
-		    // Governed file <pDataRoot>\master\consultants_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\consultants_master.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Consultant_ID", "Consultant_Name", "Consultant_Display_Name", "Consultant_Short_Name", "Consultant_Company", "Entity_Source_Type", "Identity_Verification_Status"},
-		    Empty = #table(Cols & {"Consultant_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Consultant_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("consultants_master.csv", {"Consultant_ID", "Consultant_Name"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Consultant_ID] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Consultant_Key", each Text.Upper([Consultant_ID]), type text),
-		                Unique = Table.Distinct(WithKey1, {"Consultant_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Consultant_Key"}, "consultants_master.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: ca5db83f-b560-446b-9b8f-081e86af72c5
@@ -391,23 +441,19 @@ expression Entity_Consultants_Raw =
 expression Entity_Contractors_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - contractors (FICTIONAL names for the synthetic dataset)
-		    // Governed file <pDataRoot>\master\contractors_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\contractors_master.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Contractor_ID", "Contractor_Name", "Contractor_Display_Name", "Contractor_Short_Name", "Entity_Source_Type", "Fictional_Name", "Reference_Assignment"},
-		    Empty = #table(Cols & {"Contractor_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Contractor_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("contractors_master.csv", {"Contractor_ID", "Contractor_Name", "Contractor_Display_Name"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Contractor_ID] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Contractor_Key", each Text.Upper([Contractor_ID]), type text),
-		                Unique = Table.Distinct(WithKey1, {"Contractor_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Contractor_Key"}, "contractors_master.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: 2222ecf1-a1b4-401a-8980-2a69323ba7db
@@ -419,23 +465,19 @@ expression Entity_Contractors_Raw =
 expression Entity_ContractorSourceMap_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - exported contractor name -> Contractor_ID
-		    // Governed file <pDataRoot>\master\contractor_source_map.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\contractor_source_map.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Source_Contractor_Name", "Contractor_ID"},
-		    Empty = #table(Cols & {"Source_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Contractor_Source_Map), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("contractor_source_map.csv", {"Source_Contractor_Name", "Contractor_ID"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Source_Contractor_Name] <> null and [Contractor_ID] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Source_Key", each Text.Upper([Source_Contractor_Name]), type text),
-		                Unique = Table.Distinct(WithKey1, {"Source_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Source_Key"}, "contractor_source_map.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: 7b7b8637-9590-435f-8105-2b9d68fc506b
@@ -447,23 +489,19 @@ expression Entity_ContractorSourceMap_Raw =
 expression Entity_Departments_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - department display labels (codes preserved)
-		    // Governed file <pDataRoot>\master\departments_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\departments_master.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Department_Code", "Department_Name", "Department_Short_Name", "Entity_Source_Type"},
-		    Empty = #table(Cols & {"Department_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Department_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("departments_master.csv", {"Department_Code", "Department_Name"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Department_Code] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Department_Key", each Text.Upper([Department_Code]), type text),
-		                Unique = Table.Distinct(WithKey1, {"Department_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Department_Key"}, "departments_master.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: cb8fedb5-dc5b-4de8-9079-e5da6bd53720
@@ -475,23 +513,19 @@ expression Entity_Departments_Raw =
 expression Entity_OperationAreas_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - Operation Area names (codes preserved)
-		    // Governed file <pDataRoot>\master\operation_areas_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\operation_areas_master.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Operation_Area_Code", "Operation_Area_Name", "Operation_Area_Short_Name", "Entity_Source_Type"},
-		    Empty = #table(Cols & {"Area_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Operation_Area_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("operation_areas_master.csv", {"Operation_Area_Code", "Operation_Area_Name"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Operation_Area_Code] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Area_Key", each Text.Upper([Operation_Area_Code]), type text),
-		                Unique = Table.Distinct(WithKey1, {"Area_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Area_Key"}, "operation_areas_master.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: e56b997d-d7df-437b-a55d-1013012e5331
@@ -503,25 +537,21 @@ expression Entity_OperationAreas_Raw =
 expression Entity_ProjectCatalogue_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - illustrative project names per Operation Area x Department x slot
-		    // Governed file <pDataRoot>\master\project_name_catalogue.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\project_name_catalogue.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Operation_Area_Code", "Department_Code", "Slot", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Entity_Source_Type"},
-		    Empty = #table(Cols & {"Area_Key", "Dept_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Project_Catalogue), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("project_name_catalogue.csv", {"Operation_Area_Code", "Department_Code", "Slot", "Project_Name"}, false),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Operation_Area_Code] <> null and [Department_Code] <> null and [Slot] <> null and [Project_Name] <> null),
 		                Typed = Table.TransformColumnTypes(Keyed, {{"Slot", Int64.Type}}),
 		                WithKey1 = Table.AddColumn(Typed, "Area_Key", each Text.Upper([Operation_Area_Code]), type text),
 		                WithKey2 = Table.AddColumn(WithKey1, "Dept_Key", each Text.Upper([Department_Code]), type text),
-		                Unique = Table.Distinct(WithKey2, {"Area_Key", "Dept_Key", "Slot"})
+		                Unique = fnRequireUniqueKeys(WithKey2, {"Area_Key", "Dept_Key", "Slot"}, "project_name_catalogue.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: a6af360f-ca7c-4c52-aee1-64af2b9c4288
@@ -533,23 +563,19 @@ expression Entity_ProjectCatalogue_Raw =
 expression Entity_Projects_Raw =
 		let
 		    // V2.4.1 ENTITY MASTER - FROZEN Contract_No -> project bindings (take precedence over the catalogue)
-		    // Governed file <pDataRoot>\master\projects_master.csv. Missing or unreadable -> EMPTY table: names then show an explicit
-		    // "not in entity master" state (reported by Source_Health and Entity_Normalization_Check), never a placeholder.
+		    // Governed file <pDataRoot>\master\projects_master.csv. V3.3.1: read by fnReadEntityMaster (same data source as the exports); a missing, empty or
+		    // malformed file STOPS the refresh with a PDC.EntityMaster error - no silent empty table.
 		    Cols = {"Contract_No", "Project_Name", "Project_Short_Name", "Site_Location", "Project_Type", "Voltage_Level", "Project_Status", "Entity_Source_Type"},
-		    Empty = #table(Cols & {"Contract_Key"}, {}),
 		    Loaded =
-		        try
 		            let
-		                Csv = Csv.Document(File.Contents(FilePath_Project_Master), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
-		                Promoted = Table.PromoteHeaders(Csv, [PromoteAllScalars = true]),
+		                Promoted = fnReadEntityMaster("projects_master.csv", {"Contract_No", "Project_Name"}, true),
 		                Selected = Table.SelectColumns(Promoted, Cols, MissingField.UseNull),
 		                Cleaned = Table.TransformColumns(Selected, List.Transform(Cols, (c) => {c, (v) => let t = if v = null then "" else Text.Trim(Text.From(v)) in if t = "" then null else t, type nullable text})),
 		                Keyed = Table.SelectRows(Cleaned, each [Contract_No] <> null and [Project_Name] <> null),
 		                WithKey1 = Table.AddColumn(Keyed, "Contract_Key", each [Contract_No], type text),
-		                Unique = Table.Distinct(WithKey1, {"Contract_Key"})
+		                Unique = fnRequireUniqueKeys(WithKey1, {"Contract_Key"}, "projects_master.csv")
 		            in
 		                Table.Buffer(Unique)
-		        otherwise Empty
 		in
 		    Loaded
 	lineageTag: 2ef4cc3d-e6ee-42fb-899f-cf06a0a9cd0a
@@ -807,3 +833,48 @@ expression Entity_Normalization_Check =
 
 	annotation PBI_ResultType = Table
 
+expression Entity_Resolution_Gate =
+		let
+		    // V3.3.1 ENTITY RESOLUTION GATE (diagnostic query - NOT loaded). Home > Transform data > Entity_Resolution_Gate.
+		    // Every row must read PASS: every identifier in the data resolves to its governed display name, no fallback text.
+		    IsFallback = (v) => let s = if v = null then "" else Text.From(v) in
+		        Text.Contains(s, "not in entity master") or Text.StartsWith(s, "Unbound project") or Text.StartsWith(s, "Unmapped"),
+		    Fact = Table.Buffer(Table.SelectColumns(FactData_Normalized, {"Consultant_ID", "Consultant_Name", "Contract_No", "Project_Name", "Contractor_ID", "Contractor_Name", "Department_Code", "Department"})),
+		    Cons = Table.Buffer(DimConsultant),
+		    Proj = Table.Buffer(DimProject),
+		    DeptKeys = List.Buffer(Entity_Departments_Raw[Department_Key]),
+		    AreaKeys = List.Buffer(Entity_OperationAreas_Raw[Area_Key]),
+		    Row = (entity as text, expected as number, master as number, keys as list, unresolved as list, fallback as number, detail as text) =>
+		        let n = List.Count(List.Distinct(List.RemoveNulls(keys))), u = List.Count(List.Distinct(List.RemoveNulls(unresolved))) in
+		        [Entity = entity, Expected = expected, Master_Rows = master, Distinct_Keys_In_Data = n, Resolved = n - u, Unresolved = u,
+		         Unresolved_Keys = Text.Combine(List.Transform(List.FirstN(List.Sort(List.Distinct(List.RemoveNulls(unresolved))), 10), Text.From), ", "),
+		         Fallback_Names = fallback, Detail = detail,
+		         Status = if u = 0 and fallback = 0 and n = expected then "PASS" else "FAIL"],
+		    Rows = {
+		        Row("Consultant (DimConsultant)", 20, Table.RowCount(Entity_Consultants_Raw), Cons[Consultant_ID],
+		            Table.SelectRows(Cons, each [Identity_Provenance] <> "Entity master - illustrative display mapping")[Consultant_ID],
+		            List.Count(List.Select(Cons[Consultant_Name], IsFallback)), "consultants_master.csv by Consultant_ID"),
+		        Row("Consultant name on KPI rows (FactKPI)", 20, Table.RowCount(Entity_Consultants_Raw), Fact[Consultant_ID],
+		            Table.SelectRows(Fact, each IsFallback([Consultant_Name]))[Consultant_ID],
+		            List.Count(List.Select(List.Distinct(Fact[Consultant_Name]), IsFallback)), "FactData_Normalized"),
+		        Row("Project (DimProject)", 99, Table.RowCount(Entity_Projects_Raw), Proj[Contract_No],
+		            Table.SelectRows(Proj, each IsFallback([Project_Name]) or Text.StartsWith([Project_Binding_Method] ?? "", "UNBOUND"))[Contract_No],
+		            List.Count(List.Select(Proj[Project_Name], IsFallback)), "projects_master.csv (frozen) / catalogue"),
+		        Row("Contractor (DimProject)", 12, Table.RowCount(Entity_Contractors_Raw), Proj[Contractor_ID],
+		            Table.SelectRows(Proj, each IsFallback([Contractor_Name]) or [Contractor_Full_Name] = null)[Contractor_ID],
+		            List.Count(List.Select(Proj[Contractor_Name], IsFallback)), "contractors_master.csv by Contractor_ID"),
+		        Row("Department (DimProject)", 4, List.Count(DeptKeys), Proj[Department_Code],
+		            List.Select(Proj[Department_Code], (c) => not List.Contains(DeptKeys, Text.Upper(Text.Trim(Text.From(c))))), 0,
+		            "departments_master.csv by Department_Code"),
+		        Row("Operation area (DimProject)", 4, List.Count(AreaKeys), Proj[Operating_Area],
+		            List.Select(Proj[Operating_Area], (c) => not List.Contains(AreaKeys, Text.Upper(Text.Trim(Text.From(c))))), 0,
+		            "operation_areas_master.csv by Operation_Area_Code")
+		    },
+		    Gate = Table.FromRecords(Rows)
+		in
+		    Gate
+	lineageTag: 2c6457e7-a459-5a8b-8e33-c2d84d3d5d8f
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

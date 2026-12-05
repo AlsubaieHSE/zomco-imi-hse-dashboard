@@ -1,0 +1,42 @@
+{
+ "hotfix": "V3.3.1 Entity Resolution",
+ "applies_to": "PDC_HSSE_Executive_Control_Tower_V3.3 (release commit f4b56c1)",
+ "replaced_files": [
+  {
+   "path": "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl",
+   "sha256_V3.3": "4a59c0d4d98161f28e6ca8a69fbc8c989b56d60e0ab949b46c921d6e2928b6bb",
+   "sha256_V3.3.1": "6a74efc9e7a0b6cd580595aaf442dbfe9c6b3967dc39c89b1a7efd4adc5894ee"
+  },
+  {
+   "path": "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/model.tmdl",
+   "sha256_V3.3": "d2737ba820d16ee64ab1abc85dc986315951be839cebf8be233dda2dc2abac08",
+   "sha256_V3.3.1": "730bd9d3877c951cd0972c79e859940eca641bc2124d20a6fd30b9c8b139c5ff"
+  },
+  {
+   "path": "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/tables/Source_Health.tmdl",
+   "sha256_V3.3": "11c3d1fdb595d389cb1b653782c39e35d1c10ee9e57b4ebfdc76513e56db25b0",
+   "sha256_V3.3.1": "5cd75f92e977621e46bd51b02a79002d7348748eb8d5f5f6359f2058dfa1d9c7"
+  }
+ ],
+ "files": {
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl": "6a74efc9e7a0b6cd580595aaf442dbfe9c6b3967dc39c89b1a7efd4adc5894ee",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/model.tmdl": "730bd9d3877c951cd0972c79e859940eca641bc2124d20a6fd30b9c8b139c5ff",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/tables/Source_Health.tmdl": "5cd75f92e977621e46bd51b02a79002d7348748eb8d5f5f6359f2058dfa1d9c7",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/ROLLBACK_V3.3_original_files/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl": "4a59c0d4d98161f28e6ca8a69fbc8c989b56d60e0ab949b46c921d6e2928b6bb",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/ROLLBACK_V3.3_original_files/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/model.tmdl": "d2737ba820d16ee64ab1abc85dc986315951be839cebf8be233dda2dc2abac08",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/ROLLBACK_V3.3_original_files/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/tables/Source_Health.tmdl": "11c3d1fdb595d389cb1b653782c39e35d1c10ee9e57b4ebfdc76513e56db25b0",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/START_HERE_V3.3.1.txt": "8a9d209bcdfdc0db45c9cb5764693c1047c2245e108f2e43214fc2ab4d7a2bb5",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/CHANGED_FILES_V3.3.1.md": "4225ebfa22ee6f4f4b3a540a674a8c8fdd826178cc9c576077146e05a762448c",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/ENTITY_RESOLUTION_BEFORE_AFTER_V3.3.1.md": "611e4461cd1e787510a5a5d6f2d255641a1a93ae004b1def025be75ca1fa6920",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/ENTITY_RESOLUTION_GATE_V3.3.1.json": "9b7f7d023e4963182e07abbe58adced36af9904958ef2f77ec8593132d3e94b5",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/INSTALL_REFRESH_ROLLBACK_V3.3.1.md": "2550fe9a0c9c94ce758deac2ccbb0b02f04c73e6950fd97efb7e497ee88c29b7",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/INSTALL_REFRESH_ROLLBACK_V3.3.1_AR.md": "a5111f165160fdfafb3838f72f46f0868945cda88ddec60c51800ddb73065334",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/REGRESSION_VERIFICATION_V3.3.1.json": "965def6f6bd4859290b7f39df31ee638e6a90d9bb8e51c2e528640a4769d0452",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/REGRESSION_VERIFICATION_V3.3.1.md": "0d11b61ea0dd416dd171a62fa35da477b7fe48a4c35ce3b6326b96c56ac6a292",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/docs/ROOT_CAUSE_REPORT_V3.3.1.md": "07537f616eec1ee0a06f369d082d25f873661a73c69d7f900f369cb9b93b5be6",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/tools/apply_v331_entity_fix.py": "32596e566cae8655742678d874c4c0e68542a6f4ca8be48320af0b6f3357b149",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/tools/build_v331_hotfix.py": "c21dac8d5f37db68de2db43ce149f8d09f3bc9bbc6f56461c87c4cedd1c7ef1a",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/V3.3.1_Hotfix/tools/entity_resolution_gate.py": "7c6d967b1534f227f6f4db3921671e6acea13bc46c393c97e9596f7380e691ba"
+ },
+ "desktop_execution": "NOT PERFORMED by the developer"
+}

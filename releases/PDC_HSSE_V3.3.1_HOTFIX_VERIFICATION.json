@@ -1,0 +1,30 @@
+{
+ "v33_files_before": 431,
+ "v33_originals_match_baseline": true,
+ "zip_entries": 19,
+ "longest_path_under_C_PDC": 175,
+ "changed_after_install": [
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/expressions.tmdl",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/model.tmdl",
+  "PDC_HSSE_Executive_Control_Tower_V3.3/01_PowerBI_Project/PDC_KPI_Dashboard.SemanticModel/definition/tables/Source_Health.tmdl"
+ ],
+ "only_expected_files_changed": true,
+ "added_paths_all_under_hotfix_folder": true,
+ "installed_equals_repository": true,
+ "gate_on_installed_package": "TOTAL UNMATCHED 0 GATE PASS",
+ "visual_qa_on_installed_package": "OVERALL PASS",
+ "rollback_restores_v33_exactly": true,
+ "zip_bytes": 73593,
+ "zip_sha256": "acf22f728f3b134219dc81b91dbe16b644ca992b56a80d71d5626293471771e3",
+ "within_4MB": true,
+ "status": "PASS",
+ "gates": {
+  "entity_resolution_gate": "PASS",
+  "m_lint": "PASS",
+  "tmdl_semantic": "PASS",
+  "pbir_schema": "PASS",
+  "fingerprints": "PASS",
+  "v33_visual_qa": "PASS",
+  "structure": "PASS"
+ }
+}

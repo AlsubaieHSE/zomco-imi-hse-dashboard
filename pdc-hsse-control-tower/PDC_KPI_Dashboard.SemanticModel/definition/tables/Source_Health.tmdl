@@ -71,19 +71,17 @@ table Source_Health
 				    PathDepartments = try FilePath_Department_Master otherwise "",
 				    PathAreas = try FilePath_Operation_Area_Master otherwise "",
 				    // V2.4.1: governed entity-master CSV check (file readable + required header columns)
+				    // V3.3.1: the master check runs the model's own loader (fnReadEntityMaster) and reports its error message.
 				    CsvCheck = (p as text, cols as list) as record =>
 				        let
-				            t = try Table.Buffer(Table.PromoteHeaders(Csv.Document(File.Contents(p), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])) otherwise null,
-				            hdr = if t = null then {} else Table.ColumnNames(t),
-				            missing = List.Difference(cols, hdr),
-				            n = if t = null then 0 else Table.RowCount(t)
+				            f = Text.AfterDelimiter(p, "\", {0, RelativePosition.FromEnd}),
+				            r = try Table.Buffer(fnReadEntityMaster(f, cols, f = "projects_master.csv")),
+				            msg = if r[HasError] then (try Text.From(r[Error][Message]) otherwise "error") & " " & (try Text.From(r[Error][Detail]) otherwise "") else "",
+				            n = if r[HasError] then 0 else Table.RowCount(r[Value])
 				        in
 				            [
-				                Status = if t = null then "MISSING" else if List.IsEmpty(missing) then "OK" else "SCHEMA_ERROR",
-				                Detail =
-				                    if t = null then "File not found or unreadable - copy the 'master' folder from the release into pDataRoot"
-				                    else if List.IsEmpty(missing) then Text.From(n) & " row(s); required columns present"
-				                    else "Missing columns: " & Text.Combine(missing, ", ")
+				                Status = if not r[HasError] then "OK" else if Text.Contains(msg, "not found") then "MISSING" else "SCHEMA_ERROR",
+				                Detail = if r[HasError] then Text.Trim(msg) else Text.From(n) & " row(s); required columns present"
 				            ],
 				    MConsultants = CsvCheck(PathMaster, {"Consultant_ID", "Consultant_Name"}),
 				    MContractors = CsvCheck(PathContractors, {"Contractor_ID", "Contractor_Name", "Contractor_Display_Name"}),

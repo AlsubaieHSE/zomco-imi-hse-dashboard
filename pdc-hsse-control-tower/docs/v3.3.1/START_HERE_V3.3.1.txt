@@ -1,0 +1,46 @@
+PDC HSSE Executive Control Tower - V3.3.1 Entity Resolution Hotfix
+====================================================================
+
+ENGLISH
+-------
+Fixes: consultant / project / contractor names showing as "CNS-01 - not in entity master".
+You do NOT need to download the 10 V3.3 archives again.
+
+1. Close Power BI Desktop (and any master .csv open in Excel).
+2. Extract this ZIP into the same folder as V3.3 (recommended C:\PDC) and choose "Replace the files in the destination".
+   3 files are replaced:
+     01_PowerBI_Project\PDC_KPI_Dashboard.SemanticModel\definition\expressions.tmdl
+     01_PowerBI_Project\PDC_KPI_Dashboard.SemanticModel\definition\model.tmdl
+     01_PowerBI_Project\PDC_KPI_Dashboard.SemanticModel\definition\tables\Source_Health.tmdl
+3. Open "PDC KPI Dashboard.pbip". Transform data > Edit parameters:
+     pDataRoot = C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\02_Data_V3.2
+4. File > Options and settings > Data source settings: set the 02_Data_V3.2 folder to Privacy Level "Organizational".
+5. Refresh. Check: the Consultant slicer shows "Faisal Ahmed Al-Qahtani", "Abdullah Fawaz Al-Harbi", ...
+   Query "Entity_Resolution_Gate" (Transform data) shows PASS on all 6 rows.
+If the refresh stops with a "PDC.EntityMaster" error, the message names the file and the reason:
+see V3.3.1_Hotfix\docs\INSTALL_REFRESH_ROLLBACK_V3.3.1.md, section 4.
+Rollback: copy V3.3.1_Hotfix\ROLLBACK_V3.3_original_files\01_PowerBI_Project onto the V3.3 folder (Replace).
+
+Status: the fix was traced and verified with a Python replica of the Power Query logic and static gates.
+It was NOT executed in Power BI Desktop by the developer. Please complete the checks above.
+
+العربية
+-------
+يعالج: ظهور أسماء الاستشاريين والمشاريع والمقاولين بالشكل "CNS-01 - not in entity master".
+لا حاجة لإعادة تنزيل أرشيفات V3.3 العشرة.
+
+1. أغلق Power BI Desktop، وأي ملف CSV من مجلد master مفتوح في Excel.
+2. فك ضغط هذا الملف في نفس مجلد V3.3 (المقترح C:\PDC)، واختر "Replace the files in the destination".
+   سيتم استبدال 3 ملفات فقط.
+3. افتح "PDC KPI Dashboard.pbip"، ثم Transform data > Edit parameters:
+     pDataRoot = C:\PDC\PDC_HSSE_Executive_Control_Tower_V3.3\02_Data_V3.2
+4. File > Options and settings > Data source settings: اجعل مستوى الخصوصية لمجلد 02_Data_V3.2 = Organizational.
+5. اضغط Refresh. للتحقق:
+   - فلتر الاستشاري يعرض "Faisal Ahmed Al-Qahtani" و "Abdullah Fawaz Al-Harbi" وغيرهما.
+   - الاستعلام Entity_Resolution_Gate يعرض PASS في جميع الصفوف الستة.
+إذا توقف التحديث برسالة "PDC.EntityMaster" فالرسالة تذكر اسم الملف والسبب:
+راجع V3.3.1_Hotfix\docs\INSTALL_REFRESH_ROLLBACK_V3.3.1_AR.md، القسم 4.
+التراجع: انسخ V3.3.1_Hotfix\ROLLBACK_V3.3_original_files\01_PowerBI_Project فوق مجلد V3.3 واختر Replace.
+
+الحالة: تم تتبع الإصلاح والتحقق منه بمحاكاة Python لمنطق Power Query وبفحوصات ثابتة.
+لم يُشغَّل في Power BI Desktop من جهة المطوّر. يرجى إكمال خطوات التحقق أعلاه.

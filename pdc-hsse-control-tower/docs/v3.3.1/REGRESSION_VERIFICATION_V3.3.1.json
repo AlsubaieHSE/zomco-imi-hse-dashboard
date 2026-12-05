@@ -1,0 +1,44 @@
+{
+ "entity_resolution_gate": {
+  "status": "PASS",
+  "log": "TOTAL UNMATCHED 0 GATE PASS"
+ },
+ "m_lint": {
+  "status": "PASS",
+  "log": "M lint: 44 M queries/partitions parsed, 0 finding(s) -> PASS"
+ },
+ "tmdl_semantic": {
+  "status": "PASS",
+  "log": "{\"fail\": 0, \"warn\": 0} measures 177 fieldrefs 496 bookmarks 0"
+ },
+ "pbir_schema": {
+  "status": "PASS",
+  "log": "files 330 pass 284 fail 0 warn(no $schema) 46"
+ },
+ "fingerprints": {
+  "status": "PASS",
+  "report_geometry": "c5efdd5023115b779b16f4a58b2f1282064f412cc41c3adc0a9791bdd0a37215",
+  "visual_formatting": "70cb09907d5dac6a96618264052eb345e633167040a9d0dbd109753b0117a98d",
+  "functional_bindings": "5c7a057f75dd51ca076e15d822bf54c3443f4e275ff99bee2f7e590b46c8b786"
+ },
+ "v33_visual_qa": {
+  "status": "PASS",
+  "log": "OVERALL PASS"
+ },
+ "structure": {
+  "pages": 7,
+  "visuals": 269,
+  "measures": 177,
+  "relationships": 16,
+  "records": 474903,
+  "weeks": 39,
+  "export_files": 40,
+  "report_files_changed": 0,
+  "semantic_model_files_changed": [
+   "expressions.tmdl",
+   "model.tmdl",
+   "tables/Source_Health.tmdl"
+  ],
+  "status": "PASS"
+ }
+}

@@ -1,0 +1,765 @@
+{
+ "note": "Python replica of the Power Query resolution chain; NOT a Power BI Desktop execution.",
+ "data_root": "02_Data_V3.2",
+ "static_guards": [
+  {
+   "check": "Entity_Consultants_Raw: reads via fnReadEntityMaster(\"consultants_master.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Consultants_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Consultants_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Consultants_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Contractors_Raw: reads via fnReadEntityMaster(\"contractors_master.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Contractors_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Contractors_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Contractors_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ContractorSourceMap_Raw: reads via fnReadEntityMaster(\"contractor_source_map.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ContractorSourceMap_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ContractorSourceMap_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ContractorSourceMap_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Departments_Raw: reads via fnReadEntityMaster(\"departments_master.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Departments_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Departments_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Departments_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_OperationAreas_Raw: reads via fnReadEntityMaster(\"operation_areas_master.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_OperationAreas_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_OperationAreas_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_OperationAreas_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ProjectCatalogue_Raw: reads via fnReadEntityMaster(\"project_name_catalogue.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ProjectCatalogue_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ProjectCatalogue_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_ProjectCatalogue_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Projects_Raw: reads via fnReadEntityMaster(\"projects_master.csv\")",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Projects_Raw: no silent `otherwise Empty` / try",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Projects_Raw: no direct File.Contents",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Projects_Raw: duplicate keys raise (fnRequireUniqueKeys)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnReadEntityMaster exists",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnReadEntityMaster uses Folder.Files(DataRoot)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnReadEntityMaster has no try/otherwise",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnReadEntityMaster raises PDC.EntityMaster (not found / columns / no rows)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnReadEntityMaster strips UTF-8 BOM from headers",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "fnRequireUniqueKeys raises on duplicates",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "FactData_Raw lists files via Folder.Files(DataRoot) (same data source as masters)",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "FactData_Raw still restricted to <DataRoot>\\source\\Consultants",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "No File.Contents on any entity master path in expressions",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Entity_Resolution_Gate diagnostic query present",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Source_Health master checks (CsvCheck) use fnReadEntityMaster",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "Fallback reporting kept (not suppressed) in FactData_Normalized/fnNormalizeContractors",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "PBI_QueryOrder lists the new queries",
+   "status": "PASS",
+   "detail": ""
+  },
+  {
+   "check": "No fastCombine / privacy bypass added",
+   "status": "PASS",
+   "detail": ""
+  }
+ ],
+ "masters": [
+  {
+   "query": "Entity_Consultants_Raw",
+   "file": "consultants_master.csv",
+   "found_and_parsed": true,
+   "rows": 20,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Consultant_ID",
+    "Consultant_Name"
+   ]
+  },
+  {
+   "query": "Entity_Contractors_Raw",
+   "file": "contractors_master.csv",
+   "found_and_parsed": true,
+   "rows": 12,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Contractor_ID",
+    "Contractor_Name",
+    "Contractor_Display_Name"
+   ]
+  },
+  {
+   "query": "Entity_ContractorSourceMap_Raw",
+   "file": "contractor_source_map.csv",
+   "found_and_parsed": true,
+   "rows": 12,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Source_Contractor_Name",
+    "Contractor_ID"
+   ]
+  },
+  {
+   "query": "Entity_Departments_Raw",
+   "file": "departments_master.csv",
+   "found_and_parsed": true,
+   "rows": 4,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Department_Code",
+    "Department_Name"
+   ]
+  },
+  {
+   "query": "Entity_OperationAreas_Raw",
+   "file": "operation_areas_master.csv",
+   "found_and_parsed": true,
+   "rows": 4,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Operation_Area_Code",
+    "Operation_Area_Name"
+   ]
+  },
+  {
+   "query": "Entity_ProjectCatalogue_Raw",
+   "file": "project_name_catalogue.csv",
+   "found_and_parsed": true,
+   "rows": 1980,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Operation_Area_Code",
+    "Department_Code",
+    "Slot",
+    "Project_Name"
+   ]
+  },
+  {
+   "query": "Entity_Projects_Raw",
+   "file": "projects_master.csv",
+   "found_and_parsed": true,
+   "rows": 99,
+   "duplicate_keys": 0,
+   "required_columns": [
+    "Contract_No",
+    "Project_Name"
+   ]
+  }
+ ],
+ "fact_integrity": {
+  "exports": 40,
+  "records": 474903,
+  "weeks": 39,
+  "status": "PASS"
+ },
+ "entity_resolution": [
+  {
+   "Entity": "Consultant (DimConsultant)",
+   "Expected": 20,
+   "Master_Rows": 20,
+   "Distinct_Keys_In_Data": 20,
+   "Join_Matches": 20,
+   "Resolved": 20,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  },
+  {
+   "Entity": "Consultant name on KPI rows (FactKPI)",
+   "Expected": 20,
+   "Master_Rows": 20,
+   "Distinct_Keys_In_Data": 20,
+   "Join_Matches": 474903,
+   "Resolved": 20,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  },
+  {
+   "Entity": "Project (DimProject)",
+   "Expected": 99,
+   "Master_Rows": 99,
+   "Distinct_Keys_In_Data": 99,
+   "Join_Matches": 99,
+   "Resolved": 99,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  },
+  {
+   "Entity": "Contractor (DimProject)",
+   "Expected": 12,
+   "Master_Rows": 12,
+   "Distinct_Keys_In_Data": 12,
+   "Join_Matches": 99,
+   "Resolved": 12,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  },
+  {
+   "Entity": "Department (DimProject)",
+   "Expected": 4,
+   "Master_Rows": 4,
+   "Distinct_Keys_In_Data": 4,
+   "Join_Matches": 99,
+   "Resolved": 4,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  },
+  {
+   "Entity": "Operation area (DimProject)",
+   "Expected": 4,
+   "Master_Rows": 4,
+   "Distinct_Keys_In_Data": 4,
+   "Join_Matches": 99,
+   "Resolved": 4,
+   "Unresolved": 0,
+   "Unresolved_Keys": [],
+   "Fallback_Names": 0,
+   "Status": "PASS"
+  }
+ ],
+ "examples": [
+  {
+   "Consultant_ID": "CNS-01",
+   "expected": "Faisal Ahmed Al-Qahtani",
+   "resolved": "Faisal Ahmed Al-Qahtani",
+   "status": "PASS"
+  },
+  {
+   "Consultant_ID": "CNS-02",
+   "expected": "Abdullah Fawaz Al-Harbi",
+   "resolved": "Abdullah Fawaz Al-Harbi",
+   "status": "PASS"
+  },
+  {
+   "Consultant_ID": "CNS-03",
+   "expected": "Khalid Mohammed Al-Dosari",
+   "resolved": "Khalid Mohammed Al-Dosari",
+   "status": "PASS"
+  }
+ ],
+ "consultants": [
+  {
+   "Consultant_ID": "CNS-01",
+   "Consultant_Name": "Faisal Ahmed Al-Qahtani"
+  },
+  {
+   "Consultant_ID": "CNS-02",
+   "Consultant_Name": "Abdullah Fawaz Al-Harbi"
+  },
+  {
+   "Consultant_ID": "CNS-03",
+   "Consultant_Name": "Khalid Mohammed Al-Dosari"
+  },
+  {
+   "Consultant_ID": "CNS-04",
+   "Consultant_Name": "Omar Saad Al-Shammari"
+  },
+  {
+   "Consultant_ID": "CNS-05",
+   "Consultant_Name": "Ahmed Nasser Al-Otaibi"
+  },
+  {
+   "Consultant_ID": "CNS-06",
+   "Consultant_Name": "Abdulrahman Saleh Al-Zahrani"
+  },
+  {
+   "Consultant_ID": "CNS-07",
+   "Consultant_Name": "Sultan Fahad Al-Mutairi"
+  },
+  {
+   "Consultant_ID": "CNS-08",
+   "Consultant_Name": "Turki Ibrahim Al-Ghamdi"
+  },
+  {
+   "Consultant_ID": "CNS-09",
+   "Consultant_Name": "Nawaf Ali Al-Rashidi"
+  },
+  {
+   "Consultant_ID": "CNS-10",
+   "Consultant_Name": "Majed Abdullah Al-Shehri"
+  },
+  {
+   "Consultant_ID": "CNS-11",
+   "Consultant_Name": "Yasser Hassan Al-Yami"
+  },
+  {
+   "Consultant_ID": "CNS-12",
+   "Consultant_Name": "Fahad Mansour Al-Anazi"
+  },
+  {
+   "Consultant_ID": "CNS-13",
+   "Consultant_Name": "Bandar Saud Al-Subaie"
+  },
+  {
+   "Consultant_ID": "CNS-14",
+   "Consultant_Name": "Mishal Abdulaziz Al-Dossary"
+  },
+  {
+   "Consultant_ID": "CNS-15",
+   "Consultant_Name": "Saud Mohammed Al-Otaibi"
+  },
+  {
+   "Consultant_ID": "CNS-16",
+   "Consultant_Name": "Ibrahim Khalid Al-Ghamdi"
+  },
+  {
+   "Consultant_ID": "CNS-17",
+   "Consultant_Name": "Ziyad Ahmed Al-Qahtani"
+  },
+  {
+   "Consultant_ID": "CNS-18",
+   "Consultant_Name": "Abdulaziz Nasser Al-Harbi"
+  },
+  {
+   "Consultant_ID": "CNS-19",
+   "Consultant_Name": "Mohammed Faisal Al-Shammari"
+  },
+  {
+   "Consultant_ID": "CNS-20",
+   "Consultant_Name": "Saleh Abdullah Al-Zahrani"
+  }
+ ],
+ "before_after": {
+  "V3.3_when_master_read_fails": {
+   "gate": [
+    {
+     "Entity": "Consultant (DimConsultant)",
+     "Expected": 20,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 20,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 20,
+     "Unresolved_Keys": [
+      "CNS-01",
+      "CNS-02",
+      "CNS-03",
+      "CNS-04",
+      "CNS-05",
+      "CNS-06",
+      "CNS-07",
+      "CNS-08",
+      "CNS-09",
+      "CNS-10"
+     ],
+     "Fallback_Names": 20,
+     "Status": "FAIL"
+    },
+    {
+     "Entity": "Consultant name on KPI rows (FactKPI)",
+     "Expected": 20,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 20,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 20,
+     "Unresolved_Keys": [
+      "CNS-01",
+      "CNS-02",
+      "CNS-03",
+      "CNS-04",
+      "CNS-05",
+      "CNS-06",
+      "CNS-07",
+      "CNS-08",
+      "CNS-09",
+      "CNS-10"
+     ],
+     "Fallback_Names": 20,
+     "Status": "FAIL"
+    },
+    {
+     "Entity": "Project (DimProject)",
+     "Expected": 99,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 99,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 99,
+     "Unresolved_Keys": [
+      "4400061001",
+      "4400061002",
+      "4400061003",
+      "4400061004",
+      "4400061005",
+      "4400061006",
+      "4400061007",
+      "4400061008",
+      "4400061009",
+      "4400061010"
+     ],
+     "Fallback_Names": 99,
+     "Status": "FAIL"
+    },
+    {
+     "Entity": "Contractor (DimProject)",
+     "Expected": 12,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 12,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 12,
+     "Unresolved_Keys": [
+      "CTR-01",
+      "CTR-02",
+      "CTR-03",
+      "CTR-04",
+      "CTR-05",
+      "CTR-06",
+      "CTR-07",
+      "CTR-08",
+      "CTR-09",
+      "CTR-10"
+     ],
+     "Fallback_Names": 99,
+     "Status": "FAIL"
+    },
+    {
+     "Entity": "Department (DimProject)",
+     "Expected": 4,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 4,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 4,
+     "Unresolved_Keys": [
+      "Generals",
+      "REI",
+      "REN",
+      "Thermal"
+     ],
+     "Fallback_Names": 0,
+     "Status": "FAIL"
+    },
+    {
+     "Entity": "Operation area (DimProject)",
+     "Expected": 4,
+     "Master_Rows": 0,
+     "Distinct_Keys_In_Data": 4,
+     "Join_Matches": 0,
+     "Resolved": 0,
+     "Unresolved": 4,
+     "Unresolved_Keys": [
+      "COA",
+      "EOA",
+      "SOA",
+      "WOA"
+     ],
+     "Fallback_Names": 0,
+     "Status": "FAIL"
+    }
+   ],
+   "consultant_slicer_sample": [
+    "CNS-01 - not in entity master",
+    "CNS-02 - not in entity master",
+    "CNS-03 - not in entity master"
+   ],
+   "fallback_consultant_names": 20
+  },
+  "V3.3_when_master_read_succeeds": {
+   "all_pass": true
+  },
+  "V3.3.1_when_master_read_fails": "Refresh stops with PDC.EntityMaster error: simulated read failure for consultants_master.csv",
+  "V3.3.1_when_master_read_succeeds": {
+   "gate": [
+    {
+     "Entity": "Consultant (DimConsultant)",
+     "Expected": 20,
+     "Master_Rows": 20,
+     "Distinct_Keys_In_Data": 20,
+     "Join_Matches": 20,
+     "Resolved": 20,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    },
+    {
+     "Entity": "Consultant name on KPI rows (FactKPI)",
+     "Expected": 20,
+     "Master_Rows": 20,
+     "Distinct_Keys_In_Data": 20,
+     "Join_Matches": 474903,
+     "Resolved": 20,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    },
+    {
+     "Entity": "Project (DimProject)",
+     "Expected": 99,
+     "Master_Rows": 99,
+     "Distinct_Keys_In_Data": 99,
+     "Join_Matches": 99,
+     "Resolved": 99,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    },
+    {
+     "Entity": "Contractor (DimProject)",
+     "Expected": 12,
+     "Master_Rows": 12,
+     "Distinct_Keys_In_Data": 12,
+     "Join_Matches": 99,
+     "Resolved": 12,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    },
+    {
+     "Entity": "Department (DimProject)",
+     "Expected": 4,
+     "Master_Rows": 4,
+     "Distinct_Keys_In_Data": 4,
+     "Join_Matches": 99,
+     "Resolved": 4,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    },
+    {
+     "Entity": "Operation area (DimProject)",
+     "Expected": 4,
+     "Master_Rows": 4,
+     "Distinct_Keys_In_Data": 4,
+     "Join_Matches": 99,
+     "Resolved": 4,
+     "Unresolved": 0,
+     "Unresolved_Keys": [],
+     "Fallback_Names": 0,
+     "Status": "PASS"
+    }
+   ]
+  }
+ },
+ "negative_controls": [
+  {
+   "control": "Missing consultants_master.csv",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "refresh stops: PDC.EntityMaster - Entity master file not found: <pDataRoot>/master\\consultants_master.csv",
+   "status": "PASS"
+  },
+  {
+   "control": "Renamed key header (Consultant_ID -> ConsultantID)",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "refresh stops: PDC.EntityMaster - consultants_master.csv: required column(s) missing: Consultant_ID",
+   "status": "PASS"
+  },
+  {
+   "control": "Duplicate consultant key (CNS-01 twice)",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "refresh stops: PDC.EntityMaster - consultants_master.csv: duplicate key(s) CNS-01",
+   "status": "PASS"
+  },
+  {
+   "control": "Header-only consultants master (no rows)",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "refresh stops: PDC.EntityMaster - consultants_master.csv contains no data rows",
+   "status": "PASS"
+  },
+  {
+   "control": "Contractor CTR-05 removed from contractors_master.csv",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "Contractor (DimProject): unresolved 1 ['CTR-05']",
+   "status": "PASS"
+  },
+  {
+   "control": "Unknown consultant ID in data (CNS-99)",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "Consultant (DimConsultant): unresolved 1 ['CNS-99']; Consultant name on KPI rows (FactKPI): unresolved 1 ['CNS-99']",
+   "status": "PASS"
+  },
+  {
+   "control": "Department code missing from departments_master.csv",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "Department (DimProject): unresolved 1 ['Thermal']",
+   "status": "PASS"
+  },
+  {
+   "control": "pDataRoot pointing one level too high (no master folder)",
+   "expected": "FAIL",
+   "observed": "FAIL",
+   "detail": "refresh stops: PDC.EntityMaster - Entity master file not found: <parent of pDataRoot>/master\\consultants_master.csv",
+   "status": "PASS"
+  },
+  {
+   "control": "POSITIVE: UTF-8 BOM + padded header names are tolerated",
+   "expected": "PASS",
+   "observed": "PASS",
+   "detail": "all entities resolved",
+   "status": "PASS"
+  }
+ ],
+ "total_unmatched": 0,
+ "status": "PASS"
+}
